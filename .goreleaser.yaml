@@ -21,8 +21,12 @@ builds:
     goarch:
       - amd64
       - arm64
+    flags:
+      - -trimpath
     ldflags:
       - -s -w -X main.toolVersion={{.Version}}
+    # Reproducible builds: stamp files with the commit time, not the build time.
+    mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
   - id: default
