@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
 ### Security
 
 - Release binaries are now built with the latest supported Go release. v0.1.0 was built with Go 1.25.14, which no longer receives security fixes, and includes four standard-library vulnerabilities reachable from this tool: GO-2026-6809 (`crypto/x509`, compromised intermediates not distrusted), GO-2026-6607 (`crypto/tls`), and GO-2026-6599 / GO-2026-6600 (`html/template`). **Upgrade from v0.1.0.**
@@ -26,5 +28,6 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Initial release: two-handshake PQC cascade (`X25519MLKEM768`, then classical fallback), middlebox intolerance detection, X.509 inspection, and table, JSON, CycloneDX 1.6 CBOM, Markdown and HTML reports.
 
-[Unreleased]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/justmaaarco/postquantumtestio/releases/tag/v0.1.0
