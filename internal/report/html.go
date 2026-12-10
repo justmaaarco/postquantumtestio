@@ -213,7 +213,7 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
     <ol class="roadmap">
       <li><strong>Immediate (0&ndash;30 days):</strong> Renew expired or invalid TLS certificates, retire TLS 1.0/1.1, and remediate firewalls or load balancers exhibiting ~1.2 KB hybrid <code>ClientHello</code> blackholing or TCP resets.</li>
       <li><strong>Short-term (30&ndash;60 days):</strong> Upgrade TLS 1.2-only services to TLS 1.3 and enable <code>X25519MLKEM768</code> hybrid key exchange on public ingress, APIs, and CDNs to close Harvest-Now-Decrypt-Later (HNDL) exposure.</li>
-      <li><strong>Ongoing (60&ndash;90+ days):</strong> Export and maintain a living CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) for NIST IR 8547, CNSA 2.0, EU DORA, and NIS2 audits, and monitor partner endpoints for regressions.</li>
+      <li><strong>Ongoing (60&ndash;90+ days):</strong> Export and maintain a living CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) aligned with NIST IR 8547, NIST SP 800-52r2, CNSA 2.0, and RFC 10024, and monitor endpoints for regressions.</li>
     </ol>
   </section>
 
@@ -225,7 +225,7 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
 </html>
 `))
 
-// WriteHTML writes a self-contained, white-label, print-to-PDF executive HTML report.
+// WriteHTML writes a self-contained, print-to-PDF executive HTML report.
 func WriteHTML(w io.Writer, rep *scanner.ScanReport) error {
 	title := rep.ReportTitle
 	if title == "" {

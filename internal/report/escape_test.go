@@ -84,7 +84,7 @@ func TestWriteHTML_FrameworkSeparator(t *testing.T) {
 		Code:       "X",
 		Severity:   scanner.SeverityLow,
 		Title:      "t",
-		Frameworks: []string{"EU DORA", "ISO 27001"},
+		Frameworks: []string{"NIST IR 8547", "ISO 27001"},
 	}}
 
 	var buf bytes.Buffer
@@ -95,7 +95,7 @@ func TestWriteHTML_FrameworkSeparator(t *testing.T) {
 	if strings.Contains(out, "&amp;middot;") {
 		t.Errorf("framework separator is double-escaped (renders as literal &middot;)")
 	}
-	if !strings.Contains(out, "EU DORA &middot; ISO 27001") {
+	if !strings.Contains(out, "NIST IR 8547 &middot; ISO 27001") {
 		t.Errorf("expected frameworks joined with a middle dot")
 	}
 }

@@ -81,7 +81,7 @@ func sampleReport() *scanner.ScanReport {
 					Title:       "Middlebox Intolerance",
 					Description: "Dropped ~1.2 KB hybrid ClientHello",
 					Remediation: "Update firewall firmware",
-					Frameworks:  []string{"EU DORA"},
+					Frameworks:  []string{"NIST SP 800-52r2"},
 				},
 			},
 		},
@@ -98,7 +98,7 @@ func sampleReport() *scanner.ScanReport {
 		CompletedAt:        now.Add(2 * time.Second),
 		DurationMS:         2000,
 		ClientName:         `<script>alert("xss")</script> Acme Bank`,
-		AuthorName:         "Northstar vCISO",
+		AuthorName:         "Marco Di Rosa",
 		Summary:            scanner.ComputeSummary(results),
 		Results:            results,
 	}

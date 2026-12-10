@@ -1,47 +1,36 @@
 # postquantumtestio
 
-**Fast, zero-dependency Post-Quantum Cryptography (PQC) & TLS readiness CLI with CycloneDX 1.6 CBOM and white-label executive reporting.**
+**Preference-aware Post-Quantum Cryptography (PQC) & TLS readiness measurement CLI with CycloneDX 1.6 CBOM generation, middlebox intolerance diagnostics, and SHA-256-verified remediation diffing.**
 
-Official open-source CLI from **[postquantumtest.io](https://postquantumtest.io)** — built in pure Go (`crypto/tls`, Go 1.26+) for **vCISOs, security consultancies, and infrastructure teams** preparing for **NIST IR 8547, CNSA 2.0, EU DORA, and NIS2**.
-
-<p align="left">
-  <a href="https://postquantumtest.io"><strong>🌐 Run an instant check online at postquantumtest.io</strong></a>
-</p>
-
-<p align="left">
-  <a href="https://buymeacoffee.com/postquantumtest" target="_blank" rel="noopener noreferrer">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
-  </a>
-</p>
+Built in pure Go (`crypto/tls`, Go 1.26+) with zero external dependencies for **U.S. infrastructure teams, public-sector operators, and security researchers** tracking TLS 1.3 ML-KEM migration under **NIST IR 8547, NIST SP 800-52r2, CNSA 2.0, OMB M-23-02, and RFC 10024**. Companion web checker: [postquantumtest.io](https://postquantumtest.io).
 
 ---
 
 ## Why postquantumtestio?
 
-Most TLS scanners only tell you whether a server speaks TLS 1.3. Turning on Post-Quantum hybrid key exchange (`X25519MLKEM768`) in production exposes two real-world blind spots:
+Most TLS scanners only tell you whether a server speaks TLS 1.3. Turning on Post-Quantum hybrid key exchange (`X25519MLKEM768`) in production exposes three real-world operational blind spots:
 
 1. **Expired/invalid certs hide cryptographic telemetry** — Standard TLS clients abort before you can inspect the negotiated key exchange. `postquantumtestio` runs `InsecureSkipVerify` during the probe and performs **manual `x509` chain verification afterwards**, so you always capture `ConnectionState().CurveID` *and* still catch expired/broken chains.
-2. **~1.2 KB hybrid `ClientHello` middlebox intolerance** — Legacy firewalls, WAFs, and DPI load balancers frequently blackhole (timeout) or TCP-reset larger ML-KEM `ClientHello` packets while accepting classical TLS. `postquantumtestio` separates **TCP connect** from **TLS handshake** in a two-handshake cascade to distinguish:
-   - `clean_tls_alert` (server cleanly rejected `X25519MLKEM768`, no middlebox breakage)
+2. **Server-preferred classical fallback (`pqc_forced`)** — Some TLS 1.3 servers support ML-KEM only when a client refuses classical curves, leaving normal browsers exposed to Harvest-Now-Decrypt-Later (HNDL). The 3-step preference-aware cascade separates default browser negotiation (`pqc_ready`) from forced-only support (`pqc_forced`).
+3. **~1.2 KB hybrid `ClientHello` middlebox intolerance** — Legacy firewalls, WAFs, and DPI load balancers frequently blackhole (timeout) or TCP-reset larger ML-KEM `ClientHello` packets while accepting classical TLS. `postquantumtestio` separates **TCP connect** from **TLS handshake** to distinguish:
+   - `clean_tls_alert` (server cleanly rejected hybrid ML-KEM, no middlebox breakage)
    - `middlebox_timeout` (TCP succeeded, hybrid `ClientHello` silently dropped / blackholed)
    - `middlebox_reset` (TCP `RST` or abrupt `EOF` right after sending hybrid `ClientHello`)
    - `tcp_unreachable` (host/port unreachable)
-
-Prefer a hosted web scan with subdomain discovery, STARTTLS mail checks, and monthly grade-change monitoring? Try **[postquantumtest.io](https://postquantumtest.io)**.
 
 ---
 
 ## Features
 
 - **Three-step preference-aware PQC cascade**:
-  1. **Probe 1 (Browser-like)**: Offers standardized hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) ahead of classical curves (`X25519`, `P-256`, `P-384`, `P-521`) to test what modern browsers negotiate by default (`pqc_ready`)
-  2. **Probe 2 (Strict PQC-only)**: If Probe 1 negotiates TLS 1.3 with a classical group, tests strictly ML-KEM curves to distinguish `pqc_forced` ("supported but not preferred") from `classical_only`
-  3. **Probe 3 (Small classical fallback)**: If Probe 1 fails after TCP succeeded, falls back to a compact classical ClientHello (TLS 1.0–1.3) to classify ~1.2 KB hybrid `ClientHello` middlebox intolerance (`intolerant`) and measure legacy TLS servers
+  1. **Probe 1 (Browser-like)**: Offers standardized hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) ahead of classical curves (`X25519`, `P-256`, `P-384`, `P-521`) to test what modern browsers negotiate by default (`pqc_ready`).
+  2. **Probe 2 (Strict PQC-only)**: If Probe 1 negotiates TLS 1.3 with a classical group, tests strictly ML-KEM curves to distinguish `pqc_forced` ("supported but not preferred") from `classical_only`.
+  3. **Probe 3 (Small classical fallback)**: If Probe 1 fails after TCP succeeded, falls back to a compact classical ClientHello (TLS 1.0–1.3) to classify ~1.2 KB hybrid `ClientHello` middlebox intolerance (`intolerant`) and measure legacy TLS servers.
 - **Before/after remediation diff & SHA-256 evidence bundles (`postquantumtestio diff`)**: Compare baseline and verification JSON snapshots across endpoints, track PQC upgrades and resolved middlebox intolerance, and export tamper-evident bundles (`SHA256SUMS.txt` + HTML/Markdown/JSON).
 - **Confirmed middlebox intolerance detection**: Flags endpoints where the ~1.2 KB hybrid `ClientHello` timed out or reset, while a smaller classical handshake succeeded.
 - **Manual X.509 certificate inspection**: Public key algorithm/bits, expiry countdown, chain validity, SANs, and SHA-256 fingerprint—even on expired certificates.
-- **CycloneDX 1.6 CBOM export (`--format cbom` / `--cbom-out`)**: Machine-readable Cryptographic Bill of Materials with `nistQuantumSecurityLevel` mapped for auditors and GRC platforms.
-- **White-label executive reports (`--html-out` / `--md-out`)**: Self-contained, print-to-PDF HTML and Markdown reports with `--client` and `--author` branding and a 30/60/90-day remediation roadmap.
+- **CycloneDX 1.6 CBOM export (`--format cbom` / `--cbom-out`)**: Machine-readable Cryptographic Bill of Materials with `nistQuantumSecurityLevel` mapped for NIST IR 8547 and CNSA 2.0 inventories.
+- **Print-to-PDF HTML & Markdown assessment reports (`--html-out` / `--md-out`)**: Self-contained reports with `--client` and `--author` metadata and a 30/60/90-day migration roadmap.
 - **Cross-platform, zero external dependencies**: Pure Go standard library, single static binary for **macOS, Linux, and Windows**.
 
 See [METHODOLOGY.md](METHODOLOGY.md) for the full probe specification and [verification/](verification/README.md) to independently replicate results against OpenSSL 3.5+.
@@ -108,22 +97,23 @@ make build-all                         # macOS / Linux
 ### Scan one or more domains
 
 ```bash
-postquantumtestio scan cloudflare.com google.com github.com
+postquantumtestio scan -L nist.gov cisa.gov cloudflare.com
 ```
 
-### Generate a full vCISO / consultancy client deliverable in one pass
+### Generate an operator assessment package (JSON + CBOM + Markdown + PDF-ready HTML)
 
 ```bash
-postquantumtestio scan -f client-domains.txt \
-  --client "Acme Bank" \
-  --author "Northstar Security Advisory" \
-  --cbom-out reports/acme.cbom.json \
-  --html-out reports/acme-pqc-report.html \
-  --md-out reports/acme-pqc-report.md \
-  --json-out reports/acme-raw.json
+postquantumtestio scan -L -f benchmarks/us/us-states.txt \
+  --vantage us-east \
+  --client "State Infrastructure Baseline" \
+  --author "Marco Di Rosa" \
+  --cbom-out reports/us-states.cbom.json \
+  --html-out reports/us-states-report.html \
+  --md-out reports/us-states-report.md \
+  --json-out reports/us-states.json
 ```
 
-Open `reports/acme-pqc-report.html` in any browser and press **Ctrl/Cmd+P -> Save as PDF** for a clean, offline-safe client deliverable.
+Open `reports/us-states-report.html` in any browser and press **Ctrl/Cmd+P -> Save as PDF** for a clean, offline-safe report.
 
 ### Export CycloneDX 1.6 CBOM from stdin
 
@@ -134,9 +124,9 @@ cat domains.txt | postquantumtestio scan -f - --format cbom --quiet > inventory.
 ### Verify remediation before & after with an evidence bundle
 
 ```bash
-postquantumtestio scan -f targets.txt --vantage us-east --json-out baseline.json
-# ... after enabling X25519MLKEM768 or fixing middlebox intolerance ...
-postquantumtestio scan -f targets.txt --vantage us-east --json-out current.json
+postquantumtestio scan -L -f targets.txt --vantage us-east --json-out baseline.json
+# ... after enabling X25519MLKEM768 or resolving middlebox intolerance ...
+postquantumtestio scan -L -f targets.txt --vantage us-east --json-out current.json
 postquantumtestio diff baseline.json current.json --evidence-dir evidence-bundle/
 ```
 
@@ -158,11 +148,11 @@ Flags:
   --json-out <path>         Also write full JSON report to path
   --cbom-out <path>         Also write CycloneDX 1.6 CBOM JSON to path
   --md-out <path>           Also write executive Markdown report to path
-  --html-out <path>         Also write white-label print-to-PDF HTML report to path
-  --client <name>           Client organization name for executive/CBOM reports
-  --author <name>           Consultancy or vCISO name for white-label reports
+  --html-out <path>         Also write print-to-PDF HTML report to path
+  --client <name>           Organization name for executive/CBOM reports
+  --author <name>           Author or operator name for reports
   --title <text>            Custom report title
-  --vantage <label>         Measurement vantage label (e.g. "us-east", "uk-lon")
+  --vantage <label>         Measurement vantage label (e.g. "us-east", "local-verify")
   --no-color                Disable ANSI colors in table output
   --quiet                   Suppress stderr progress logs
 
@@ -175,8 +165,8 @@ Flags:
   --md-out <path>           Also write Markdown remediation report to path
   --html-out <path>         Also write print-to-PDF HTML remediation report to path
   --evidence-dir <dir>      Write full tamper-evident bundle + SHA256SUMS.txt
-  --client <name>           Override client organization name
-  --author <name>           Override consultancy or author name
+  --client <name>           Override organization name
+  --author <name>           Override author or operator name
   --title <text>            Custom diff report title
   --no-color                Disable ANSI colors in table output
   --quiet                   Suppress stderr progress logs
@@ -184,38 +174,26 @@ Flags:
 
 ---
 
-## Support the Project
+## U.S. Critical-Sector Benchmarks, Pilot Program & Replication
 
-If `postquantumtestio` saved you time on an audit or migration, you can support ongoing development:
-
-<a href="https://buymeacoffee.com/postquantumtest" target="_blank" rel="noopener noreferrer">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
-</a>
-
-Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https://postquantumtest.io)**.
+- **U.S. Critical-Sector Benchmarks ([`benchmarks/us/`](benchmarks/us/README.md)):** Curated non-invasive public target lists across all 50 U.S. state portals, 35 federal executive portals, 35 U.S. banks/credit unions, and 35 U.S. health systems/insurers, paired with a monthly U.S.-vantage GitHub Actions workflow.
+- **U.S. Operator Pilot Program ([`pilot/`](pilot/README.md)):** Permission-first, zero-cost readiness baselines, CycloneDX 1.6 CBOMs, and SHA-256-verified before/after remediation bundles for U.S. public-sector, banking, healthcare, university, and critical-infrastructure operators.
+- **Independent Replication ([`verification/`](verification/README.md)):** 50-domain public test vector and OpenSSL 3.5+ `s_client` cross-check scripts (`bash` and PowerShell).
+- **Citation:** See [`CITATION.cff`](CITATION.cff) for software and dataset citation metadata.
 
 ---
 
 ## Roadmap
 
-- [x] Two-handshake `X25519MLKEM768` cascade + classical fallback
+- [x] Three-step preference-aware `X25519MLKEM768` cascade (`pqc_ready` vs. `pqc_forced`) + classical fallback
+- [x] Additional standardized PQC curves (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
 - [x] Hybrid `ClientHello` middlebox timeout/reset vs. clean TLS alert classification
 - [x] Manual `x509` chain verification & certificate hygiene findings
-- [x] CycloneDX 1.6 CBOM JSON export
-- [x] White-label executive HTML (print-to-PDF) & Markdown reports
-- [x] Prebuilt macOS, Linux, and Windows release binaries
-- [ ] STARTTLS support (`SMTP`, `IMAP`, `PostgreSQL`) & non-HTTPS TLS services
-- [ ] Certificate Transparency (CT) subdomain discovery helper
-- [x] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
-- [x] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
-
----
-
-## U.S. Critical-Sector Benchmarks & Operator Pilot
-
-- **U.S. Critical-Sector Benchmarks ([`benchmarks/us/`](benchmarks/us/README.md)):** Curated non-invasive public target lists across all 50 U.S. state portals, 35 federal executive portals, 35 U.S. banks/credit unions, and 35 U.S. health systems/insurers, paired with a monthly U.S.-vantage GitHub Actions workflow.
-- **U.S. Operator Pilot Program ([`pilot/`](pilot/README.md)):** Permission-first, zero-cost readiness baselines, CycloneDX 1.6 CBOMs, and SHA-256-verified before/after remediation bundles for U.S. public-sector, banking, healthcare, university, and vCISO teams.
-- **Citation:** See [`CITATION.cff`](CITATION.cff) for software and dataset citation metadata.
+- [x] CycloneDX 1.6 CBOM JSON export & print-to-PDF HTML / Markdown reports
+- [x] Diff mode (`postquantumtestio diff`) with SHA-256 evidence bundles
+- [x] Same-domain redirect resolution (`-L`) & U.S. critical-sector benchmark suite
+- [ ] Longitudinal U.S. sector snapshots & immutable Zenodo DOI dataset releases
+- [ ] Multi-vantage U.S. comparison reports (CDN POP / regional WAF variance)
 
 ---
 

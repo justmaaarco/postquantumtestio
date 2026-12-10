@@ -99,4 +99,4 @@ All TLS probes set `InsecureSkipVerify: true` solely so expired, self-signed, or
 1. **Public TLS Endpoint Behavior Only:** Measurements observe externally reachable TLS handshakes on the specified host/port (default `443`). They do not inspect internal east-west traffic, VPN tunnels, SSH, code signing, data-at-rest encryption, or application-layer cryptography.
 2. **Single-Vantage Observation:** Unless scans are executed from multiple `--vantage` locations, CDN edge routing, Anycast POPs, and regional WAF rules can cause results to differ by geography or network path.
 3. **No Application Data Sent:** Probes perform TLS handshakes only and immediately close the connection without sending HTTP requests or credentials.
-4. **Standards Alignment Note:** References to NIST IR 8547, CNSA 2.0, RFC 10024, EU DORA, and NIS2 describe technical compliance context and do not imply endorsement by any standards body or government agency.
+4. **Standards Alignment Note:** References to NIST IR 8547, NIST SP 800-52r2, CNSA 2.0, OMB M-23-02, and RFC 10024 describe technical compliance context and do not imply endorsement by any standards body or government agency.

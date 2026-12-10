@@ -329,7 +329,7 @@ var diffHTMLTemplate = template.Must(template.New("diff").Funcs(template.FuncMap
 </html>
 `))
 
-// WriteDiffHTML writes a self-contained, white-label, print-to-PDF remediation verification HTML report.
+// WriteDiffHTML writes a self-contained, print-to-PDF remediation verification HTML report.
 func WriteDiffHTML(w io.Writer, d *diff.DiffReport) error {
 	title := d.ReportTitle
 	if title == "" {

@@ -63,9 +63,9 @@ Examples:
   # Quick scan of one or more hosts
   postquantumtestio scan cloudflare.com google.com example.com
 
-  # Scan a client asset list and export CycloneDX CBOM + white-label HTML report
-  postquantumtestio scan -f targets.txt --client "Acme Bank" --author "Northstar Security" \
-    --cbom-out acme.cbom.json --html-out acme-pqc-report.html --json-out acme.json
+  # Scan an asset list and export CycloneDX CBOM + print-to-PDF HTML report
+  postquantumtestio scan -L -f benchmarks/us/us-states.txt --client "State Infrastructure Baseline" \
+    --author "Marco Di Rosa" --cbom-out us-states.cbom.json --html-out us-states.html --json-out us-states.json
 
   # Pipe targets from stdin and output CycloneDX 1.6 CBOM to stdout
   cat domains.txt | postquantumtestio scan -f - --format cbom > inventory.cbom.json
@@ -81,9 +81,9 @@ Scan Flags:
   --json-out <path>         Also write full JSON report to path
   --cbom-out <path>         Also write CycloneDX 1.6 CBOM JSON to path
   --md-out <path>           Also write executive Markdown report to path
-  --html-out <path>         Also write white-label print-to-PDF HTML report to path
-  --client <name>           Client organization name for executive/CBOM reports
-  --author <name>           Consultancy or vCISO name for white-label reports
+  --html-out <path>         Also write print-to-PDF HTML report to path
+  --client <name>           Organization name for executive/CBOM reports
+  --author <name>           Author or operator name for reports
   --title <text>            Custom report title
   --vantage <label>         Measurement vantage label (e.g. "us-east", "uk-lon")
   --no-color                Disable ANSI colors in table output
@@ -96,8 +96,8 @@ Diff Flags:
   --md-out <path>           Also write Markdown remediation report to path
   --html-out <path>         Also write print-to-PDF HTML remediation report to path
   --evidence-dir <dir>      Write full tamper-evident bundle + SHA256SUMS.txt
-  --client <name>           Override client organization name
-  --author <name>           Override consultancy or author name
+  --client <name>           Override organization name
+  --author <name>           Override author or operator name
   --title <text>            Custom diff report title
   --no-color                Disable ANSI colors in table output
   --quiet                   Suppress stderr progress logs
@@ -144,9 +144,9 @@ func runScan(args []string) int {
 	fs.StringVar(&jsonOut, "json-out", "", "Also write JSON report to file")
 	fs.StringVar(&cbomOut, "cbom-out", "", "Also write CycloneDX 1.6 CBOM to file")
 	fs.StringVar(&mdOut, "md-out", "", "Also write Markdown report to file")
-	fs.StringVar(&htmlOut, "html-out", "", "Also write white-label HTML report to file")
-	fs.StringVar(&clientName, "client", "", "Client name for reports")
-	fs.StringVar(&authorName, "author", "", "Author / consultancy name for reports")
+	fs.StringVar(&htmlOut, "html-out", "", "Also write print-to-PDF HTML report to file")
+	fs.StringVar(&clientName, "client", "", "Organization name for reports")
+	fs.StringVar(&authorName, "author", "", "Author or operator name for reports")
 	fs.StringVar(&reportTitle, "title", "", "Custom report title")
 	fs.StringVar(&vantage, "vantage", "", "Measurement vantage label (e.g. us-east)")
 	fs.BoolVar(&noColor, "no-color", false, "Disable ANSI color output")
@@ -342,10 +342,10 @@ func runDiff(args []string) int {
 	fs.StringVar(&outputPath, "output", "", "Primary output file path")
 	fs.StringVar(&jsonOut, "json-out", "", "Also write diff JSON to file")
 	fs.StringVar(&mdOut, "md-out", "", "Also write Markdown remediation report to file")
-	fs.StringVar(&htmlOut, "html-out", "", "Also write white-label HTML remediation report to file")
+	fs.StringVar(&htmlOut, "html-out", "", "Also write print-to-PDF HTML remediation report to file")
 	fs.StringVar(&evidenceDir, "evidence-dir", "", "Write full evidence bundle with SHA256SUMS.txt to directory")
-	fs.StringVar(&clientName, "client", "", "Client organization name")
-	fs.StringVar(&authorName, "author", "", "Author or consultancy name")
+	fs.StringVar(&clientName, "client", "", "Organization name")
+	fs.StringVar(&authorName, "author", "", "Author or operator name")
 	fs.StringVar(&reportTitle, "title", "", "Custom diff report title")
 	fs.BoolVar(&noColor, "no-color", false, "Disable ANSI color output")
 	fs.BoolVar(&quiet, "quiet", false, "Suppress informational stderr output")

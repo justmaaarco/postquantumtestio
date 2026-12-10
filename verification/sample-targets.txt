@@ -1,5 +1,5 @@
 # Public 50-domain verification sample for independent replication of postquantumtestio.
-# Covers major CDNs, cloud providers, public portals, developer platforms, and mixed classical/PQC hosts.
+# Covers U.S. public-sector, banking, healthcare, university, cloud, and security infrastructure.
 # Non-invasive: 1-2 standard TLS handshakes per domain on port 443.
 
 cloudflare.com
@@ -27,17 +27,17 @@ nasa.gov
 nih.gov
 va.gov
 treasury.gov
-gov.uk
-ncsc.gov.uk
-bundesregierung.de
-europa.eu
-service-public.fr
-lamoncloa.gob.es
-gov.pl
-suomi.fi
-borger.dk
-belgium.be
-vlada.gov.cz
+ca.gov
+ny.gov
+texas.gov
+mass.gov
+sec.gov
+fdic.gov
+mit.edu
+stanford.edu
+mayoclinic.org
+chase.com
+usbank.com
 1password.com
 bitwarden.com
 proton.me

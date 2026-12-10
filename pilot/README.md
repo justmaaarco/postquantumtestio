@@ -2,7 +2,7 @@
 
 `postquantumtestio` offers a free, permission-first, non-invasive TLS readiness and remediation verification pilot for U.S. organizations preparing for **NIST IR 8547**, **CNSA 2.0**, and browser hybrid ML-KEM adoption (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`).
 
-Eligible participants include U.S. state and local agencies, regional banks and credit unions, healthcare systems, universities, critical-infrastructure operators, and vCISO/MSP teams.
+Eligible participants include U.S. state and local agencies, regional banks and credit unions, healthcare systems, universities, and critical-infrastructure operators.
 
 ---
 

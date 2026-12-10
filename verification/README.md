@@ -36,4 +36,4 @@ If you observe a reproducible mismatch between `postquantumtestio` and OpenSSL 3
 - The target domain and `verification-run.json` entry
 - The raw `openssl s_client` handshake output (with `-tlsextdebug` if applicable)
 
-Note: Some targets behind geo-distributed CDNs (or `pq_forced` endpoints such as `vlada.gov.cz`) may behave differently depending on vantage POP or whether only `X25519MLKEM768` is offered (`-groups X25519MLKEM768` without `:X25519`).
+Note: Some targets behind geo-distributed CDNs (or `pqc_forced` endpoints) may behave differently depending on vantage POP or whether only `X25519MLKEM768` is offered (`-groups X25519MLKEM768` without `:X25519`).
