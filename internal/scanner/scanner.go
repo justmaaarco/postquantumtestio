@@ -1,0 +1,376 @@
+package scanner
+
+import (
+	"context"
+	"crypto/tls"
+	"crypto/x509"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/url"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+)
+
+// Options configures scanner concurrency, timeouts, and trust roots.
+type Options struct {
+	Concurrency int
+	Timeout     time.Duration
+	DefaultPort string
+	RootCAs     *x509.CertPool // nil uses system roots
+	Now         func() time.Time
+}
+
+// Scanner performs concurrent Post-Quantum and classical TLS assessments.
+type Scanner struct {
+	opts Options
+}
+
+// New creates a Scanner with safe defaults applied.
+func New(opts Options) *Scanner {
+	if opts.Concurrency <= 0 {
+		opts.Concurrency = 20
+	}
+	if opts.Timeout <= 0 {
+		opts.Timeout = 8 * time.Second
+	}
+	if opts.DefaultPort == "" {
+		opts.DefaultPort = "443"
+	}
+	if opts.Now == nil {
+		opts.Now = time.Now
+	}
+	return &Scanner{opts: opts}
+}
+
+// NormalizeTarget parses raw inputs like "example.com", "https://example.com/path",
+// "example.com:8443", or "[::1]:443" into host, port, and dial address.
+func NormalizeTarget(raw, defaultPort string) (host, port, address string, err error) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return "", "", "", errors.New("empty target")
+	}
+	if defaultPort == "" {
+		defaultPort = "443"
+	}
+
+	if strings.Contains(trimmed, "://") {
+		u, parseErr := url.Parse(trimmed)
+		if parseErr != nil {
+			return "", "", "", fmt.Errorf("invalid URL %q: %w", raw, parseErr)
+		}
+		if u.Hostname() == "" {
+			return "", "", "", fmt.Errorf("missing hostname in %q", raw)
+		}
+		host = u.Hostname()
+		port = u.Port()
+		if port == "" {
+			port = defaultPort
+		}
+		return host, port, net.JoinHostPort(host, port), nil
+	}
+
+	// Strip trailing path if user passed "example.com/login" without scheme
+	if idx := strings.IndexByte(trimmed, '/'); idx != -1 {
+		trimmed = trimmed[:idx]
+	}
+
+	if h, p, splitErr := net.SplitHostPort(trimmed); splitErr == nil {
+		host = h
+		port = p
+	} else {
+		host = strings.Trim(trimmed, "[]")
+		port = defaultPort
+	}
+
+	if host == "" {
+		return "", "", "", fmt.Errorf("missing hostname in %q", raw)
+	}
+	return host, port, net.JoinHostPort(host, port), nil
+}
+
+// ScanAll scans all targets concurrently while preserving input order.
+func (s *Scanner) ScanAll(ctx context.Context, targets []string, onProgress func(done, total int, res EndpointResult)) []EndpointResult {
+	results := make([]EndpointResult, len(targets))
+	if len(targets) == 0 {
+		return results
+	}
+
+	workerCount := s.opts.Concurrency
+	if workerCount > len(targets) {
+		workerCount = len(targets)
+	}
+
+	type job struct {
+		index  int
+		target string
+	}
+
+	jobs := make(chan job, len(targets))
+	for i, t := range targets {
+		jobs <- job{index: i, target: t}
+	}
+	close(jobs)
+
+	var (
+		wg        sync.WaitGroup
+		mu        sync.Mutex
+		completed int
+	)
+
+	for w := 0; w < workerCount; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for j := range jobs {
+				res := s.ScanOne(ctx, j.target)
+				results[j.index] = res
+
+				if onProgress != nil {
+					mu.Lock()
+					completed++
+					done := completed
+					mu.Unlock()
+					onProgress(done, len(targets), res)
+				}
+			}
+		}()
+	}
+
+	wg.Wait()
+	return results
+}
+
+// ScanOne runs the two-handshake cascade against a single endpoint:
+//  1. Probe 1 pins CurvePreferences strictly to X25519MLKEM768 (TLS 1.3) to test
+//     Post-Quantum hybrid support and classify ~1.2 KB ClientHello intolerance
+//     (clean TLS alert vs. middlebox timeout/blackhole vs. TCP RST/EOF).
+//  2. If Probe 1 fails after TCP succeeded, Probe 2 falls back to classical TLS
+//     to capture the negotiated version, curve, cipher, and certificate chain.
+//
+// Both probes use InsecureSkipVerify with manual X.509 chain verification afterwards
+// so expired or invalid certificates never hide ConnectionState().CurveID.
+func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult {
+	now := s.opts.Now().UTC()
+	res := EndpointResult{
+		Input:     rawTarget,
+		ScannedAt: now,
+	}
+
+	host, port, addr, err := NormalizeTarget(rawTarget, s.opts.DefaultPort)
+	if err != nil {
+		res.Error = err.Error()
+		evaluateResult(&res)
+		return res
+	}
+	res.Host = host
+	res.Port = port
+	res.Address = addr
+
+	// Step 1: Establish TCP first so network/DNS failures are never confused with
+	// TLS middlebox blackholing.
+	tcpConn, tcpMS, err := s.dialTCP(ctx, addr)
+	if err != nil {
+		res.PQCProbe = ProbeDetail{
+			Succeeded:   false,
+			LatencyMS:   tcpMS,
+			FailureKind: FailureTCPUnreachable,
+			Error:       err.Error(),
+		}
+		res.Error = fmt.Sprintf("tcp connect failed: %v", err)
+		evaluateResult(&res)
+		return res
+	}
+	res.TCPConnectMS = tcpMS
+
+	// Step 2: Probe 1 — strict X25519MLKEM768 hybrid handshake
+	pqcCfg := &tls.Config{
+		ServerName:         host,
+		MinVersion:         tls.VersionTLS13,
+		CurvePreferences:   []tls.CurveID{tls.X25519MLKEM768},
+		InsecureSkipVerify: true, // Verified manually via inspectCertificates
+		NextProtos:         []string{"h2", "http/1.1"},
+	}
+
+	pqcState, pqcDetail := s.runTLSHandshake(ctx, tcpConn, pqcCfg)
+	res.PQCProbe = pqcDetail
+
+	if pqcDetail.Succeeded {
+		res.PQCReady = true
+		applyConnectionState(&res, pqcState, host, s.opts.RootCAs, now)
+		evaluateResult(&res)
+		return res
+	}
+
+	// Step 3: Probe 2 — classical TLS fallback
+	fallbackTCP, _, err := s.dialTCP(ctx, addr)
+	if err != nil {
+		res.ClassicalProbe = &ProbeDetail{
+			Succeeded:   false,
+			FailureKind: FailureTCPUnreachable,
+			Error:       err.Error(),
+		}
+		res.Error = fmt.Sprintf("pqc probe failed (%s) and fallback tcp connect failed: %v", pqcDetail.FailureKind, err)
+		evaluateResult(&res)
+		return res
+	}
+
+	classicalCfg := &tls.Config{
+		ServerName: host,
+		MinVersion: tls.VersionTLS10,
+		CurvePreferences: []tls.CurveID{
+			tls.X25519,
+			tls.CurveP256,
+			tls.CurveP384,
+			tls.CurveP521,
+		},
+		InsecureSkipVerify: true, // Verified manually via inspectCertificates
+		NextProtos:         []string{"h2", "http/1.1"},
+	}
+
+	classicalState, classicalDetail := s.runTLSHandshake(ctx, fallbackTCP, classicalCfg)
+	res.ClassicalProbe = &classicalDetail
+
+	if classicalDetail.Succeeded {
+		applyConnectionState(&res, classicalState, host, s.opts.RootCAs, now)
+		// Confirmed ~1.2 KB hybrid ClientHello intolerance: larger PQC ClientHello
+		// timed out (blackholed) or received TCP RST/EOF, while smaller classical
+		// ClientHello succeeded cleanly.
+		if pqcDetail.FailureKind == FailureMiddleboxTimeout || pqcDetail.FailureKind == FailureMiddleboxReset {
+			res.HybridClientHelloIntolerant = true
+		}
+	} else {
+		res.Error = fmt.Sprintf("pqc probe failed (%s: %s); classical probe failed (%s)",
+			pqcDetail.FailureKind, pqcDetail.Error, classicalDetail.Error)
+	}
+
+	evaluateResult(&res)
+	return res
+}
+
+func (s *Scanner) dialTCP(ctx context.Context, addr string) (net.Conn, int64, error) {
+	dialCtx, cancel := context.WithTimeout(ctx, s.opts.Timeout)
+	defer cancel()
+
+	start := time.Now()
+	dialer := &net.Dialer{Timeout: s.opts.Timeout}
+	conn, err := dialer.DialContext(dialCtx, "tcp", addr)
+	elapsed := time.Since(start).Milliseconds()
+	return conn, elapsed, err
+}
+
+func (s *Scanner) runTLSHandshake(ctx context.Context, rawConn net.Conn, cfg *tls.Config) (tls.ConnectionState, ProbeDetail) {
+	defer rawConn.Close()
+
+	hsCtx, cancel := context.WithTimeout(ctx, s.opts.Timeout)
+	defer cancel()
+
+	_ = rawConn.SetDeadline(time.Now().Add(s.opts.Timeout))
+	tlsConn := tls.Client(rawConn, cfg)
+
+	start := time.Now()
+	err := tlsConn.HandshakeContext(hsCtx)
+	elapsed := time.Since(start).Milliseconds()
+
+	if err != nil {
+		return tls.ConnectionState{}, ProbeDetail{
+			Succeeded:   false,
+			LatencyMS:   elapsed,
+			FailureKind: classifyHandshakeError(err),
+			Error:       err.Error(),
+		}
+	}
+
+	return tlsConn.ConnectionState(), ProbeDetail{
+		Succeeded: true,
+		LatencyMS: elapsed,
+	}
+}
+
+func applyConnectionState(res *EndpointResult, st tls.ConnectionState, host string, roots *x509.CertPool, now time.Time) {
+	res.TLSVersion = tlsVersionName(st.Version)
+	res.KeyExchange = curveName(st.CurveID)
+	res.CipherSuite = tls.CipherSuiteName(st.CipherSuite)
+	res.ALPN = st.NegotiatedProtocol
+	res.Certificate = inspectCertificates(st.PeerCertificates, host, roots, now)
+}
+
+func classifyHandshakeError(err error) ProbeFailureKind {
+	if err == nil {
+		return FailureNone
+	}
+
+	// Clean TLS alert from the peer (e.g. handshake_failure, protocol_version, illegal_parameter)
+	var alertErr tls.AlertError
+	if errors.As(err, &alertErr) || strings.Contains(err.Error(), "remote error: tls:") {
+		return FailureCleanTLSAlert
+	}
+
+	// Timeout / silent packet drop (blackhole) after TCP connect succeeded
+	if errors.Is(err, context.DeadlineExceeded) {
+		return FailureMiddleboxTimeout
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return FailureMiddleboxTimeout
+	}
+
+	// TCP RST or abrupt connection close right after ClientHello
+	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, syscall.ECONNRESET) {
+		return FailureMiddleboxReset
+	}
+	lower := strings.ToLower(err.Error())
+	if strings.Contains(lower, "connection reset") ||
+		strings.Contains(lower, "forcibly closed") ||
+		strings.Contains(lower, "broken pipe") ||
+		strings.Contains(lower, "eof") {
+		return FailureMiddleboxReset
+	}
+
+	// Peer responded with a non-TLS version error (e.g. TLS 1.2 server rejecting TLS 1.3-only probe)
+	if strings.Contains(lower, "unsupported version") || strings.Contains(lower, "protocol version") {
+		return FailureCleanTLSAlert
+	}
+
+	return FailureOther
+}
+
+func tlsVersionName(v uint16) string {
+	switch v {
+	case tls.VersionTLS13:
+		return "TLS 1.3"
+	case tls.VersionTLS12:
+		return "TLS 1.2"
+	case tls.VersionTLS11:
+		return "TLS 1.1"
+	case tls.VersionTLS10:
+		return "TLS 1.0"
+	default:
+		if v == 0 {
+			return ""
+		}
+		return fmt.Sprintf("0x%04x", v)
+	}
+}
+
+func curveName(c tls.CurveID) string {
+	switch c {
+	case 0:
+		return "RSA/Static"
+	case tls.X25519MLKEM768:
+		return "X25519MLKEM768"
+	case tls.X25519:
+		return "X25519"
+	case tls.CurveP256:
+		return "P-256"
+	case tls.CurveP384:
+		return "P-384"
+	case tls.CurveP521:
+		return "P-521"
+	default:
+		return c.String()
+	}
+}

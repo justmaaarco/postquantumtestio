@@ -1,0 +1,298 @@
+package main
+
+import (
+	"bufio"
+	"context"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/justmaaarco/postquantumtestio/internal/report"
+	"github.com/justmaaarco/postquantumtestio/internal/scanner"
+)
+
+const toolName = "postquantumtestio"
+
+// toolVersion can be overridden at build time via -ldflags "-X main.toolVersion=v0.1.0".
+var toolVersion = "0.1.0"
+
+func main() {
+	if len(os.Args) < 2 {
+		printUsage(os.Stderr)
+		os.Exit(2)
+	}
+
+	switch os.Args[1] {
+	case "scan":
+		os.Exit(runScan(os.Args[2:]))
+	case "version", "--version", "-v":
+		fmt.Printf("%s %s\n", toolName, toolVersion)
+	case "help", "--help", "-h":
+		printUsage(os.Stdout)
+	default:
+		// Convenience: if user runs `postquantumtestio example.com`, treat it as `postquantumtestio scan example.com`
+		if !strings.HasPrefix(os.Args[1], "-") {
+			os.Exit(runScan(os.Args[1:]))
+		}
+		fmt.Fprintf(os.Stderr, "unknown command %q\n\n", os.Args[1])
+		printUsage(os.Stderr)
+		os.Exit(2)
+	}
+}
+
+func printUsage(w io.Writer) {
+	fmt.Fprintf(w, `postquantumtestio %s — Post-Quantum Cryptography (PQC) & TLS Readiness Scanner
+Website: https://postquantumtest.io
+
+Usage:
+  postquantumtestio scan [flags] [target ...]
+  postquantumtestio version
+
+Examples:
+  # Quick scan of one or more hosts
+  postquantumtestio scan cloudflare.com google.com example.com
+
+  # Scan a client asset list and export CycloneDX CBOM + white-label HTML report
+  postquantumtestio scan -f targets.txt --client "Acme Bank" --author "Northstar Security" \
+    --cbom-out acme.cbom.json --html-out acme-pqc-report.html --json-out acme.json
+
+  # Pipe targets from stdin and output CycloneDX 1.6 CBOM to stdout
+  cat domains.txt | postquantumtestio scan -f - --format cbom > inventory.cbom.json
+
+Scan Flags:
+  -f, --file <path>         Read targets from file (one per line; use "-" for stdin)
+  -c, --concurrency <n>     Concurrent workers (default 20)
+  -t, --timeout <duration>  Per-probe TCP/TLS timeout (default 8s)
+  -p, --port <port>         Default port when omitted (default 443)
+  --format <fmt>            Primary output: table, json, cbom, markdown, html (default table)
+  -o, --output <path>       Write primary output to file instead of stdout
+  --json-out <path>         Also write full JSON report to path
+  --cbom-out <path>         Also write CycloneDX 1.6 CBOM JSON to path
+  --md-out <path>           Also write executive Markdown report to path
+  --html-out <path>         Also write white-label print-to-PDF HTML report to path
+  --client <name>           Client organization name for executive/CBOM reports
+  --author <name>           Consultancy or vCISO name for white-label reports
+  --title <text>            Custom report title
+  --no-color                Disable ANSI colors in table output
+  --quiet                   Suppress stderr progress logs
+`, toolVersion)
+}
+
+func runScan(args []string) int {
+	fs := flag.NewFlagSet("scan", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+
+	var (
+		filePath    string
+		concurrency int
+		timeout     time.Duration
+		defaultPort string
+		format      string
+		outputPath  string
+		jsonOut     string
+		cbomOut     string
+		mdOut       string
+		htmlOut     string
+		clientName  string
+		authorName  string
+		reportTitle string
+		noColor     bool
+		quiet       bool
+	)
+
+	fs.StringVar(&filePath, "f", "", "Read targets from file ('-' for stdin)")
+	fs.StringVar(&filePath, "file", "", "Read targets from file ('-' for stdin)")
+	fs.IntVar(&concurrency, "c", 20, "Concurrent workers")
+	fs.IntVar(&concurrency, "concurrency", 20, "Concurrent workers")
+	fs.DurationVar(&timeout, "t", 8*time.Second, "Per-probe TCP/TLS timeout")
+	fs.DurationVar(&timeout, "timeout", 8*time.Second, "Per-probe TCP/TLS timeout")
+	fs.StringVar(&defaultPort, "p", "443", "Default TLS port")
+	fs.StringVar(&defaultPort, "port", "443", "Default TLS port")
+	fs.StringVar(&format, "format", "table", "Primary output format: table, json, cbom, markdown, html")
+	fs.StringVar(&outputPath, "o", "", "Primary output file path")
+	fs.StringVar(&outputPath, "output", "", "Primary output file path")
+	fs.StringVar(&jsonOut, "json-out", "", "Also write JSON report to file")
+	fs.StringVar(&cbomOut, "cbom-out", "", "Also write CycloneDX 1.6 CBOM to file")
+	fs.StringVar(&mdOut, "md-out", "", "Also write Markdown report to file")
+	fs.StringVar(&htmlOut, "html-out", "", "Also write white-label HTML report to file")
+	fs.StringVar(&clientName, "client", "", "Client name for reports")
+	fs.StringVar(&authorName, "author", "", "Author / consultancy name for reports")
+	fs.StringVar(&reportTitle, "title", "", "Custom report title")
+	fs.BoolVar(&noColor, "no-color", false, "Disable ANSI color output")
+	fs.BoolVar(&quiet, "quiet", false, "Suppress progress output")
+
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+
+	targets, err := collectTargets(filePath, fs.Args())
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error loading targets: %v\n", err)
+		return 1
+	}
+	if len(targets) == 0 {
+		fmt.Fprintln(os.Stderr, "error: no targets provided (pass hostnames as arguments or use -f <file>)")
+		return 2
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	sc := scanner.New(scanner.Options{
+		Concurrency: concurrency,
+		Timeout:     timeout,
+		DefaultPort: defaultPort,
+	})
+
+	started := time.Now().UTC()
+	var progressFn func(done, total int, res scanner.EndpointResult)
+	if !quiet {
+		progressFn = func(done, total int, res scanner.EndpointResult) {
+			fmt.Fprintf(os.Stderr, "\rScanning [%d/%d] %s -> %s (%s)          ",
+				done, total, res.Address, res.Status, res.Grade)
+		}
+	}
+
+	results := sc.ScanAll(ctx, targets, progressFn)
+	if !quiet {
+		fmt.Fprintln(os.Stderr)
+	}
+	completed := time.Now().UTC()
+
+	rep := &scanner.ScanReport{
+		SchemaVersion: scanner.SchemaVersion,
+		ToolName:      toolName,
+		ToolVersion:   toolVersion,
+		StartedAt:     started,
+		CompletedAt:   completed,
+		DurationMS:    completed.Sub(started).Milliseconds(),
+		ClientName:    clientName,
+		AuthorName:    authorName,
+		ReportTitle:   reportTitle,
+		Summary:       scanner.ComputeSummary(results),
+		Results:       results,
+	}
+
+	// Write primary output
+	useColor := !noColor && outputPath == "" && isTerminal(os.Stdout)
+	if err := writePrimaryOutput(format, outputPath, rep, useColor); err != nil {
+		fmt.Fprintf(os.Stderr, "error writing %s output: %v\n", format, err)
+		return 1
+	}
+
+	// Write any additional artifacts requested in the same run
+	extras := []struct {
+		fmtName string
+		path    string
+	}{
+		{"json", jsonOut},
+		{"cbom", cbomOut},
+		{"markdown", mdOut},
+		{"html", htmlOut},
+	}
+	for _, ex := range extras {
+		if ex.path == "" {
+			continue
+		}
+		if err := writePrimaryOutput(ex.fmtName, ex.path, rep, false); err != nil {
+			fmt.Fprintf(os.Stderr, "error writing %s artifact (%s): %v\n", ex.fmtName, ex.path, err)
+			return 1
+		}
+		if !quiet {
+			fmt.Fprintf(os.Stderr, "Wrote %s report: %s\n", ex.fmtName, ex.path)
+		}
+	}
+
+	return 0
+}
+
+func collectTargets(filePath string, positional []string) ([]string, error) {
+	seen := make(map[string]struct{})
+	var targets []string
+	add := func(raw string) {
+		t := strings.TrimSpace(raw)
+		if t == "" || strings.HasPrefix(t, "#") {
+			return
+		}
+		if _, exists := seen[t]; exists {
+			return
+		}
+		seen[t] = struct{}{}
+		targets = append(targets, t)
+	}
+
+	if filePath != "" {
+		var r io.Reader
+		if filePath == "-" {
+			r = os.Stdin
+		} else {
+			f, err := os.Open(filePath)
+			if err != nil {
+				return nil, err
+			}
+			defer f.Close()
+			r = f
+		}
+		sc := bufio.NewScanner(r)
+		for sc.Scan() {
+			add(sc.Text())
+		}
+		if err := sc.Err(); err != nil {
+			return nil, err
+		}
+	}
+
+	for _, arg := range positional {
+		add(arg)
+	}
+
+	return targets, nil
+}
+
+func writePrimaryOutput(format, path string, rep *scanner.ScanReport, useColor bool) error {
+	var w io.Writer = os.Stdout
+	var f *os.File
+	if path != "" {
+		if dir := filepath.Dir(path); dir != "" && dir != "." {
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				return err
+			}
+		}
+		var err error
+		f, err = os.Create(path)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		w = f
+	}
+
+	switch strings.ToLower(strings.TrimSpace(format)) {
+	case "table":
+		return report.WriteTable(w, rep, useColor)
+	case "json":
+		return report.WriteJSON(w, rep)
+	case "cbom":
+		return report.WriteCBOM(w, rep)
+	case "md", "markdown":
+		return report.WriteMarkdown(w, rep)
+	case "html":
+		return report.WriteHTML(w, rep)
+	default:
+		return fmt.Errorf("unsupported format %q (expected: table, json, cbom, markdown, html)", format)
+	}
+}
+
+func isTerminal(f *os.File) bool {
+	info, err := f.Stat()
+	if err != nil {
+		return false
+	}
+	return (info.Mode() & os.ModeCharDevice) != 0
+}

@@ -1,0 +1,25 @@
+# Binaries
+/postquantumtestio
+/postquantumtestio.exe
+/elliot
+/elliot.exe
+/bin/
+/dist/
+
+# Test & coverage
+*.test
+*.out
+coverage.html
+
+# Generated reports
+/reports/
+*.cbom.json
+*-report.html
+*-report.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

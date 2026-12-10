@@ -1,0 +1,281 @@
+package scanner
+
+import (
+	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/binary"
+	"io"
+	"math/big"
+	"net"
+	"testing"
+	"time"
+)
+
+func generateTestCert(t *testing.T, notBefore, notAfter time.Time) (tls.Certificate, *x509.CertPool) {
+	t.Helper()
+
+	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatalf("generate key: %v", err)
+	}
+
+	tmpl := &x509.Certificate{
+		SerialNumber: big.NewInt(1),
+		Subject: pkix.Name{
+			CommonName:   "localhost",
+			Organization: []string{"PostQuantumTest.io Test CA"},
+		},
+		NotBefore:             notBefore,
+		NotAfter:              notAfter,
+		KeyUsage:              x509.KeyUsageKeyEncipherment | x509.KeyUsageDigitalSignature | x509.KeyUsageCertSign,
+		ExtKeyUsage:           []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+		BasicConstraintsValid: true,
+		IsCA:                  true,
+		DNSNames:              []string{"localhost"},
+		IPAddresses:           []net.IP{net.ParseIP("127.0.0.1")},
+	}
+
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &priv.PublicKey, priv)
+	if err != nil {
+		t.Fatalf("create cert: %v", err)
+	}
+
+	parsed, err := x509.ParseCertificate(der)
+	if err != nil {
+		t.Fatalf("parse cert: %v", err)
+	}
+
+	pool := x509.NewCertPool()
+	pool.AddCert(parsed)
+
+	tlsCert := tls.Certificate{
+		Certificate: [][]byte{der},
+		PrivateKey:  priv,
+		Leaf:        parsed,
+	}
+	return tlsCert, pool
+}
+
+func startTLSServer(t *testing.T, cfg *tls.Config) (string, func()) {
+	t.Helper()
+
+	ln, err := tls.Listen("tcp", "127.0.0.1:0", cfg)
+	if err != nil {
+		t.Fatalf("tls listen: %v", err)
+	}
+
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func(c net.Conn) {
+				defer c.Close()
+				_ = c.(*tls.Conn).Handshake()
+			}(conn)
+		}
+	}()
+
+	return ln.Addr().String(), func() { _ = ln.Close() }
+}
+
+func TestNormalizeTarget(t *testing.T) {
+	tests := []struct {
+		raw      string
+		wantHost string
+		wantPort string
+		wantAddr string
+	}{
+		{"example.com", "example.com", "443", "example.com:443"},
+		{"https://api.example.com/v1/health", "api.example.com", "443", "api.example.com:443"},
+		{"https://example.com:8443/foo", "example.com", "8443", "example.com:8443"},
+		{"example.com:9443", "example.com", "9443", "example.com:9443"},
+		{"example.com/path", "example.com", "443", "example.com:443"},
+	}
+
+	for _, tc := range tests {
+		h, p, a, err := NormalizeTarget(tc.raw, "443")
+		if err != nil {
+			t.Fatalf("NormalizeTarget(%q) unexpected error: %v", tc.raw, err)
+		}
+		if h != tc.wantHost || p != tc.wantPort || a != tc.wantAddr {
+			t.Errorf("NormalizeTarget(%q) = (%q,%q,%q), want (%q,%q,%q)",
+				tc.raw, h, p, a, tc.wantHost, tc.wantPort, tc.wantAddr)
+		}
+	}
+}
+
+func TestScanOne_PQCReady(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+
+	addr, stop := startTLSServer(t, &tls.Config{
+		Certificates:     []tls.Certificate{cert},
+		MinVersion:       tls.VersionTLS13,
+		CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519},
+	})
+	defer stop()
+
+	_, port, _ := net.SplitHostPort(addr)
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+	if !res.PQCReady {
+		t.Fatalf("expected PQCReady=true, got false (error=%q, probe=%+v)", res.Error, res.PQCProbe)
+	}
+	if res.Status != StatusPQCReady {
+		t.Errorf("Status = %q, want %q", res.Status, StatusPQCReady)
+	}
+	if res.KeyExchange != "X25519MLKEM768" {
+		t.Errorf("KeyExchange = %q, want X25519MLKEM768", res.KeyExchange)
+	}
+	if res.Grade != "A" {
+		t.Errorf("Grade = %q, want A (findings=%+v)", res.Grade, res.Findings)
+	}
+	if res.Certificate == nil || !res.Certificate.ChainValid || res.Certificate.IsExpired {
+		t.Errorf("expected valid non-expired certificate, got %+v", res.Certificate)
+	}
+}
+
+func TestScanOne_ExpiredCertStillCapturesCurveID(t *testing.T) {
+	now := time.Now().UTC()
+	// Expired 10 days ago
+	cert, pool := generateTestCert(t, now.Add(-100*24*time.Hour), now.Add(-10*24*time.Hour))
+
+	addr, stop := startTLSServer(t, &tls.Config{
+		Certificates:     []tls.Certificate{cert},
+		MinVersion:       tls.VersionTLS13,
+		CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},
+	})
+	defer stop()
+
+	_, port, _ := net.SplitHostPort(addr)
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+	if !res.PQCReady || res.KeyExchange != "X25519MLKEM768" {
+		t.Fatalf("expected CurveID X25519MLKEM768 even with expired cert, got PQCReady=%v KeyExchange=%q", res.PQCReady, res.KeyExchange)
+	}
+	if res.Certificate == nil || !res.Certificate.IsExpired {
+		t.Fatalf("expected IsExpired=true, got %+v", res.Certificate)
+	}
+	if res.Grade == "A" {
+		t.Errorf("expected downgraded grade for expired cert, got A")
+	}
+}
+
+func TestScanOne_ClassicalOnlyCleanAlert(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+
+	addr, stop := startTLSServer(t, &tls.Config{
+		Certificates:     []tls.Certificate{cert},
+		MinVersion:       tls.VersionTLS13,
+		CurvePreferences: []tls.CurveID{tls.X25519},
+	})
+	defer stop()
+
+	_, port, _ := net.SplitHostPort(addr)
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+	if res.PQCReady {
+		t.Fatalf("expected PQCReady=false on classical-only server")
+	}
+	if res.PQCProbe.FailureKind != FailureCleanTLSAlert {
+		t.Errorf("PQCProbe.FailureKind = %q, want %q (err=%q)", res.PQCProbe.FailureKind, FailureCleanTLSAlert, res.PQCProbe.Error)
+	}
+	if res.HybridClientHelloIntolerant {
+		t.Errorf("expected HybridClientHelloIntolerant=false for clean TLS alert")
+	}
+	if res.KeyExchange != "X25519" {
+		t.Errorf("KeyExchange = %q, want X25519", res.KeyExchange)
+	}
+	if res.Status != StatusClassicalOnly {
+		t.Errorf("Status = %q, want %q", res.Status, StatusClassicalOnly)
+	}
+}
+
+func TestScanOne_MiddleboxHybridClientHelloReset(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+
+	classicalTLS := &tls.Config{
+		Certificates:     []tls.Certificate{cert},
+		MinVersion:       tls.VersionTLS13,
+		CurvePreferences: []tls.CurveID{tls.X25519},
+	}
+
+	// Simulate an intolerant middlebox: inspect first TLS record length;
+	// if ClientHello > 1000 bytes (~1.2 KB hybrid ML-KEM), drop/close connection abruptly!
+	// Otherwise forward into normal classical TLS 1.3 handshake.
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("tcp listen: %v", err)
+	}
+	defer ln.Close()
+
+	go func() {
+		for {
+			conn, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func(c net.Conn) {
+				defer c.Close()
+				header := make([]byte, 5)
+				if _, err := io.ReadFull(c, header); err != nil {
+					return
+				}
+				recLen := int(binary.BigEndian.Uint16(header[3:5]))
+				if recLen > 1000 {
+					// Simulate intolerant firewall closing connection immediately (EOF/RST)
+					return
+				}
+				pc := &prefixConn{Conn: c, prefix: header}
+				tlsConn := tls.Server(pc, classicalTLS)
+				_ = tlsConn.Handshake()
+			}(conn)
+		}
+	}()
+
+	_, port, _ := net.SplitHostPort(ln.Addr().String())
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+	if res.PQCReady {
+		t.Fatalf("expected PQCReady=false")
+	}
+	if !res.HybridClientHelloIntolerant {
+		t.Fatalf("expected HybridClientHelloIntolerant=true, got false (probe=%+v)", res.PQCProbe)
+	}
+	if res.PQCProbe.FailureKind != FailureMiddleboxReset {
+		t.Errorf("PQCProbe.FailureKind = %q, want %q", res.PQCProbe.FailureKind, FailureMiddleboxReset)
+	}
+	if res.Status != StatusIntolerant {
+		t.Errorf("Status = %q, want %q", res.Status, StatusIntolerant)
+	}
+	if res.KeyExchange != "X25519" {
+		t.Errorf("KeyExchange = %q, want X25519", res.KeyExchange)
+	}
+}
+
+type prefixConn struct {
+	net.Conn
+	prefix []byte
+}
+
+func (p *prefixConn) Read(b []byte) (int, error) {
+	if len(p.prefix) > 0 {
+		n := copy(b, p.prefix)
+		p.prefix = p.prefix[n:]
+		return n, nil
+	}
+	return p.Conn.Read(b)
+}

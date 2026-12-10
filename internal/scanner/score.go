@@ -1,0 +1,243 @@
+package scanner
+
+import (
+	"fmt"
+	"math"
+)
+
+const expiringSoonThresholdDays = 30
+
+// evaluateResult computes status, findings, and letter grade for a scanned endpoint.
+func evaluateResult(res *EndpointResult) {
+	if res.Error != "" && res.TLSVersion == "" {
+		res.Status = StatusUnreachable
+		res.Grade = "N/A"
+		return
+	}
+
+	score := 100
+	var findings []Finding
+
+	// 1. Key exchange & Post-Quantum readiness
+	if !res.PQCReady {
+		score -= 25
+		findings = append(findings, Finding{
+			Code:        "HNDL_EXPOSURE",
+			Severity:    SeverityMedium,
+			Title:       "No Post-Quantum Hybrid Key Exchange (X25519MLKEM768)",
+			Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) and did not accept X25519MLKEM768. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.", valueOrUnknown(res.KeyExchange)),
+			Remediation: "Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5+ / Go 1.24+ / BoringSSL) and enable X25519MLKEM768 alongside TLS 1.3.",
+			Frameworks:  []string{"NIST IR 8547", "CNSA 2.0", "EU DORA", "EU NIS2"},
+		})
+	}
+
+	// 2. Hybrid ClientHello middlebox intolerance
+	if res.HybridClientHelloIntolerant {
+		score -= 25
+		kindDesc := "dropped/timed out"
+		if res.PQCProbe.FailureKind == FailureMiddleboxReset {
+			kindDesc = "sent a TCP RST / premature EOF"
+		}
+		findings = append(findings, Finding{
+			Code:        "HYBRID_CLIENTHELLO_INTOLERANCE",
+			Severity:    SeverityHigh,
+			Title:       "Middlebox Intolerance to ~1.2 KB Hybrid ClientHello",
+			Description: fmt.Sprintf("Endpoint %s when presented with a ~1.2 KB X25519MLKEM768 ClientHello, but succeeded on a smaller classical handshake. Modern browsers and Go/OpenSSL clients sending hybrid key shares by default may experience connection failures or latency spikes.", kindDesc),
+			Remediation: "Inspect perimeter firewalls, WAFs, DPI appliances, and legacy load balancers for fragmented ClientHello or TLS 1.3 extension size limits; update firmware or bypass deep TLS inspection for compliant TLS 1.3 traffic.",
+			Frameworks:  []string{"RFC 8446", "EU DORA (Operational Resilience)"},
+		})
+	}
+
+	// 3. TLS Protocol Version
+	isLegacyTLS := res.TLSVersion == "TLS 1.0" || res.TLSVersion == "TLS 1.1" || res.TLSVersion == "TLS 1.2"
+	switch res.TLSVersion {
+	case "TLS 1.0", "TLS 1.1":
+		score -= 45
+		findings = append(findings, Finding{
+			Code:        "DEPRECATED_TLS_VERSION",
+			Severity:    SeverityCritical,
+			Title:       fmt.Sprintf("Deprecated Protocol Negotiated (%s)", res.TLSVersion),
+			Description: "Endpoint negotiated an obsolete TLS version deprecated by RFC 8996 and prohibited by modern compliance frameworks.",
+			Remediation: "Disable TLS 1.0 and TLS 1.1 immediately and enforce TLS 1.3 (with TLS 1.2 AEAD-only fallback if legacy clients require it).",
+			Frameworks:  []string{"PCI DSS 4.0", "EU DORA", "EU NIS2", "NIST SP 800-52r2"},
+		})
+	case "TLS 1.2":
+		score -= 15
+		findings = append(findings, Finding{
+			Code:        "NO_TLS_1_3",
+			Severity:    SeverityMedium,
+			Title:       "TLS 1.3 Not Supported (TLS 1.2 Fallback)",
+			Description: "Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.",
+			Remediation: "Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.",
+			Frameworks:  []string{"NIST SP 800-52r2", "CNSA 2.0", "EU NIS2"},
+		})
+	}
+
+	// 4. Certificate checks (captured even when expired thanks to manual x509 verify)
+	if res.Certificate != nil {
+		cert := res.Certificate
+		if cert.IsExpired {
+			score -= 40
+			findings = append(findings, Finding{
+				Code:        "CERT_EXPIRED",
+				Severity:    SeverityCritical,
+				Title:       "TLS Certificate Expired",
+				Description: fmt.Sprintf("Certificate expired on %s (%d days ago).", cert.NotAfter.Format("2006-01-02"), -cert.DaysUntilExpiry),
+				Remediation: "Renew and deploy a valid certificate immediately; automate renewals via ACME.",
+				Frameworks:  []string{"EU DORA", "ISO 27001", "SOC 2"},
+			})
+		} else if cert.DaysUntilExpiry <= expiringSoonThresholdDays {
+			score -= 10
+			findings = append(findings, Finding{
+				Code:        "CERT_EXPIRING_SOON",
+				Severity:    SeverityLow,
+				Title:       fmt.Sprintf("TLS Certificate Expiring in %d Days", cert.DaysUntilExpiry),
+				Description: fmt.Sprintf("Certificate expires on %s.", cert.NotAfter.Format("2006-01-02")),
+				Remediation: "Verify automated certificate renewal is healthy before expiry.",
+				Frameworks:  []string{"EU DORA", "ISO 27001"},
+			})
+		}
+
+		if !cert.ChainValid && !cert.IsExpired {
+			score -= 25
+			findings = append(findings, Finding{
+				Code:        "CERT_CHAIN_INVALID",
+				Severity:    SeverityHigh,
+				Title:       "Certificate Chain Validation Failed",
+				Description: fmt.Sprintf("Manual X.509 verification failed: %s", cert.VerifyError),
+				Remediation: "Ensure the full intermediate certificate chain is served and SANs match the endpoint hostname.",
+				Frameworks:  []string{"ISO 27001", "SOC 2", "PCI DSS 4.0"},
+			})
+		}
+
+		if cert.PublicKeyAlgorithm == "RSA" && cert.KeySizeBits > 0 && cert.KeySizeBits < 2048 {
+			score -= 35
+			findings = append(findings, Finding{
+				Code:        "WEAK_RSA_KEY",
+				Severity:    SeverityCritical,
+				Title:       fmt.Sprintf("Weak RSA Public Key (%d-bit)", cert.KeySizeBits),
+				Description: "RSA keys smaller than 2048 bits do not meet baseline cryptographic strength requirements.",
+				Remediation: "Re-issue certificate with ECDSA P-256/P-384 or RSA >= 2048-bit (3072-bit recommended during PQC transition).",
+				Frameworks:  []string{"NIST IR 8547", "PCI DSS 4.0"},
+			})
+		}
+	}
+
+	// Determine primary status
+	switch {
+	case res.PQCReady:
+		res.Status = StatusPQCReady
+	case res.HybridClientHelloIntolerant:
+		res.Status = StatusIntolerant
+	case isLegacyTLS:
+		res.Status = StatusLegacyTLS
+	default:
+		res.Status = StatusClassicalOnly
+	}
+
+	res.Findings = findings
+	res.Grade = scoreToGrade(score)
+}
+
+func scoreToGrade(score int) string {
+	switch {
+	case score >= 90:
+		return "A"
+	case score >= 75:
+		return "B"
+	case score >= 60:
+		return "C"
+	case score >= 40:
+		return "D"
+	default:
+		return "F"
+	}
+}
+
+func valueOrUnknown(v string) string {
+	if v == "" {
+		return "unknown"
+	}
+	return v
+}
+
+// ComputeSummary aggregates metrics across all endpoint results.
+func ComputeSummary(results []EndpointResult) SummaryStats {
+	s := SummaryStats{
+		TotalTargets: len(results),
+		GradeDistribution: map[string]int{
+			"A":   0,
+			"B":   0,
+			"C":   0,
+			"D":   0,
+			"F":   0,
+			"N/A": 0,
+		},
+	}
+
+	gradePoints := 0
+	for _, r := range results {
+		s.GradeDistribution[r.Grade]++
+
+		if r.Status == StatusUnreachable {
+			s.Unreachable++
+			continue
+		}
+		s.Reachable++
+
+		if r.PQCReady {
+			s.PQCReady++
+		} else {
+			switch r.PQCProbe.FailureKind {
+			case FailureMiddleboxTimeout:
+				s.MiddleboxTimeouts++
+			case FailureMiddleboxReset:
+				s.MiddleboxResets++
+			case FailureCleanTLSAlert:
+				s.CleanTLSAlerts++
+			}
+		}
+
+		if r.HybridClientHelloIntolerant {
+			s.HybridIntolerant++
+		}
+
+		switch r.Status {
+		case StatusClassicalOnly:
+			s.ClassicalOnly++
+		case StatusLegacyTLS:
+			s.LegacyTLS++
+		}
+
+		if r.Certificate != nil {
+			if r.Certificate.IsExpired {
+				s.ExpiredCerts++
+			} else if r.Certificate.DaysUntilExpiry <= expiringSoonThresholdDays {
+				s.ExpiringSoonCerts++
+			}
+			if !r.Certificate.ChainValid {
+				s.InvalidCertChains++
+			}
+		}
+
+		switch r.Grade {
+		case "A":
+			gradePoints += 100
+		case "B":
+			gradePoints += 80
+		case "C":
+			gradePoints += 65
+		case "D":
+			gradePoints += 45
+		case "F":
+			gradePoints += 15
+		}
+	}
+
+	if s.Reachable > 0 {
+		s.PQCReadinessPct = math.Round((float64(s.PQCReady)/float64(s.Reachable))*1000) / 10
+		s.OverallReadinessScore = int(math.Round(float64(gradePoints) / float64(s.Reachable)))
+	}
+
+	return s
+}

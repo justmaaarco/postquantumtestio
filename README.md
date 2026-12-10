@@ -1,0 +1,174 @@
+# postquantumtestio
+
+**Fast, zero-dependency Post-Quantum Cryptography (PQC) & TLS readiness CLI with CycloneDX 1.6 CBOM and white-label executive reporting.**
+
+Official open-source CLI from **[postquantumtest.io](https://postquantumtest.io)** — built in pure Go (`crypto/tls`, Go 1.25+) for **vCISOs, security consultancies, and infrastructure teams** preparing for **NIST IR 8547, CNSA 2.0, EU DORA, and NIS2**.
+
+<p align="left">
+  <a href="https://postquantumtest.io"><strong>🌐 Run an instant check online at postquantumtest.io</strong></a>
+</p>
+
+<p align="left">
+  <a href="https://buymeacoffee.com/gtavihdrsettings" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
+  </a>
+</p>
+
+---
+
+## Why postquantumtestio?
+
+Most TLS scanners only tell you whether a server speaks TLS 1.3. Turning on Post-Quantum hybrid key exchange (`X25519MLKEM768`) in production exposes two real-world blind spots:
+
+1. **Expired/invalid certs hide cryptographic telemetry** — Standard TLS clients abort before you can inspect the negotiated key exchange. `postquantumtestio` runs `InsecureSkipVerify` during the probe and performs **manual `x509` chain verification afterwards**, so you always capture `ConnectionState().CurveID` *and* still catch expired/broken chains.
+2. **~1.2 KB hybrid `ClientHello` middlebox intolerance** — Legacy firewalls, WAFs, and DPI load balancers frequently blackhole (timeout) or TCP-reset larger ML-KEM `ClientHello` packets while accepting classical TLS. `postquantumtestio` separates **TCP connect** from **TLS handshake** in a two-handshake cascade to distinguish:
+   - `clean_tls_alert` (server cleanly rejected `X25519MLKEM768`, no middlebox breakage)
+   - `middlebox_timeout` (TCP succeeded, hybrid `ClientHello` silently dropped / blackholed)
+   - `middlebox_reset` (TCP `RST` or abrupt `EOF` right after sending hybrid `ClientHello`)
+   - `tcp_unreachable` (host/port unreachable)
+
+Prefer a hosted web scan with subdomain discovery, STARTTLS mail checks, and monthly grade-change monitoring? Try **[postquantumtest.io](https://postquantumtest.io)**.
+
+---
+
+## Features
+
+- **Two-handshake PQC cascade**:
+  1. Strict TLS 1.3 probe pinned to `X25519MLKEM768`
+  2. Classical fallback probe (`X25519`, `P-256`, `P-384`, `P-521`, TLS 1.0–1.3) when Probe 1 fails
+- **Confirmed middlebox intolerance detection**: Flags endpoints where the ~1.2 KB hybrid `ClientHello` timed out or reset, while a smaller classical handshake succeeded.
+- **Manual X.509 certificate inspection**: Public key algorithm/bits, expiry countdown, chain validity, SANs, and SHA-256 fingerprint—even on expired certificates.
+- **CycloneDX 1.6 CBOM export (`--format cbom` / `--cbom-out`)**: Machine-readable Cryptographic Bill of Materials with `nistQuantumSecurityLevel` mapped for auditors and GRC platforms.
+- **White-label executive reports (`--html-out` / `--md-out`)**: Self-contained, print-to-PDF HTML and Markdown reports with `--client` and `--author` branding and a 30/60/90-day remediation roadmap.
+- **Cross-platform, zero external dependencies**: Pure Go standard library, single static binary for **macOS, Linux, and Windows**.
+
+---
+
+## Installation
+
+### Prebuilt Binaries (macOS, Linux, Windows)
+
+Download the latest archive for your OS and architecture from **GitHub Releases** (`darwin_arm64`, `darwin_amd64`, `linux_amd64`, `linux_arm64`, `windows_amd64`, `windows_arm64`) and verify against `checksums.txt`.
+
+**macOS (Apple Silicon / Intel) & Linux:**
+
+```bash
+# Example for macOS Apple Silicon (replace version / os / arch as needed)
+curl -sSL https://github.com/justmaaarco/postquantumtestio/releases/latest/download/postquantumtestio_0.1.0_darwin_arm64.tar.gz | tar -xz
+sudo mv postquantumtestio /usr/local/bin/postquantumtestio
+postquantumtestio version
+```
+
+> **macOS note:** If Gatekeeper warns on an unsigned binary downloaded via browser, run `xattr -d com.apple.quarantine /usr/local/bin/postquantumtestio`.
+
+### Install via Go (macOS, Linux, Windows)
+
+Requires **Go 1.25+**.
+
+```bash
+go install github.com/justmaaarco/postquantumtestio/cmd/postquantumtestio@latest
+```
+
+### Build from Source / Cross-Compile All Platforms
+
+```bash
+git clone https://github.com/justmaaarco/postquantumtestio.git
+cd postquantumtestio
+go build -o postquantumtestio ./cmd/postquantumtestio
+
+# Cross-compile macOS, Linux, and Windows release archives into dist/
+make build-all                         # macOS / Linux
+.\scripts\build-all.ps1 -Version 0.1.0 # Windows PowerShell
+```
+
+---
+
+## Quick Start
+
+### Scan one or more domains
+
+```bash
+postquantumtestio scan cloudflare.com google.com github.com
+```
+
+### Generate a full vCISO / consultancy client deliverable in one pass
+
+```bash
+postquantumtestio scan -f client-domains.txt \
+  --client "Acme Bank" \
+  --author "Northstar Security Advisory" \
+  --cbom-out reports/acme.cbom.json \
+  --html-out reports/acme-pqc-report.html \
+  --md-out reports/acme-pqc-report.md \
+  --json-out reports/acme-raw.json
+```
+
+Open `reports/acme-pqc-report.html` in any browser and press **Ctrl/Cmd+P -> Save as PDF** for a clean, offline-safe client deliverable.
+
+### Export CycloneDX 1.6 CBOM from stdin
+
+```bash
+cat domains.txt | postquantumtestio scan -f - --format cbom --quiet > inventory.cbom.json
+```
+
+---
+
+## CLI Reference
+
+```text
+postquantumtestio scan [flags] [target ...]
+
+Flags:
+  -f, --file <path>         Read targets from file (one per line; "-" for stdin)
+  -c, --concurrency <n>     Concurrent workers (default 20)
+  -t, --timeout <duration>  Per-probe TCP/TLS timeout (default 8s)
+  -p, --port <port>         Default port when omitted (default 443)
+  --format <fmt>            Primary output: table, json, cbom, markdown, html (default table)
+  -o, --output <path>       Write primary output to file instead of stdout
+  --json-out <path>         Also write full JSON report to path
+  --cbom-out <path>         Also write CycloneDX 1.6 CBOM JSON to path
+  --md-out <path>           Also write executive Markdown report to path
+  --html-out <path>         Also write white-label print-to-PDF HTML report to path
+  --client <name>           Client organization name for executive/CBOM reports
+  --author <name>           Consultancy or vCISO name for white-label reports
+  --title <text>            Custom report title
+  --no-color                Disable ANSI colors in table output
+  --quiet                   Suppress stderr progress logs
+```
+
+---
+
+## Support the Project
+
+If `postquantumtestio` saved you time on an audit or migration, you can support ongoing development:
+
+<a href="https://buymeacoffee.com/gtavihdrsettings" target="_blank" rel="noopener noreferrer">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
+</a>
+
+Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https://postquantumtest.io)**.
+
+---
+
+## Roadmap
+
+- [x] Two-handshake `X25519MLKEM768` cascade + classical fallback
+- [x] Hybrid `ClientHello` middlebox timeout/reset vs. clean TLS alert classification
+- [x] Manual `x509` chain verification & certificate hygiene findings
+- [x] CycloneDX 1.6 CBOM JSON export
+- [x] White-label executive HTML (print-to-PDF) & Markdown reports
+- [x] Prebuilt macOS, Linux, and Windows release binaries
+- [ ] STARTTLS support (`SMTP`, `IMAP`, `PostgreSQL`) & non-HTTPS TLS services
+- [ ] Certificate Transparency (CT) subdomain discovery helper
+- [ ] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
+- [ ] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
+
+---
+
+## Responsible Use
+
+Only scan endpoints you own or have explicit written authorization to assess. See [SECURITY.md](SECURITY.md).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
