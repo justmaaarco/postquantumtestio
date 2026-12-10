@@ -8,7 +8,7 @@ import (
 	"github.com/justmaaarco/postquantumtestio/internal/scanner"
 )
 
-// WriteMarkdown renders a white-label executive Post-Quantum Readiness Assessment in Markdown.
+// WriteMarkdown renders an executive Post-Quantum Readiness Assessment in Markdown.
 func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 	title := rep.ReportTitle
 	if title == "" {
@@ -23,6 +23,19 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 		fmt.Fprintf(w, "**Prepared by:** %s  \n", mdText(rep.AuthorName))
 	}
 	fmt.Fprintf(w, "**Assessment Date:** %s UTC  \n", rep.CompletedAt.UTC().Format("2006-01-02 15:04"))
+	if rep.Vantage != "" {
+		fmt.Fprintf(w, "**Vantage:** %s  \n", mdText(rep.Vantage))
+	}
+	if rep.MethodologyVersion != "" || rep.GoVersion != "" {
+		var metaParts []string
+		if rep.MethodologyVersion != "" {
+			metaParts = append(metaParts, "Methodology v"+mdText(rep.MethodologyVersion))
+		}
+		if rep.GoVersion != "" {
+			metaParts = append(metaParts, mdText(rep.GoVersion))
+		}
+		fmt.Fprintf(w, "**Environment:** %s  \n", strings.Join(metaParts, " · "))
+	}
 	fmt.Fprintf(w, "**Scanner:** %s %s ([postquantumtest.io](https://postquantumtest.io))\n\n", rep.ToolName, rep.ToolVersion)
 
 	s := rep.Summary
@@ -30,7 +43,8 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 	fmt.Fprintf(w, "| Metric | Value |\n|---|---|\n")
 	fmt.Fprintf(w, "| **Overall Readiness Score** | **%d / 100** |\n", s.OverallReadinessScore)
 	fmt.Fprintf(w, "| **Targets Scanned / Reachable** | %d / %d (Unreachable: %d) |\n", s.TotalTargets, s.Reachable, s.Unreachable)
-	fmt.Fprintf(w, "| **PQC Ready (Hybrid ML-KEM)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "| **PQC Ready (Hybrid ML-KEM Default)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "| **PQC Supported Only When Forced** | %d |\n", s.PQCForced)
 	fmt.Fprintf(w, "| **Classical Only (HNDL Exposed)** | %d |\n", s.ClassicalOnly)
 	fmt.Fprintf(w, "| **Legacy TLS (<= TLS 1.2)** | %d |\n", s.LegacyTLS)
 	fmt.Fprintf(w, "| **Hybrid `ClientHello` Intolerant** | %d (%d timeout/blackhole, %d TCP RST/EOF, %d clean TLS alert) |\n",
@@ -89,7 +103,7 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 	fmt.Fprintf(w, "## Recommended 30 / 60 / 90-Day Roadmap\n\n")
 	fmt.Fprintf(w, "1. **Immediate (0-30 days):** Resolve any expired or invalid certificates, disable TLS 1.0/1.1, and remediate any endpoints exhibiting ~1.2 KB hybrid `ClientHello` middlebox blackholing/resets.\n")
 	fmt.Fprintf(w, "2. **Short-term (30-60 days):** Upgrade TLS 1.2-only endpoints to TLS 1.3 and enable hybrid Post-Quantum key exchange (`X25519MLKEM768`) on public ingress, CDNs, and API gateways to mitigate Harvest-Now-Decrypt-Later (HNDL) risk.\n")
-	fmt.Fprintf(w, "3. **Ongoing (60-90+ days):** Maintain a living CycloneDX Cryptographic Bill of Materials (CBOM) for NIST IR 8547, CNSA 2.0, EU DORA, and NIS2 audits, and continuously monitor for regressions across subdomains and third-party vendor endpoints.\n")
+	fmt.Fprintf(w, "3. **Ongoing (60-90+ days):** Maintain a living CycloneDX Cryptographic Bill of Materials (CBOM) aligned with NIST IR 8547, NIST SP 800-52r2, CNSA 2.0, and RFC 10024, and monitor endpoints for regressions.\n")
 
 	return nil
 }

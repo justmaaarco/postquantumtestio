@@ -40,6 +40,22 @@ func sampleReport() *scanner.ScanReport {
 			},
 		},
 		{
+			Input:                  "forced.example.com",
+			Host:                   "forced.example.com",
+			Port:                   "443",
+			Address:                "forced.example.com:443",
+			ScannedAt:              now,
+			Status:                 scanner.StatusPQCForced,
+			Grade:                  "B",
+			PQCReady:               false,
+			PQCSupportedWhenForced: true,
+			ForcedPQCKeyExchange:   "X25519MLKEM768",
+			TLSVersion:             "TLS 1.3",
+			KeyExchange:            "X25519",
+			CipherSuite:            "TLS_AES_128_GCM_SHA256",
+			PQCProbe:               scanner.ProbeDetail{Succeeded: true, LatencyMS: 22},
+		},
+		{
 			Input:                       "legacy.example.com",
 			Host:                        "legacy.example.com",
 			Port:                        "443",
@@ -65,23 +81,26 @@ func sampleReport() *scanner.ScanReport {
 					Title:       "Middlebox Intolerance",
 					Description: "Dropped ~1.2 KB hybrid ClientHello",
 					Remediation: "Update firewall firmware",
-					Frameworks:  []string{"EU DORA"},
+					Frameworks:  []string{"NIST SP 800-52r2"},
 				},
 			},
 		},
 	}
 
 	return &scanner.ScanReport{
-		SchemaVersion: scanner.SchemaVersion,
-		ToolName:      "postquantumtestio",
-		ToolVersion:   "0.1.0",
-		StartedAt:     now,
-		CompletedAt:   now.Add(2 * time.Second),
-		DurationMS:    2000,
-		ClientName:    `<script>alert("xss")</script> Acme Bank`,
-		AuthorName:    "Northstar vCISO",
-		Summary:       scanner.ComputeSummary(results),
-		Results:       results,
+		SchemaVersion:      scanner.SchemaVersion,
+		MethodologyVersion: scanner.MethodologyVersion,
+		ToolName:           "postquantumtestio",
+		ToolVersion:        "0.2.0",
+		GoVersion:          "go1.26.0",
+		Vantage:            "us-east",
+		StartedAt:          now,
+		CompletedAt:        now.Add(2 * time.Second),
+		DurationMS:         2000,
+		ClientName:         `<script>alert("xss")</script> Acme Bank`,
+		AuthorName:         "Marco Di Rosa",
+		Summary:            scanner.ComputeSummary(results),
+		Results:            results,
 	}
 }
 
@@ -107,6 +126,9 @@ func TestWriteCBOM(t *testing.T) {
 	}
 	if !strings.Contains(buf.String(), `"assetType": "certificate"`) {
 		t.Errorf("expected certificate asset in CBOM output")
+	}
+	if !strings.Contains(buf.String(), `"postquantumtestio:pqc_supported_when_forced"`) {
+		t.Errorf("expected pqc_supported_when_forced property in CBOM output")
 	}
 
 	// Verify SecP384r1MLKEM1024 maps to NIST Quantum Security Level 5 (CNSA 2.0)
@@ -155,5 +177,11 @@ func TestWriteMarkdownAndTable(t *testing.T) {
 	}
 	if !strings.Contains(tblBuf.String(), "X25519MLKEM768") {
 		t.Errorf("expected X25519MLKEM768 in table output")
+	}
+	if !strings.Contains(tblBuf.String(), "pqc_forced") {
+		t.Errorf("expected pqc_forced status in table output")
+	}
+	if !strings.Contains(mdBuf.String(), "us-east") {
+		t.Errorf("expected vantage in Markdown report")
 	}
 }

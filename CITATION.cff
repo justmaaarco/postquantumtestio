@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, methodology, or benchmark datasets, please cite it using these metadata."
+title: "postquantumtestio: Preference-Aware Post-Quantum TLS Readiness Scanner, CycloneDX 1.6 CBOM Generator, and Remediation Diff Engine"
+type: software
+authors:
+  - family-names: "Di Rosa"
+    given-names: "Marco"
+repository-code: "https://github.com/justmaaarco/postquantumtestio"
+url: "https://postquantumtest.io"
+license: "Apache-2.0"
+keywords:
+  - post-quantum-cryptography
+  - ml-kem
+  - tls-1-3
+  - x25519mlkem768
+  - cbom
+  - cyclonedx
+  - cybersecurity
+  - nist-ir-8547

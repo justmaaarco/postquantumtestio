@@ -3,13 +3,17 @@ package scanner
 import "time"
 
 // SchemaVersion identifies the JSON output format version.
-const SchemaVersion = "1.0.0"
+const SchemaVersion = "1.1.0"
+
+// MethodologyVersion identifies the TLS probe cascade and classification specification.
+const MethodologyVersion = "1.1"
 
 // Status summarizes the overall PQC and TLS readiness of an endpoint.
 type Status string
 
 const (
 	StatusPQCReady      Status = "pqc_ready"
+	StatusPQCForced     Status = "pqc_forced"
 	StatusClassicalOnly Status = "classical_only"
 	StatusIntolerant    Status = "intolerant"
 	StatusLegacyTLS     Status = "legacy_tls"
@@ -80,6 +84,7 @@ type ProbeDetail struct {
 type EndpointResult struct {
 	Input                       string       `json:"input"`
 	Host                        string       `json:"host"`
+	LandingHost                 string       `json:"landing_host,omitempty"`
 	Port                        string       `json:"port"`
 	Address                     string       `json:"address"`
 	ScannedAt                   time.Time    `json:"scanned_at"`
@@ -87,11 +92,15 @@ type EndpointResult struct {
 	Status                      Status       `json:"status"`
 	Grade                       string       `json:"grade"`
 	PQCReady                    bool         `json:"pqc_ready"`
+	PQCPreferred                bool         `json:"pqc_preferred"`
+	PQCSupportedWhenForced      bool         `json:"pqc_supported_when_forced,omitempty"`
+	ForcedPQCKeyExchange        string       `json:"forced_pqc_key_exchange,omitempty"`
 	HybridClientHelloIntolerant bool         `json:"hybrid_clienthello_intolerant"`
 	TLSVersion                  string       `json:"tls_version,omitempty"`
 	KeyExchange                 string       `json:"key_exchange,omitempty"`
 	CipherSuite                 string       `json:"cipher_suite,omitempty"`
 	ALPN                        string       `json:"alpn,omitempty"`
+	BrowserProbe                *ProbeDetail `json:"browser_probe,omitempty"`
 	PQCProbe                    ProbeDetail  `json:"pqc_probe"`
 	ClassicalProbe              *ProbeDetail `json:"classical_probe,omitempty"`
 	Certificate                 *CertInfo    `json:"certificate,omitempty"`
@@ -105,6 +114,7 @@ type SummaryStats struct {
 	Reachable             int            `json:"reachable"`
 	Unreachable           int            `json:"unreachable"`
 	PQCReady              int            `json:"pqc_ready"`
+	PQCForced             int            `json:"pqc_forced"`
 	PQCReadinessPct       float64        `json:"pqc_readiness_pct"`
 	ClassicalOnly         int            `json:"classical_only"`
 	LegacyTLS             int            `json:"legacy_tls"`
@@ -121,15 +131,19 @@ type SummaryStats struct {
 
 // ScanReport is the top-level report produced by a scan run.
 type ScanReport struct {
-	SchemaVersion string           `json:"schema_version"`
-	ToolName      string           `json:"tool_name"`
-	ToolVersion   string           `json:"tool_version"`
-	StartedAt     time.Time        `json:"started_at"`
-	CompletedAt   time.Time        `json:"completed_at"`
-	DurationMS    int64            `json:"duration_ms"`
-	ClientName    string           `json:"client_name,omitempty"`
-	AuthorName    string           `json:"author_name,omitempty"`
-	ReportTitle   string           `json:"report_title,omitempty"`
-	Summary       SummaryStats     `json:"summary"`
-	Results       []EndpointResult `json:"results"`
+	SchemaVersion      string           `json:"schema_version"`
+	MethodologyVersion string           `json:"methodology_version,omitempty"`
+	ToolName           string           `json:"tool_name"`
+	ToolVersion        string           `json:"tool_version"`
+	GoVersion          string           `json:"go_version,omitempty"`
+	Vantage            string           `json:"vantage,omitempty"`
+	OfferedPQCGroups   []string         `json:"offered_pqc_groups,omitempty"`
+	StartedAt          time.Time        `json:"started_at"`
+	CompletedAt        time.Time        `json:"completed_at"`
+	DurationMS         int64            `json:"duration_ms"`
+	ClientName         string           `json:"client_name,omitempty"`
+	AuthorName         string           `json:"author_name,omitempty"`
+	ReportTitle        string           `json:"report_title,omitempty"`
+	Summary            SummaryStats     `json:"summary"`
+	Results            []EndpointResult `json:"results"`
 }
