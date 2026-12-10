@@ -20,7 +20,7 @@ import (
 const toolName = "postquantumtestio"
 
 // toolVersion can be overridden at build time via -ldflags "-X main.toolVersion=v0.1.0".
-var toolVersion = "0.1.0"
+var toolVersion = "0.1.1"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -232,7 +232,7 @@ func collectTargets(filePath string, positional []string) ([]string, error) {
 		if filePath == "-" {
 			r = os.Stdin
 		} else {
-			f, err := os.Open(filePath)
+			f, err := os.Open(filePath) // #nosec G304 -- the user chooses which target list to read
 			if err != nil {
 				return nil, err
 			}
@@ -260,12 +260,12 @@ func writePrimaryOutput(format, path string, rep *scanner.ScanReport, useColor b
 	var f *os.File
 	if path != "" {
 		if dir := filepath.Dir(path); dir != "" && dir != "." {
-			if err := os.MkdirAll(dir, 0o755); err != nil {
+			if err := os.MkdirAll(dir, 0o750); err != nil {
 				return err
 			}
 		}
 		var err error
-		f, err = os.Create(path)
+		f, err = os.Create(path) // #nosec G304 -- the user chooses where to write the report
 		if err != nil {
 			return err
 		}

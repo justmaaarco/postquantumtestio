@@ -50,13 +50,13 @@ type cbomAuthor struct {
 }
 
 type cbomComponent struct {
-	BOMRef           string           `json:"bom-ref"`
-	Type             string           `json:"type"`
-	Name             string           `json:"name"`
-	Version          string           `json:"version,omitempty"`
-	Description      string           `json:"description,omitempty"`
-	CryptoProperties *cryptoProps     `json:"cryptoProperties,omitempty"`
-	Properties       []cbomProperty   `json:"properties,omitempty"`
+	BOMRef           string         `json:"bom-ref"`
+	Type             string         `json:"type"`
+	Name             string         `json:"name"`
+	Version          string         `json:"version,omitempty"`
+	Description      string         `json:"description,omitempty"`
+	CryptoProperties *cryptoProps   `json:"cryptoProperties,omitempty"`
+	Properties       []cbomProperty `json:"properties,omitempty"`
 }
 
 type cbomProperty struct {
@@ -65,10 +65,10 @@ type cbomProperty struct {
 }
 
 type cryptoProps struct {
-	AssetType             string                 `json:"assetType"`
-	AlgorithmProperties   *algorithmProps        `json:"algorithmProperties,omitempty"`
-	CertificateProperties *certificateProps      `json:"certificateProperties,omitempty"`
-	ProtocolProperties    *protocolProps         `json:"protocolProperties,omitempty"`
+	AssetType             string            `json:"assetType"`
+	AlgorithmProperties   *algorithmProps   `json:"algorithmProperties,omitempty"`
+	CertificateProperties *certificateProps `json:"certificateProperties,omitempty"`
+	ProtocolProperties    *protocolProps    `json:"protocolProperties,omitempty"`
 }
 
 type algorithmProps struct {
@@ -80,20 +80,20 @@ type algorithmProps struct {
 }
 
 type certificateProps struct {
-	SubjectName         string `json:"subjectName"`
-	IssuerName          string `json:"issuerName"`
-	NotValidBefore      string `json:"notValidBefore"`
-	NotValidAfter       string `json:"notValidAfter"`
-	SignatureAlgorithm  string `json:"signatureAlgorithmRef,omitempty"`
-	CertificateFormat   string `json:"certificateFormat"`
-	CertificateState    string `json:"certificateState,omitempty"`
+	SubjectName        string `json:"subjectName"`
+	IssuerName         string `json:"issuerName"`
+	NotValidBefore     string `json:"notValidBefore"`
+	NotValidAfter      string `json:"notValidAfter"`
+	SignatureAlgorithm string `json:"signatureAlgorithmRef,omitempty"`
+	CertificateFormat  string `json:"certificateFormat"`
+	CertificateState   string `json:"certificateState,omitempty"`
 }
 
 type protocolProps struct {
-	Type           string              `json:"type"`
-	Version        string              `json:"version"`
-	CipherSuites   []cbomCipherSuite   `json:"cipherSuites,omitempty"`
-	CryptoRefArray []string            `json:"cryptoRefArray,omitempty"`
+	Type           string            `json:"type"`
+	Version        string            `json:"version"`
+	CipherSuites   []cbomCipherSuite `json:"cipherSuites,omitempty"`
+	CryptoRefArray []string          `json:"cryptoRefArray,omitempty"`
 }
 
 type cbomCipherSuite struct {

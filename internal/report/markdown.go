@@ -15,12 +15,12 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 		title = "Post-Quantum Cryptography (PQC) & TLS Readiness Assessment"
 	}
 
-	fmt.Fprintf(w, "# %s\n\n", title)
+	fmt.Fprintf(w, "# %s\n\n", mdText(title))
 	if rep.ClientName != "" {
-		fmt.Fprintf(w, "**Client:** %s  \n", rep.ClientName)
+		fmt.Fprintf(w, "**Client:** %s  \n", mdText(rep.ClientName))
 	}
 	if rep.AuthorName != "" {
-		fmt.Fprintf(w, "**Prepared by:** %s  \n", rep.AuthorName)
+		fmt.Fprintf(w, "**Prepared by:** %s  \n", mdText(rep.AuthorName))
 	}
 	fmt.Fprintf(w, "**Assessment Date:** %s UTC  \n", rep.CompletedAt.UTC().Format("2006-01-02 15:04"))
 	fmt.Fprintf(w, "**Scanner:** %s %s ([postquantumtest.io](https://postquantumtest.io))\n\n", rep.ToolName, rep.ToolVersion)
@@ -53,7 +53,7 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 			emptyDash(r.TLSVersion),
 			emptyDash(r.KeyExchange),
 			formatProbeSummary(r),
-			mdEscape(formatCertSummary(r.Certificate)),
+			mdText(formatCertSummary(r.Certificate)),
 		)
 	}
 	fmt.Fprintln(w)
@@ -69,15 +69,15 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 		for _, f := range r.Findings {
 			fw := ""
 			if len(f.Frameworks) > 0 {
-				fw = fmt.Sprintf(" _(Compliance: %s)_", strings.Join(f.Frameworks, ", "))
+				fw = fmt.Sprintf(" _(Compliance: %s)_", mdText(strings.Join(f.Frameworks, ", ")))
 			}
 			fmt.Fprintf(w, "- **[%s] %s** (`%s`)%s  \n  %s  \n  **Remediation:** %s\n",
 				strings.ToUpper(string(f.Severity)),
-				f.Title,
+				mdText(f.Title),
 				f.Code,
 				fw,
-				f.Description,
-				f.Remediation,
+				mdText(f.Description),
+				mdText(f.Remediation),
 			)
 		}
 		fmt.Fprintln(w)
@@ -96,4 +96,29 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 
 func mdEscape(s string) string {
 	return strings.ReplaceAll(s, "|", `\|`)
+}
+
+// mdInlineEscaper neutralizes Markdown and inline HTML in text that can come
+// from scanned servers (for example certificate names inside X.509 errors) or
+// from the command line, so it cannot add links, images, HTML or table cells
+// to a client report. Newlines are flattened so text cannot start new blocks.
+var mdInlineEscaper = strings.NewReplacer(
+	`\`, `\\`,
+	"`", "\\`",
+	"*", `\*`,
+	"_", `\_`,
+	"[", `\[`,
+	"]", `\]`,
+	"<", `\<`,
+	">", `\>`,
+	"|", `\|`,
+	"~", `\~`,
+	"\r\n", " ",
+	"\r", " ",
+	"\n", " ",
+)
+
+// mdText escapes untrusted text for use inside a Markdown paragraph or table cell.
+func mdText(s string) string {
+	return mdInlineEscaper.Replace(s)
 }

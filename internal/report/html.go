@@ -192,7 +192,7 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
           <p>{{.Description}}</p>
           <p><strong>Remediation:</strong> {{.Remediation}}</p>
           {{if .Frameworks}}
-          <div class="frameworks"><strong>Compliance mapping:</strong> {{join .Frameworks " &middot; "}}</div>
+          <div class="frameworks"><strong>Compliance mapping:</strong> {{range $i, $fw := .Frameworks}}{{if $i}} &middot; {{end}}{{$fw}}{{end}}</div>
           {{end}}
         </div>
         {{end}}
