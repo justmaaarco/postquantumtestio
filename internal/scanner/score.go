@@ -24,9 +24,9 @@ func evaluateResult(res *EndpointResult) {
 		findings = append(findings, Finding{
 			Code:        "HNDL_EXPOSURE",
 			Severity:    SeverityMedium,
-			Title:       "No Post-Quantum Hybrid Key Exchange (X25519MLKEM768)",
-			Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) and did not accept X25519MLKEM768. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.", valueOrUnknown(res.KeyExchange)),
-			Remediation: "Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5+ / Go 1.24+ / BoringSSL) and enable X25519MLKEM768 alongside TLS 1.3.",
+			Title:       "No Post-Quantum Hybrid Key Exchange (ML-KEM)",
+			Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.", valueOrUnknown(res.KeyExchange)),
+			Remediation: "Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5+ / Go 1.26+ / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.",
 			Frameworks:  []string{"NIST IR 8547", "CNSA 2.0", "EU DORA", "EU NIS2"},
 		})
 	}

@@ -34,7 +34,7 @@ Prefer a hosted web scan with subdomain discovery, STARTTLS mail checks, and mon
 ## Features
 
 - **Two-handshake PQC cascade**:
-  1. Strict TLS 1.3 probe pinned to `X25519MLKEM768`
+  1. Strict TLS 1.3 probe offering standardized hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
   2. Classical fallback probe (`X25519`, `P-256`, `P-384`, `P-521`, TLS 1.0–1.3) when Probe 1 fails
 - **Confirmed middlebox intolerance detection**: Flags endpoints where the ~1.2 KB hybrid `ClientHello` timed out or reset, while a smaller classical handshake succeeded.
 - **Manual X.509 certificate inspection**: Public key algorithm/bits, expiry countdown, chain validity, SANs, and SHA-256 fingerprint—even on expired certificates.
@@ -177,7 +177,7 @@ Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https:
 - [ ] STARTTLS support (`SMTP`, `IMAP`, `PostgreSQL`) & non-HTTPS TLS services
 - [ ] Certificate Transparency (CT) subdomain discovery helper
 - [ ] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
-- [ ] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
+- [x] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
 
 ---
 

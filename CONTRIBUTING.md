@@ -4,7 +4,7 @@ Thanks for your interest in contributing to **postquantumtestio** (the open-sour
 
 ## Development Setup
 
-`postquantumtestio` uses **Go 1.26+** (pure standard library, zero runtime dependencies) to leverage native `crypto/tls` support for `X25519MLKEM768` and `ConnectionState().CurveID`.
+`postquantumtestio` uses **Go 1.26+** (pure standard library, zero runtime dependencies) to leverage native `crypto/tls` support for `X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, and `ConnectionState().CurveID`.
 
 ```bash
 git clone https://github.com/justmaaarco/postquantumtestio.git

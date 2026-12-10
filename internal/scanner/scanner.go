@@ -186,11 +186,11 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 	}
 	res.TCPConnectMS = tcpMS
 
-	// Step 2: Probe 1 — strict X25519MLKEM768 hybrid handshake
+	// Step 2: Probe 1 — strict Post-Quantum hybrid handshake (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024)
 	pqcCfg := &tls.Config{
 		ServerName:         host,
 		MinVersion:         tls.VersionTLS13,
-		CurvePreferences:   []tls.CurveID{tls.X25519MLKEM768},
+		CurvePreferences:   PQCCurves(),
 		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
 		NextProtos:         []string{"h2", "http/1.1"},
 	}
@@ -382,12 +382,36 @@ func tlsVersionName(v uint16) string {
 	}
 }
 
+// PQCCurves returns the ordered list of standardized hybrid Post-Quantum key
+// exchange groups supported by Go's crypto/tls (FIPS 203 ML-KEM hybrids).
+func PQCCurves() []tls.CurveID {
+	return []tls.CurveID{
+		tls.X25519MLKEM768,
+		tls.SecP256r1MLKEM768,
+		tls.SecP384r1MLKEM1024,
+	}
+}
+
+// IsPQCCurve reports whether a negotiated TLS CurveID uses Post-Quantum ML-KEM.
+func IsPQCCurve(c tls.CurveID) bool {
+	switch c {
+	case tls.X25519MLKEM768, tls.SecP256r1MLKEM768, tls.SecP384r1MLKEM1024:
+		return true
+	default:
+		return false
+	}
+}
+
 func curveName(c tls.CurveID) string {
 	switch c {
 	case 0:
 		return "RSA/Static"
 	case tls.X25519MLKEM768:
 		return "X25519MLKEM768"
+	case tls.SecP256r1MLKEM768:
+		return "SecP256r1MLKEM768"
+	case tls.SecP384r1MLKEM1024:
+		return "SecP384r1MLKEM1024"
 	case tls.X25519:
 		return "X25519"
 	case tls.CurveP256:

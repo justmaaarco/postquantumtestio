@@ -241,6 +241,39 @@ func buildKEXCryptoProps(kex string) *cryptoProps {
 				NistQuantumSecurityLevel: 3, // ML-KEM-768 = NIST Category 3
 			},
 		}
+	case "SecP256r1MLKEM768":
+		return &cryptoProps{
+			AssetType: "algorithm",
+			AlgorithmProperties: &algorithmProps{
+				Primitive:                "kem",
+				ParameterSetIdentifier:   "768",
+				CryptoFunctions:          []string{"encapsulate", "decapsulate", "keygen"},
+				ClassicalSecurityLevel:   128,
+				NistQuantumSecurityLevel: 3, // FIPS P-256 + ML-KEM-768 = NIST Category 3
+			},
+		}
+	case "SecP384r1MLKEM1024":
+		return &cryptoProps{
+			AssetType: "algorithm",
+			AlgorithmProperties: &algorithmProps{
+				Primitive:                "kem",
+				ParameterSetIdentifier:   "1024",
+				CryptoFunctions:          []string{"encapsulate", "decapsulate", "keygen"},
+				ClassicalSecurityLevel:   192,
+				NistQuantumSecurityLevel: 5, // CNSA 2.0 P-384 + ML-KEM-1024 = NIST Category 5
+			},
+		}
+	case "MLKEM1024":
+		return &cryptoProps{
+			AssetType: "algorithm",
+			AlgorithmProperties: &algorithmProps{
+				Primitive:                "kem",
+				ParameterSetIdentifier:   "1024",
+				CryptoFunctions:          []string{"encapsulate", "decapsulate", "keygen"},
+				ClassicalSecurityLevel:   256,
+				NistQuantumSecurityLevel: 5, // Pure ML-KEM-1024 = NIST Category 5
+			},
+		}
 	case "X25519":
 		return &cryptoProps{
 			AssetType: "algorithm",

@@ -108,6 +108,16 @@ func TestWriteCBOM(t *testing.T) {
 	if !strings.Contains(buf.String(), `"assetType": "certificate"`) {
 		t.Errorf("expected certificate asset in CBOM output")
 	}
+
+	// Verify SecP384r1MLKEM1024 maps to NIST Quantum Security Level 5 (CNSA 2.0)
+	cnsaProps := buildKEXCryptoProps("SecP384r1MLKEM1024")
+	if cnsaProps.AlgorithmProperties == nil || cnsaProps.AlgorithmProperties.NistQuantumSecurityLevel != 5 {
+		t.Errorf("expected SecP384r1MLKEM1024 NIST quantum level 5, got %+v", cnsaProps.AlgorithmProperties)
+	}
+	fipsProps := buildKEXCryptoProps("SecP256r1MLKEM768")
+	if fipsProps.AlgorithmProperties == nil || fipsProps.AlgorithmProperties.NistQuantumSecurityLevel != 3 {
+		t.Errorf("expected SecP256r1MLKEM768 NIST quantum level 3, got %+v", fipsProps.AlgorithmProperties)
+	}
 }
 
 func TestWriteHTML_EscapesUntrustedContent(t *testing.T) {

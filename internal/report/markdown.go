@@ -30,7 +30,7 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 	fmt.Fprintf(w, "| Metric | Value |\n|---|---|\n")
 	fmt.Fprintf(w, "| **Overall Readiness Score** | **%d / 100** |\n", s.OverallReadinessScore)
 	fmt.Fprintf(w, "| **Targets Scanned / Reachable** | %d / %d (Unreachable: %d) |\n", s.TotalTargets, s.Reachable, s.Unreachable)
-	fmt.Fprintf(w, "| **PQC Ready (`X25519MLKEM768`)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "| **PQC Ready (Hybrid ML-KEM)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
 	fmt.Fprintf(w, "| **Classical Only (HNDL Exposed)** | %d |\n", s.ClassicalOnly)
 	fmt.Fprintf(w, "| **Legacy TLS (<= TLS 1.2)** | %d |\n", s.LegacyTLS)
 	fmt.Fprintf(w, "| **Hybrid `ClientHello` Intolerant** | %d (%d timeout/blackhole, %d TCP RST/EOF, %d clean TLS alert) |\n",
