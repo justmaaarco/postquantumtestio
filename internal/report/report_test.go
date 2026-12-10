@@ -95,12 +95,12 @@ func sampleReport() *scanner.ScanReport {
 		GoVersion:          "go1.26.0",
 		Vantage:            "us-east",
 		StartedAt:          now,
-		CompletedAt:   now.Add(2 * time.Second),
-		DurationMS:    2000,
-		ClientName:    `<script>alert("xss")</script> Acme Bank`,
-		AuthorName:    "Northstar vCISO",
-		Summary:       scanner.ComputeSummary(results),
-		Results:       results,
+		CompletedAt:        now.Add(2 * time.Second),
+		DurationMS:         2000,
+		ClientName:         `<script>alert("xss")</script> Acme Bank`,
+		AuthorName:         "Northstar vCISO",
+		Summary:            scanner.ComputeSummary(results),
+		Results:            results,
 	}
 }
 

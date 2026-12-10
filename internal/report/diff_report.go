@@ -177,16 +177,16 @@ func WriteDiffMarkdown(w io.Writer, d *diff.DiffReport) error {
 }
 
 type diffHTMLData struct {
-	Title        string
-	ClientName   string
-	AuthorName   string
-	GeneratedAt  string
-	BaselineAt   string
-	CurrentAt    string
-	ToolLine     string
-	Diff         *diff.DiffReport
-	ScoreDelta   string
-	PQCPctDelta  string
+	Title       string
+	ClientName  string
+	AuthorName  string
+	GeneratedAt string
+	BaselineAt  string
+	CurrentAt   string
+	ToolLine    string
+	Diff        *diff.DiffReport
+	ScoreDelta  string
+	PQCPctDelta string
 }
 
 var diffHTMLTemplate = template.Must(template.New("diff").Funcs(template.FuncMap{

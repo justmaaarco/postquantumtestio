@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/http"
 	"net/url"
 	"strings"
 	"sync"
@@ -17,11 +18,12 @@ import (
 
 // Options configures scanner concurrency, timeouts, and trust roots.
 type Options struct {
-	Concurrency int
-	Timeout     time.Duration
-	DefaultPort string
-	RootCAs     *x509.CertPool // nil uses system roots
-	Now         func() time.Time
+	Concurrency     int
+	Timeout         time.Duration
+	DefaultPort     string
+	FollowRedirects bool
+	RootCAs         *x509.CertPool // nil uses system roots
+	Now             func() time.Time
 }
 
 // Scanner performs concurrent Post-Quantum and classical TLS assessments.
@@ -168,6 +170,13 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 		res.Error = err.Error()
 		evaluateResult(&res)
 		return res
+	}
+	if s.opts.FollowRedirects && port == "443" {
+		if landing := resolveLandingHost(ctx, host, port, s.opts.Timeout); landing != "" && !strings.EqualFold(landing, host) {
+			res.LandingHost = landing
+			host = landing
+			addr = net.JoinHostPort(landing, port)
+		}
 	}
 	res.Host = host
 	res.Port = port
@@ -431,6 +440,90 @@ func tlsVersionName(v uint16) string {
 		}
 		return fmt.Sprintf("0x%04x", v)
 	}
+}
+
+func resolveLandingHost(ctx context.Context, host, port string, timeout time.Duration) string {
+	if port != "443" || host == "" {
+		return ""
+	}
+	reqTimeout := timeout
+	if reqTimeout <= 0 || reqTimeout > 5*time.Second {
+		reqTimeout = 5 * time.Second
+	}
+	rctx, cancel := context.WithTimeout(ctx, reqTimeout)
+	defer cancel()
+
+	client := &http.Client{
+		Timeout: reqTimeout,
+		Transport: &http.Transport{
+			TLSClientConfig: &tls.Config{
+				InsecureSkipVerify: true, // #nosec G402 -- redirect discovery only; TLS & X.509 are checked explicitly by the probe cascade
+			},
+		},
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 5 {
+				return http.ErrUseLastResponse
+			}
+			if !sameParentDomain(host, req.URL.Hostname()) {
+				return http.ErrUseLastResponse
+			}
+			return nil
+		},
+	}
+
+	targetURL := "https://" + host + "/"
+	for _, method := range []string{http.MethodHead, http.MethodGet} {
+		req, err := http.NewRequestWithContext(rctx, method, targetURL, nil)
+		if err != nil {
+			return ""
+		}
+		resp, err := client.Do(req)
+		if err != nil {
+			return ""
+		}
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+		_ = resp.Body.Close()
+
+		if method == http.MethodHead && (resp.StatusCode == http.StatusMethodNotAllowed || resp.StatusCode == http.StatusForbidden) {
+			continue
+		}
+		finalHost := strings.ToLower(strings.TrimSuffix(resp.Request.URL.Hostname(), "."))
+		if finalHost != "" && sameParentDomain(host, finalHost) {
+			return finalHost
+		}
+		return ""
+	}
+	return ""
+}
+
+// sameParentDomain reports whether two hostnames share the same registrable parent domain.
+func sameParentDomain(a, b string) bool {
+	pa := parentDomain(a)
+	pb := parentDomain(b)
+	return pa != "" && pa == pb
+}
+
+func parentDomain(host string) string {
+	h := strings.ToLower(strings.TrimSuffix(strings.TrimSpace(host), "."))
+	if h == "" {
+		return ""
+	}
+	if net.ParseIP(h) != nil {
+		return h
+	}
+	parts := strings.Split(h, ".")
+	if len(parts) <= 2 {
+		return h
+	}
+	twoPartSuffixes := map[string]bool{
+		"co.uk": true, "gov.uk": true, "org.uk": true, "ac.uk": true,
+		"com.au": true, "gov.au": true, "gob.es": true,
+	}
+	last2 := parts[len(parts)-2] + "." + parts[len(parts)-1]
+	if twoPartSuffixes[last2] && len(parts) >= 3 {
+		return parts[len(parts)-3] + "." + last2
+	}
+	return last2
 }
 
 // PQCCurves returns the ordered list of standardized hybrid Post-Quantum key

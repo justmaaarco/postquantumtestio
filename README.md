@@ -152,6 +152,7 @@ Flags:
   -c, --concurrency <n>     Concurrent workers (default 20)
   -t, --timeout <duration>  Per-probe TCP/TLS timeout (default 8s)
   -p, --port <port>         Default port when omitted (default 443)
+  -L, --follow-redirects    Follow same-domain HTTPS redirects (e.g. apex -> www) before probing
   --format <fmt>            Primary output: table, json, cbom, markdown, html (default table)
   -o, --output <path>       Write primary output to file instead of stdout
   --json-out <path>         Also write full JSON report to path
@@ -207,6 +208,14 @@ Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https:
 - [ ] Certificate Transparency (CT) subdomain discovery helper
 - [x] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
 - [x] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
+
+---
+
+## U.S. Critical-Sector Benchmarks & Operator Pilot
+
+- **U.S. Critical-Sector Benchmarks ([`benchmarks/us/`](benchmarks/us/README.md)):** Curated non-invasive public target lists across all 50 U.S. state portals, 35 federal executive portals, 35 U.S. banks/credit unions, and 35 U.S. health systems/insurers, paired with a monthly U.S.-vantage GitHub Actions workflow.
+- **U.S. Operator Pilot Program ([`pilot/`](pilot/README.md)):** Permission-first, zero-cost readiness baselines, CycloneDX 1.6 CBOMs, and SHA-256-verified before/after remediation bundles for U.S. public-sector, banking, healthcare, university, and vCISO teams.
+- **Citation:** See [`CITATION.cff`](CITATION.cff) for software and dataset citation metadata.
 
 ---
 

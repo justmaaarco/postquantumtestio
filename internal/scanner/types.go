@@ -84,6 +84,7 @@ type ProbeDetail struct {
 type EndpointResult struct {
 	Input                       string       `json:"input"`
 	Host                        string       `json:"host"`
+	LandingHost                 string       `json:"landing_host,omitempty"`
 	Port                        string       `json:"port"`
 	Address                     string       `json:"address"`
 	ScannedAt                   time.Time    `json:"scanned_at"`

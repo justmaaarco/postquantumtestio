@@ -75,6 +75,7 @@ Scan Flags:
   -c, --concurrency <n>     Concurrent workers (default 20)
   -t, --timeout <duration>  Per-probe TCP/TLS timeout (default 8s)
   -p, --port <port>         Default port when omitted (default 443)
+  -L, --follow-redirects    Follow same-domain HTTPS redirects (e.g. apex -> www) before probing
   --format <fmt>            Primary output: table, json, cbom, markdown, html (default table)
   -o, --output <path>       Write primary output to file instead of stdout
   --json-out <path>         Also write full JSON report to path
@@ -108,22 +109,23 @@ func runScan(args []string) int {
 	fs.SetOutput(os.Stderr)
 
 	var (
-		filePath    string
-		concurrency int
-		timeout     time.Duration
-		defaultPort string
-		format      string
-		outputPath  string
-		jsonOut     string
-		cbomOut     string
-		mdOut       string
-		htmlOut     string
-		clientName  string
-		authorName  string
-		reportTitle string
-		vantage     string
-		noColor     bool
-		quiet       bool
+		filePath        string
+		concurrency     int
+		timeout         time.Duration
+		defaultPort     string
+		followRedirects bool
+		format          string
+		outputPath      string
+		jsonOut         string
+		cbomOut         string
+		mdOut           string
+		htmlOut         string
+		clientName      string
+		authorName      string
+		reportTitle     string
+		vantage         string
+		noColor         bool
+		quiet           bool
 	)
 
 	fs.StringVar(&filePath, "f", "", "Read targets from file ('-' for stdin)")
@@ -134,6 +136,8 @@ func runScan(args []string) int {
 	fs.DurationVar(&timeout, "timeout", 8*time.Second, "Per-probe TCP/TLS timeout")
 	fs.StringVar(&defaultPort, "p", "443", "Default TLS port")
 	fs.StringVar(&defaultPort, "port", "443", "Default TLS port")
+	fs.BoolVar(&followRedirects, "L", false, "Follow same-domain HTTPS redirects before probing")
+	fs.BoolVar(&followRedirects, "follow-redirects", false, "Follow same-domain HTTPS redirects before probing")
 	fs.StringVar(&format, "format", "table", "Primary output format: table, json, cbom, markdown, html")
 	fs.StringVar(&outputPath, "o", "", "Primary output file path")
 	fs.StringVar(&outputPath, "output", "", "Primary output file path")
@@ -166,9 +170,10 @@ func runScan(args []string) int {
 	defer stop()
 
 	sc := scanner.New(scanner.Options{
-		Concurrency: concurrency,
-		Timeout:     timeout,
-		DefaultPort: defaultPort,
+		Concurrency:     concurrency,
+		Timeout:         timeout,
+		DefaultPort:     defaultPort,
+		FollowRedirects: followRedirects,
 	})
 
 	started := time.Now().UTC()

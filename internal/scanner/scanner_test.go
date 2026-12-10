@@ -361,6 +361,50 @@ func TestScanOne_PQCForced(t *testing.T) {
 	}
 }
 
+func TestSameParentDomain(t *testing.T) {
+	cases := []struct {
+		a, b string
+		want bool
+	}{
+		{"ca.gov", "www.ca.gov", true},
+		{"irs.gov", "apps.irs.gov", true},
+		{"barclays.co.uk", "www.barclays.co.uk", true},
+		{"example.com", "evil.org", false},
+		{"a.co.uk", "b.co.uk", false},
+		{"portal.a.gov.au", "www.a.gov.au", true},
+		{"a.gov.au", "b.gov.au", false},
+	}
+	for _, tc := range cases {
+		if got := sameParentDomain(tc.a, tc.b); got != tc.want {
+			t.Errorf("sameParentDomain(%q, %q) = %v, want %v", tc.a, tc.b, got, tc.want)
+		}
+	}
+}
+
+func TestScanOne_FollowRedirectsDisabledByDefault(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+	addr, stop := startTLSServer(t, &tls.Config{
+		Certificates:     []tls.Certificate{cert},
+		MinVersion:       tls.VersionTLS13,
+		CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},
+	})
+	defer stop()
+
+	_, port, _ := net.SplitHostPort(addr)
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	if sc.opts.FollowRedirects {
+		t.Fatal("expected FollowRedirects=false by default")
+	}
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+	if res.LandingHost != "" {
+		t.Errorf("expected empty LandingHost when FollowRedirects=false, got %q", res.LandingHost)
+	}
+	if res.Host != "localhost" {
+		t.Errorf("Host = %q, want localhost", res.Host)
+	}
+}
+
 type prefixConn struct {
 	net.Conn
 	prefix []byte
