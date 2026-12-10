@@ -1,11 +1,17 @@
-VERSION ?= 0.1.0
+VERSION ?= 0.1.1
 DIST_DIR ?= dist
 LDFLAGS := -s -w -X main.toolVersion=$(VERSION)
 
-.PHONY: test vet build build-all clean
+.PHONY: test vet fmt-check vuln build build-all clean
 
 vet:
 	go vet ./...
+
+fmt-check:
+	@test -z "$$(gofmt -l .)" || (gofmt -l . && echo "run: gofmt -w ." && exit 1)
+
+vuln:
+	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
 test:
 	go test -race -v ./...

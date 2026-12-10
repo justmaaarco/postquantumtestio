@@ -2,7 +2,7 @@
 
 **Fast, zero-dependency Post-Quantum Cryptography (PQC) & TLS readiness CLI with CycloneDX 1.6 CBOM and white-label executive reporting.**
 
-Official open-source CLI from **[postquantumtest.io](https://postquantumtest.io)** — built in pure Go (`crypto/tls`, Go 1.25+) for **vCISOs, security consultancies, and infrastructure teams** preparing for **NIST IR 8547, CNSA 2.0, EU DORA, and NIS2**.
+Official open-source CLI from **[postquantumtest.io](https://postquantumtest.io)** — built in pure Go (`crypto/tls`, Go 1.26+) for **vCISOs, security consultancies, and infrastructure teams** preparing for **NIST IR 8547, CNSA 2.0, EU DORA, and NIS2**.
 
 <p align="left">
   <a href="https://postquantumtest.io"><strong>🌐 Run an instant check online at postquantumtest.io</strong></a>
@@ -48,22 +48,38 @@ Prefer a hosted web scan with subdomain discovery, STARTTLS mail checks, and mon
 
 ### Prebuilt Binaries (macOS, Linux, Windows)
 
-Download the latest archive for your OS and architecture from **GitHub Releases** (`darwin_arm64`, `darwin_amd64`, `linux_amd64`, `linux_arm64`, `windows_amd64`, `windows_arm64`) and verify against `checksums.txt`.
+Download the archive for your OS and architecture from **[GitHub Releases](https://github.com/justmaaarco/postquantumtestio/releases/latest)** (`darwin_arm64`, `darwin_amd64`, `linux_amd64`, `linux_arm64`, `windows_amd64`, `windows_arm64`) and check it against `checksums.txt` before running it.
 
 **macOS (Apple Silicon / Intel) & Linux:**
 
 ```bash
-# Example for macOS Apple Silicon (replace version / os / arch as needed)
-curl -sSL https://github.com/justmaaarco/postquantumtestio/releases/latest/download/postquantumtestio_0.1.0_darwin_arm64.tar.gz | tar -xz
+VERSION=0.1.1          # the latest version on the Releases page
+OS=darwin ARCH=arm64   # OS: darwin or linux; ARCH: arm64 or amd64
+FILE="postquantumtestio_${VERSION}_${OS}_${ARCH}.tar.gz"
+BASE="https://github.com/justmaaarco/postquantumtestio/releases/download/v${VERSION}"
+
+curl -sSfLO "$BASE/$FILE"
+curl -sSfLO "$BASE/checksums.txt"
+grep " $FILE\$" checksums.txt | shasum -a 256 -c -   # must print "OK"
+
+tar -xzf "$FILE" postquantumtestio
 sudo mv postquantumtestio /usr/local/bin/postquantumtestio
 postquantumtestio version
+```
+
+**Windows (PowerShell):** download the `.zip` and `checksums.txt`, then compare the output of `(Get-FileHash .\postquantumtestio_<version>_windows_amd64.zip -Algorithm SHA256).Hash.ToLower()` with the matching line in `checksums.txt`.
+
+**Verify the build origin (optional, v0.1.1 and later):** every release archive carries a signed build provenance attestation. With the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh attestation verify "$FILE" --repo justmaaarco/postquantumtestio
 ```
 
 > **macOS note:** If Gatekeeper warns on an unsigned binary downloaded via browser, run `xattr -d com.apple.quarantine /usr/local/bin/postquantumtestio`.
 
 ### Install via Go (macOS, Linux, Windows)
 
-Requires **Go 1.25+**.
+Requires **Go 1.26+**.
 
 ```bash
 go install github.com/justmaaarco/postquantumtestio/cmd/postquantumtestio@latest
@@ -78,7 +94,7 @@ go build -o postquantumtestio ./cmd/postquantumtestio
 
 # Cross-compile macOS, Linux, and Windows release archives into dist/
 make build-all                         # macOS / Linux
-.\scripts\build-all.ps1 -Version 0.1.0 # Windows PowerShell
+.\scripts\build-all.ps1 -Version 0.1.1 # Windows PowerShell
 ```
 
 ---
@@ -168,6 +184,10 @@ Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https:
 ## Responsible Use
 
 Only scan endpoints you own or have explicit written authorization to assess. See [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [changelog](CHANGELOG.md). Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

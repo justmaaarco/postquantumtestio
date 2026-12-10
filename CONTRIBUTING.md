@@ -4,7 +4,7 @@ Thanks for your interest in contributing to **postquantumtestio** (the open-sour
 
 ## Development Setup
 
-`postquantumtestio` uses **Go 1.25+** (pure standard library, zero runtime dependencies) to leverage native `crypto/tls` support for `X25519MLKEM768` and `ConnectionState().CurveID`.
+`postquantumtestio` uses **Go 1.26+** (pure standard library, zero runtime dependencies) to leverage native `crypto/tls` support for `X25519MLKEM768` and `ConnectionState().CurveID`.
 
 ```bash
 git clone https://github.com/justmaaarco/postquantumtestio.git
@@ -22,5 +22,14 @@ go build ./cmd/postquantumtestio
 ## Submitting Pull Requests
 
 1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-2. Run `go vet ./...` and `go test -race ./...`.
-3. Open a pull request describing the problem solved and any test evidence.
+2. Run the same checks as CI:
+   ```bash
+   gofmt -l .            # must print nothing
+   go vet ./...
+   go test -race ./...
+   go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+   ```
+3. Add a line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
+4. Open a pull request describing the problem solved and any test evidence.
+
+By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE) and to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md), not in a pull request.
