@@ -78,45 +78,45 @@ type ProbeDetail struct {
 
 // EndpointResult holds the complete assessment for one target endpoint.
 type EndpointResult struct {
-	Input                       string      `json:"input"`
-	Host                        string      `json:"host"`
-	Port                        string      `json:"port"`
-	Address                     string      `json:"address"`
-	ScannedAt                   time.Time   `json:"scanned_at"`
-	TCPConnectMS                int64       `json:"tcp_connect_ms,omitempty"`
-	Status                      Status      `json:"status"`
-	Grade                       string      `json:"grade"`
-	PQCReady                    bool        `json:"pqc_ready"`
-	HybridClientHelloIntolerant bool        `json:"hybrid_clienthello_intolerant"`
-	TLSVersion                  string      `json:"tls_version,omitempty"`
-	KeyExchange                 string      `json:"key_exchange,omitempty"`
-	CipherSuite                 string      `json:"cipher_suite,omitempty"`
-	ALPN                        string      `json:"alpn,omitempty"`
-	PQCProbe                    ProbeDetail `json:"pqc_probe"`
+	Input                       string       `json:"input"`
+	Host                        string       `json:"host"`
+	Port                        string       `json:"port"`
+	Address                     string       `json:"address"`
+	ScannedAt                   time.Time    `json:"scanned_at"`
+	TCPConnectMS                int64        `json:"tcp_connect_ms,omitempty"`
+	Status                      Status       `json:"status"`
+	Grade                       string       `json:"grade"`
+	PQCReady                    bool         `json:"pqc_ready"`
+	HybridClientHelloIntolerant bool         `json:"hybrid_clienthello_intolerant"`
+	TLSVersion                  string       `json:"tls_version,omitempty"`
+	KeyExchange                 string       `json:"key_exchange,omitempty"`
+	CipherSuite                 string       `json:"cipher_suite,omitempty"`
+	ALPN                        string       `json:"alpn,omitempty"`
+	PQCProbe                    ProbeDetail  `json:"pqc_probe"`
 	ClassicalProbe              *ProbeDetail `json:"classical_probe,omitempty"`
-	Certificate                 *CertInfo   `json:"certificate,omitempty"`
-	Findings                    []Finding   `json:"findings,omitempty"`
-	Error                       string      `json:"error,omitempty"`
+	Certificate                 *CertInfo    `json:"certificate,omitempty"`
+	Findings                    []Finding    `json:"findings,omitempty"`
+	Error                       string       `json:"error,omitempty"`
 }
 
 // SummaryStats aggregates results across all scanned endpoints for executive reporting.
 type SummaryStats struct {
-	TotalTargets         int            `json:"total_targets"`
-	Reachable            int            `json:"reachable"`
-	Unreachable          int            `json:"unreachable"`
-	PQCReady             int            `json:"pqc_ready"`
-	PQCReadinessPct      float64        `json:"pqc_readiness_pct"`
-	ClassicalOnly        int            `json:"classical_only"`
-	LegacyTLS            int            `json:"legacy_tls"`
-	HybridIntolerant     int            `json:"hybrid_clienthello_intolerant"`
-	MiddleboxTimeouts    int            `json:"middlebox_timeouts"`
-	MiddleboxResets      int            `json:"middlebox_resets"`
-	CleanTLSAlerts       int            `json:"clean_tls_alerts"`
-	ExpiredCerts         int            `json:"expired_certs"`
-	ExpiringSoonCerts    int            `json:"expiring_soon_certs"`
-	InvalidCertChains    int            `json:"invalid_cert_chains"`
-	GradeDistribution    map[string]int `json:"grade_distribution"`
-	OverallReadinessScore int           `json:"overall_readiness_score"`
+	TotalTargets          int            `json:"total_targets"`
+	Reachable             int            `json:"reachable"`
+	Unreachable           int            `json:"unreachable"`
+	PQCReady              int            `json:"pqc_ready"`
+	PQCReadinessPct       float64        `json:"pqc_readiness_pct"`
+	ClassicalOnly         int            `json:"classical_only"`
+	LegacyTLS             int            `json:"legacy_tls"`
+	HybridIntolerant      int            `json:"hybrid_clienthello_intolerant"`
+	MiddleboxTimeouts     int            `json:"middlebox_timeouts"`
+	MiddleboxResets       int            `json:"middlebox_resets"`
+	CleanTLSAlerts        int            `json:"clean_tls_alerts"`
+	ExpiredCerts          int            `json:"expired_certs"`
+	ExpiringSoonCerts     int            `json:"expiring_soon_certs"`
+	InvalidCertChains     int            `json:"invalid_cert_chains"`
+	GradeDistribution     map[string]int `json:"grade_distribution"`
+	OverallReadinessScore int            `json:"overall_readiness_score"`
 }
 
 // ScanReport is the top-level report produced by a scan run.
