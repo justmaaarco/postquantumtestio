@@ -24,6 +24,8 @@ Even though large-scale quantum computers do not exist yet, attackers can **copy
 
 Measured from U.S.-hosted runners (`github-us`, [workflow run `48609028987`](https://github.com/justmaaarco/postquantumtestio/actions/runs/48609028987)) using [`benchmarks/us/`](benchmarks/us/README.md):
 
+[Read and cite the U.S. benchmark on Post-Quantum Test](https://postquantumtest.io/study/us) for sector denominators, measurement notes, and versioned JSON, CBOM, and checksum downloads.
+
 | U.S. Sector | Reachable | Quantum-Safe Default (`pqc_ready`) | Gaps Observed |
 |---|---|---|---|
 | **U.S. State Portals (50)** | 49 / 50 | **32 (65.3%)** | 7 classical TLS 1.3 · 10 legacy TLS 1.2 |
