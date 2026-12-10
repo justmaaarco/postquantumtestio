@@ -236,13 +236,9 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 				return res
 			}
 
-			pqcCfg := &tls.Config{
-				ServerName:         host,
-				MinVersion:         tls.VersionTLS13,
-				CurvePreferences:   PQCCurves(),
-				InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
-				NextProtos:         []string{"h2", "http/1.1"},
-			}
+			pqcCfg := browserCfg.Clone()
+			pqcCfg.MinVersion = tls.VersionTLS13
+			pqcCfg.CurvePreferences = PQCCurves()
 			pqcState, pqcDetail := s.runTLSHandshake(ctx, pqcTCP, pqcCfg)
 			res.PQCProbe = pqcDetail
 			if pqcDetail.Succeeded && IsPQCCurve(pqcState.CurveID) {
@@ -278,21 +274,17 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 		return res
 	}
 
-	classicalCfg := &tls.Config{
-		ServerName: host,
-		MinVersion: tls.VersionTLS10,
-		CurvePreferences: []tls.CurveID{
-			tls.X25519,
-			tls.CurveP256,
-			tls.CurveP384,
-			tls.CurveP521,
-		},
-		// Offer legacy suites too, so RSA-key-exchange and 3DES-only servers are
-		// measured instead of being reported as unreachable.
-		CipherSuites:       classicalCipherSuites(),
-		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
-		NextProtos:         []string{"h2", "http/1.1"},
+	classicalCfg := browserCfg.Clone()
+	classicalCfg.MinVersion = tls.VersionTLS10
+	classicalCfg.CurvePreferences = []tls.CurveID{
+		tls.X25519,
+		tls.CurveP256,
+		tls.CurveP384,
+		tls.CurveP521,
 	}
+	// Offer legacy suites too, so RSA-key-exchange and 3DES-only servers are
+	// measured instead of being reported as unreachable.
+	classicalCfg.CipherSuites = classicalCipherSuites()
 
 	classicalState, classicalDetail := s.runTLSHandshake(ctx, fallbackTCP, classicalCfg)
 	res.ClassicalProbe = &classicalDetail
@@ -455,11 +447,6 @@ func resolveLandingHost(ctx context.Context, host, port string, timeout time.Dur
 
 	client := &http.Client{
 		Timeout: reqTimeout,
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{
-				InsecureSkipVerify: true, // #nosec G402 -- redirect discovery only; TLS & X.509 are checked explicitly by the probe cascade
-			},
-		},
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 5 {
 				return http.ErrUseLastResponse
