@@ -236,13 +236,9 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 				return res
 			}
 
-			pqcCfg := &tls.Config{
-				ServerName:         host,
-				MinVersion:         tls.VersionTLS13,
-				CurvePreferences:   PQCCurves(),
-				InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
-				NextProtos:         []string{"h2", "http/1.1"},
-			}
+			pqcCfg := browserCfg.Clone()
+			pqcCfg.MinVersion = tls.VersionTLS13
+			pqcCfg.CurvePreferences = PQCCurves()
 			pqcState, pqcDetail := s.runTLSHandshake(ctx, pqcTCP, pqcCfg)
 			res.PQCProbe = pqcDetail
 			if pqcDetail.Succeeded && IsPQCCurve(pqcState.CurveID) {
@@ -455,11 +451,6 @@ func resolveLandingHost(ctx context.Context, host, port string, timeout time.Dur
 
 	client := &http.Client{
 		Timeout: reqTimeout,
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{
-				InsecureSkipVerify: true, // #nosec G402 -- redirect discovery only; TLS & X.509 are checked explicitly by the probe cascade
-			},
-		},
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 5 {
 				return http.ErrUseLastResponse
