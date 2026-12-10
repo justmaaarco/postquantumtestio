@@ -1,0 +1,50 @@
+
+Post-Quantum Test (postquantumtest.io) — TLS Readiness Scan
+Scanned 35 target(s) in 1653ms
+
+TARGET                           GRADE  STATUS          TLS      KEY EXCHANGE    PQC PROBE               CERT
+------                           -----  ------          ---      ------------    ---------               ----
+www.mayoclinic.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (33ms)               ECDSA (P-256) 256b, 75d left
+my.clevelandclinic.org:443       A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (11ms)               ECDSA (P-256) 256b, 71d left
+hopkinsmedicine.org:443          A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                ECDSA (P-256) 256b, 73d left
+www.massgeneralbrigham.org:443   A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                RSA 2048b, 36d left
+stanfordhealthcare.org:443       C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)   RSA 2048b, 196d left
+www.ucsfhealth.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                ECDSA (P-256) 256b, 80d left
+www.uclahealth.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                ECDSA (P-256) 256b, 88d left
+nyulangone.org:443               C      legacy_tls      TLS 1.2  X25519          clean_tls_alert (0ms)   RSA 3072b, 195d left
+www.mountsinai.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                ECDSA (P-256) 256b, 198d left
+www.nyp.org:443                  A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                ECDSA (P-256) 256b, 73d left
+www.cedars-sinai.org:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                ECDSA (P-256) 256b, 77d left
+www.pennmedicine.org:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                RSA 2048b, 167d left
+www.upmc.com:443                 B      classical_only  TLS 1.3  X25519          clean_tls_alert (11ms)  RSA 2048b, 76d left
+www.mdanderson.org:443           C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)   RSA 2048b, 181d left
+www.mskcc.org:443                A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (8ms)                ECDSA (P-256) 256b, 87d left
+kp.org:443                       B      classical_only  TLS 1.3  X25519          clean_tls_alert (69ms)  RSA 2048b, 74d left
+www.hcahealthcare.com:443        A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                RSA 2048b, 177d left
+www.commonspirit.org:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                ECDSA (P-256) 256b, 60d left
+healthcare.ascension.org:443     A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                RSA 2048b, 25d left
+trinity-health.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                RSA 2048b, 63d left
+www.providence.org:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (2ms)                RSA 2048b, 98d left
+www.advocatehealth.org:443       A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (11ms)               RSA 2048b, 136d left
+intermountainhealthcare.org:443  A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (12ms)               ECDSA (P-256) 256b, 66d left
+www.sutterhealth.org:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                RSA 2048b, 64d left
+www.bswhealth.com:443            A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                RSA 2048b, 80d left
+unitedhealthgroup.com:443        A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                RSA 2048b, 179d left
+www.uhc.com:443                  A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                RSA 2048b, 98d left
+www.elevancehealth.com:443       A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (12ms)               RSA 2048b, 106d left
+www.cvshealth.com:443            C      legacy_tls      TLS 1.2  X25519          clean_tls_alert (0ms)   RSA 2048b, 86d left
+www.aetna.com:443                A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                RSA 2048b, 86d left
+www.cigna.com:443                C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)   RSA 2048b, 168d left
+humana.com:443                   N/A    unreachable     -        -               tcp_unreachable (2ms)   -
+www.centene.com:443              A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                RSA 2048b, 146d left
+www.molinahealthcare.com:443     A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                ECDSA (P-256) 256b, 84d left
+bcbs.com:443                     B      classical_only  TLS 1.3  X25519          middlebox_reset (2ms)   RSA 2048b, 159d left
+
+Summary
+  Reachable:          34 / 35 (Unreachable: 1)
+  PQC Ready (ML-KEM): 26 / 34 (76.5%)  |  PQC When Forced: 0
+  Classical Only:     3  |  Legacy TLS: 5
+  Hybrid ClientHello: 0 intolerant (0 timeout/blackhole, 1 TCP RST/EOF, 7 clean TLS alert)
+  Certificates:       0 expired, 1 expiring <=30d, 0 invalid chain
+  Overall Score:      93 / 100
+

@@ -1,0 +1,50 @@
+
+Post-Quantum Test (postquantumtest.io) — TLS Readiness Scan
+Scanned 35 target(s) in 1403ms
+
+TARGET                       GRADE  STATUS      TLS      KEY EXCHANGE    PQC PROBE              CERT
+------                       -----  ------      ---      ------------    ---------              ----
+www.chase.com:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 155d left
+www.bankofamerica.com:443    A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 59d left
+www.wellsfargo.com:443       A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (11ms)              RSA 2048b, 90d left
+www.citi.com:443             C      legacy_tls  TLS 1.2  X25519          clean_tls_alert (0ms)  RSA 2048b, 175d left
+www.usbank.com:443           A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 86d left
+www.pnc.com:443              A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 65d left
+www.truist.com:443           A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 105d left
+www.capitalone.com:443       A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               ECDSA (P-256) 256b, 53d left
+www.td.com:443               A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 160d left
+bmo.com:443                  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (15ms)              RSA 2048b, 65d left
+citizensbank.com:443         A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (10ms)              RSA 2048b, 97d left
+www.53.com:443               A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (16ms)              RSA 2048b, 91d left
+www.mtb.com:443              A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 167d left
+huntington.com:443           A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               ECDSA (P-256) 256b, 121d left
+key.com:443                  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (20ms)              RSA 2048b, 92d left
+regions.com:443              A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 121d left
+www.ally.com:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (8ms)               RSA 2048b, 86d left
+www.discover.com:443         A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               RSA 2048b, 48d left
+www.americanexpress.com:443  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 104d left
+www.schwab.com:443           A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 83d left
+www.goldmansachs.com:443     A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (7ms)               ECDSA (P-256) 256b, 43d left
+www.morganstanley.com:443    C      legacy_tls  TLS 1.2  X25519          clean_tls_alert (0ms)  RSA 2048b, 141d left
+www.navyfederal.org:443      A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               ECDSA (P-256) 256b, 31d left
+penfed.org:443               C      legacy_tls  TLS 1.2  P-256           clean_tls_alert (0ms)  RSA 2048b, 132d left
+www.becu.org:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 157d left
+www.schoolsfirstfcu.org:443  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               ECDSA (P-256) 256b, 64d left
+alliantcreditunion.org:443   C      legacy_tls  TLS 1.2  X25519          clean_tls_alert (0ms)  ECDSA (P-256) 256b, 66d left
+firsttechfed.com:443         A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 82d left
+www.frostbank.com:443        A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               RSA 2048b, 119d left
+www.bokfinancial.com:443     A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 36d left
+zionsbank.com:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 181d left
+www.websterbank.com:443      A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               RSA 2048b, 154d left
+www.umb.com:443              A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               ECDSA (P-256) 256b, 62d left
+www.eastwestbank.com:443     A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 56d left
+www.synchrony.com:443        A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 53d left
+
+Summary
+  Reachable:          35 / 35 (Unreachable: 0)
+  PQC Ready (ML-KEM): 31 / 35 (88.6%)  |  PQC When Forced: 0
+  Classical Only:     0  |  Legacy TLS: 4
+  Hybrid ClientHello: 0 intolerant (0 timeout/blackhole, 0 TCP RST/EOF, 4 clean TLS alert)
+  Certificates:       0 expired, 0 expiring <=30d, 0 invalid chain
+  Overall Score:      96 / 100
+

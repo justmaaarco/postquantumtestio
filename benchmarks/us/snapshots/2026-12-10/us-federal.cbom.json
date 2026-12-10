@@ -1,0 +1,4172 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4a840780-5e6f-4302-be8e-34c688b5560e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T17:51:11Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "postquantumtestio",
+          "version": "0.1.1"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "endpoint-1-www.usa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.usa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-1-www.usa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.usa.gov)",
+      "description": "Leaf TLS certificate served by www.usa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.usa.gov",
+          "issuerName": "YR2",
+          "notValidBefore": "2026-11-16T23:21:21Z",
+          "notValidAfter": "2027-02-14T23:21:20Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "A4964325C85EEFCF8DFE5F5670A612B6A82EE74A5DB7DD0FAED99518A618E7CF"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-1-www.usa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.usa.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.usa.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-1-www.usa.gov-443-kex",
+            "endpoint-1-www.usa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.whitehouse.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.whitehouse.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.whitehouse.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.whitehouse.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (whitehouse.gov)",
+      "description": "Leaf TLS certificate served by www.whitehouse.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "whitehouse.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-12-06T17:03:41Z",
+          "notValidAfter": "2027-03-06T17:03:40Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.whitehouse.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "18B37924F0B7A6E505D810CCAA47D15D1C85079022F317D70E58AD64ED9B6D42"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.whitehouse.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.whitehouse.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.whitehouse.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-2-www.whitehouse.gov-443-kex",
+            "endpoint-2-www.whitehouse.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.whitehouse.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.nist.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.nist.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nist.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.nist.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.nist.gov)",
+      "description": "Leaf TLS certificate served by www.nist.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.nist.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-10-22T08:12:30Z",
+          "notValidAfter": "2027-01-20T08:12:29Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nist.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "2E87C083DA19689BF36FE628B1343F211FCAB3C1998E9C23BFCFB0C55A0232DA"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.nist.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.nist.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.nist.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-3-www.nist.gov-443-kex",
+            "endpoint-3-www.nist.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nist.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.cisa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.cisa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cisa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.cisa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.homelandsecurity.gov)",
+      "description": "Leaf TLS certificate served by www.cisa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.homelandsecurity.gov",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-08-17T00:00:00Z",
+          "notValidAfter": "2027-03-03T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cisa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "C18A811082B1FEBB0A9319409B5EB700882F47C05C052F0CA0C02F28F87E0BD5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.cisa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.cisa.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.cisa.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-4-www.cisa.gov-443-kex",
+            "endpoint-4-www.cisa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cisa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.dhs.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.dhs.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.dhs.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.dhs.gov)",
+      "description": "Leaf TLS certificate served by www.dhs.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.dhs.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-10-27T00:00:00Z",
+          "notValidAfter": "2027-05-13T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "D212275D33661568579E9B3C95BF1CAC7EF1542882DBC3DB97A56F98E31D4A7A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.dhs.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.dhs.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.dhs.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-5-www.dhs.gov-443-kex",
+            "endpoint-5-www.dhs.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-treasury.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "P-256",
+      "description": "Negotiated TLS key exchange on treasury.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "treasury.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-treasury.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (treasury.gov)",
+      "description": "Leaf TLS certificate served by treasury.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "treasury.gov",
+          "issuerName": "Entrust OV TLS Issuing RSA CA 2",
+          "notValidBefore": "2026-10-29T00:00:00Z",
+          "notValidAfter": "2027-05-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "treasury.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "DF7334272CD3537B2A24774D0B9C70D2864A6399A0B57E4D4B0D6C8601391CBB"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-treasury.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (treasury.gov:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint treasury.gov:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-6-treasury.gov-443-kex",
+            "endpoint-6-treasury.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "treasury.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.irs.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.irs.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.irs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.irs.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.irs.gov)",
+      "description": "Leaf TLS certificate served by www.irs.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.irs.gov",
+          "issuerName": "YR2",
+          "notValidBefore": "2026-10-13T05:52:43Z",
+          "notValidAfter": "2027-01-11T05:52:42Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.irs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "6A2FBC0C5A975BE6D2FAFE4A378F2644B7906253A1E58711569464A910B55069"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.irs.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.irs.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.irs.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-7-www.irs.gov-443-kex",
+            "endpoint-7-www.irs.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.irs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.hhs.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.hhs.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.hhs.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.hhs.gov)",
+      "description": "Leaf TLS certificate served by www.hhs.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.hhs.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-08-31T00:00:00Z",
+          "notValidAfter": "2027-03-17T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4A80ABB7006C0098ACD5F752FD8824820CEAAFAD8E004C8E9CFE31C5EDEF9906"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.hhs.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.hhs.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.hhs.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-8-www.hhs.gov-443-kex",
+            "endpoint-8-www.hhs.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hhs.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.cdc.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.cdc.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cdc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.cdc.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.cdc.gov)",
+      "description": "Leaf TLS certificate served by www.cdc.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.cdc.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-11-19T00:00:00Z",
+          "notValidAfter": "2027-06-05T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cdc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "389EA5AF9146A5E4FFA76149F2CA027D8AF6A28382ACD57B79990DC207142005"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.cdc.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.cdc.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.cdc.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-9-www.cdc.gov-443-kex",
+            "endpoint-9-www.cdc.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cdc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-www.nih.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.nih.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nih.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-www.nih.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (nih.gov)",
+      "description": "Leaf TLS certificate served by www.nih.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "nih.gov",
+          "issuerName": "YE1",
+          "notValidBefore": "2026-11-20T12:58:29Z",
+          "notValidAfter": "2027-02-18T12:58:28Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nih.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "CF2F305CF01FE1B93345EC8F125DFC384B31969033FCC5250ADDA33CFA79F80A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-www.nih.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.nih.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.nih.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-10-www.nih.gov-443-kex",
+            "endpoint-10-www.nih.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nih.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-www.fda.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.fda.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-www.fda.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.fda.gov)",
+      "description": "Leaf TLS certificate served by www.fda.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.fda.gov",
+          "issuerName": "HydrantID Server CA O1",
+          "notValidBefore": "2026-11-18T16:28:15Z",
+          "notValidAfter": "2027-06-05T16:27:15Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "BB8ADE6A9FB74EA8B24FECDBE21480A6F84200DD759B176B1EA75FFB81A0D4CA"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-www.fda.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.fda.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.fda.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-11-www.fda.gov-443-kex",
+            "endpoint-11-www.fda.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.cms.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.cms.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cms.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.cms.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.cms.gov)",
+      "description": "Leaf TLS certificate served by www.cms.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.cms.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-11-13T00:00:00Z",
+          "notValidAfter": "2027-05-29T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cms.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "D8E399E6E907B045BE5BBAC09F8A6A8D9F7454A5EB1001733EC075058928D37E"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.cms.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.cms.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.cms.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-12-www.cms.gov-443-kex",
+            "endpoint-12-www.cms.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.cms.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.va.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "P-256",
+      "description": "Negotiated TLS key exchange on www.va.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.va.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.va.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.va.gov)",
+      "description": "Leaf TLS certificate served by www.va.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.va.gov",
+          "issuerName": "Sectigo Public Server Authentication CA DV R36",
+          "notValidBefore": "2025-12-20T00:00:00Z",
+          "notValidAfter": "2027-01-18T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.va.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "53D2AC3F6E82D3E6C2534ADCD5B1B9724575E815F176A5223DE732E271B625DD"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.va.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (www.va.gov:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint www.va.gov:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-13-www.va.gov-443-kex",
+            "endpoint-13-www.va.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.va.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-ssa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "P-256",
+      "description": "Negotiated TLS key exchange on ssa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ssa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-ssa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (*.ssa.gov)",
+      "description": "Leaf TLS certificate served by ssa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.ssa.gov",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-02-23T00:00:00Z",
+          "notValidAfter": "2027-01-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ssa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "E70BB6D282520601E9397C3DD8F9AAF73DD0846B4B5D64E6187AEE8D55C090E3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-ssa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (ssa.gov:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint ssa.gov:443 (Grade F)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-14-ssa.gov-443-kex",
+            "endpoint-14-ssa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ssa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "F"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-www.justice.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.justice.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.justice.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-www.justice.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.justice.gov)",
+      "description": "Leaf TLS certificate served by www.justice.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.justice.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-09-10T00:00:00Z",
+          "notValidAfter": "2027-03-27T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.justice.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "8AD17F32919DAFD042697ED0E27C630CDA9E060296985174D0ACE6CA8700EE4F"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-www.justice.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.justice.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.justice.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-15-www.justice.gov-443-kex",
+            "endpoint-15-www.justice.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.justice.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-fbi.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on fbi.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fbi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-fbi.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (fbi.gov)",
+      "description": "Leaf TLS certificate served by fbi.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "fbi.gov",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-11-10T13:50:45Z",
+          "notValidAfter": "2027-02-08T14:48:39Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fbi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "F1065BA4A92FAED2C2501B45B277373F984D259A7501E3072A387D4D3FDB11D7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-fbi.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (fbi.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint fbi.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-16-fbi.gov-443-kex",
+            "endpoint-16-fbi.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fbi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.state.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.state.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.state.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.state.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (state.gov)",
+      "description": "Leaf TLS certificate served by www.state.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "state.gov",
+          "issuerName": "Amazon RSA 2048 M01",
+          "notValidBefore": "2026-08-29T00:00:00Z",
+          "notValidAfter": "2027-03-14T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.state.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "FF82B4BA1572709A4FB2A10864DF635E5F7FE0537571347922887AA3F59D40C9"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.state.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.state.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.state.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-17-www.state.gov-443-kex",
+            "endpoint-17-www.state.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.state.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-defense.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on defense.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "defense.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-defense.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (stats.defense.gov)",
+      "description": "Leaf TLS certificate served by defense.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "stats.defense.gov",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-08-11T00:00:00Z",
+          "notValidAfter": "2027-02-25T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "defense.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "AE27C6CA5D465E44E1270DD3F86673A0F2BDE0170E7E058C46DECAE18D781CDA"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-defense.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (defense.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint defense.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-18-defense.gov-443-kex",
+            "endpoint-18-defense.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "defense.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-energy.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "RSA/Static",
+      "description": "Negotiated TLS key exchange on energy.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "energy.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-energy.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (*.energy.gov)",
+      "description": "Leaf TLS certificate served by energy.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.energy.gov",
+          "issuerName": "Entrust OV TLS Issuing RSA CA 2",
+          "notValidBefore": "2026-11-10T00:00:00Z",
+          "notValidAfter": "2027-05-20T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "energy.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "4096"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "819944F85F7AA519526B39908396E38ADB605EB8455638826C808BD1E0B2AAD2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-energy.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (energy.gov:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint energy.gov:443 (Grade F)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-19-energy.gov-443-kex",
+            "endpoint-19-energy.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "energy.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "F"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "intolerant"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "middlebox_reset"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.transportation.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.transportation.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.transportation.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.transportation.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.dot.gov)",
+      "description": "Leaf TLS certificate served by www.transportation.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.dot.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-11-30T00:00:00Z",
+          "notValidAfter": "2027-06-16T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.transportation.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "EC4688E72E91A6532457C0FC9349382888D0FCF0FE83BA9F2D68DABD99765ABD"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.transportation.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.transportation.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.transportation.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-20-www.transportation.gov-443-kex",
+            "endpoint-20-www.transportation.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.transportation.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.faa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.faa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.faa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.faa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.faa.gov)",
+      "description": "Leaf TLS certificate served by www.faa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.faa.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-08-26T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.faa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0661ABBE8278A6BD49026A96B8761FED5A60E7E07036766E52641A987233CEA2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.faa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.faa.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.faa.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-21-www.faa.gov-443-kex",
+            "endpoint-21-www.faa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.faa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.epa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.epa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.epa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.epa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (*.epa.gov)",
+      "description": "Leaf TLS certificate served by www.epa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.epa.gov",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-10-19T00:00:00Z",
+          "notValidAfter": "2027-04-24T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.epa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "4096"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "5CD0EB298CB018B4EBEFF2943BA0EFF69742850D9BE34A9E6383CD0A6098F276"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.epa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.epa.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.epa.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-22-www.epa.gov-443-kex",
+            "endpoint-22-www.epa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.epa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.nasa.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.nasa.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nasa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.nasa.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (nasa.gov)",
+      "description": "Leaf TLS certificate served by www.nasa.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "nasa.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-10-12T22:24:43Z",
+          "notValidAfter": "2027-01-10T22:24:42Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nasa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "CAF40652DBE9766F5DD053E3761DF1829C34B05E3271D4909EA9975B5413625A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.nasa.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.nasa.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.nasa.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-23-www.nasa.gov-443-kex",
+            "endpoint-23-www.nasa.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nasa.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-www.nsf.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.nsf.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nsf.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-www.nsf.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (*.nsf.gov)",
+      "description": "Leaf TLS certificate served by www.nsf.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.nsf.gov",
+          "issuerName": "Amazon RSA 2048 M04",
+          "notValidBefore": "2026-10-29T00:00:00Z",
+          "notValidAfter": "2027-05-14T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nsf.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "8D9D398E55EEB436F6F99DE57BE3467315EAB71B9B1219DF707B28D11C2CBE32"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-www.nsf.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.nsf.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.nsf.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-24-www.nsf.gov-443-kex",
+            "endpoint-24-www.nsf.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.nsf.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-sec.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on sec.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "sec.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-sec.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.sec.gov)",
+      "description": "Leaf TLS certificate served by sec.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.sec.gov",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-10-13T00:00:00Z",
+          "notValidAfter": "2027-04-29T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "sec.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "2FFC96E50DB9080C3250FF7D16D0A275F8F1C3AB870C828862F0E48E2F42DEFE"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-sec.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (sec.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint sec.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-25-sec.gov-443-kex",
+            "endpoint-25-sec.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "sec.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.fdic.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.fdic.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fdic.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.fdic.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.fdic.gov)",
+      "description": "Leaf TLS certificate served by www.fdic.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.fdic.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-12-03T11:21:38Z",
+          "notValidAfter": "2027-03-03T11:21:37Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fdic.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4B5B77F447D910B8DED78EDCDA90A88D479730E727C8006BE2C26935AA6AE8FC"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.fdic.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.fdic.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.fdic.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-26-www.fdic.gov-443-kex",
+            "endpoint-26-www.fdic.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.fdic.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-ftc.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on ftc.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ftc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-ftc.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.ftc.gov)",
+      "description": "Leaf TLS certificate served by ftc.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.ftc.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-02-09T00:00:00Z",
+          "notValidAfter": "2027-02-08T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ftc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "565792AF08497829728F9E55902D572E414FD291F181F0E9C4A973499A584EC5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-ftc.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (ftc.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint ftc.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-27-ftc.gov-443-kex",
+            "endpoint-27-ftc.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ftc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-fcc.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on fcc.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fcc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-fcc.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.fcc.gov)",
+      "description": "Leaf TLS certificate served by fcc.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.fcc.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-08-06T00:00:00Z",
+          "notValidAfter": "2027-02-20T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fcc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "1FD9511AB1E0C6E624913F3756E2779B28AD7BCFC4E2629ECE535A92FE986A5E"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-fcc.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (fcc.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint fcc.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-28-fcc.gov-443-kex",
+            "endpoint-28-fcc.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "fcc.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.dol.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.dol.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dol.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.dol.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (dol.gov)",
+      "description": "Leaf TLS certificate served by www.dol.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "dol.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-11-03T00:00:00Z",
+          "notValidAfter": "2027-05-20T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dol.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0FB75B3306FF8FAFE4BE6F7E506BAC47CCE38A96D5101BE5A41C480CFDB45CF6"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.dol.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.dol.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.dol.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-29-www.dol.gov-443-kex",
+            "endpoint-29-www.dol.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.dol.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-ed.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on ed.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ed.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-ed.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (ed.gov)",
+      "description": "Leaf TLS certificate served by ed.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ed.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-07-28T00:00:00Z",
+          "notValidAfter": "2027-01-27T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ed.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "9D4490448809A6A6A528D254D9A02933018875249A51AE1EC786C3C06BC1CE4D"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-ed.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (ed.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint ed.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-30-ed.gov-443-kex",
+            "endpoint-30-ed.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "ed.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-www.hud.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.hud.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hud.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-www.hud.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (hud.gov)",
+      "description": "Leaf TLS certificate served by www.hud.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "hud.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-10-24T08:30:00Z",
+          "notValidAfter": "2027-01-22T08:29:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hud.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "7196F8E79BBE89B753A76526E710E0EB50BDA04E2E57681D0009F2176B928815"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-www.hud.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.hud.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.hud.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-31-www.hud.gov-443-kex",
+            "endpoint-31-www.hud.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.hud.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.usda.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.usda.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.usda.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (usda.gov)",
+      "description": "Leaf TLS certificate served by www.usda.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "usda.gov",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidBefore": "2026-08-19T00:00:00Z",
+          "notValidAfter": "2027-01-16T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "ADA41E18E0A95BC10765B34A1F5FF7C777CF175B8000523B645FAAFF99FDE119"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.usda.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.usda.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.usda.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-32-www.usda.gov-443-kex",
+            "endpoint-32-www.usda.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usda.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.doi.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.doi.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.doi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.doi.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.doi.gov)",
+      "description": "Leaf TLS certificate served by www.doi.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.doi.gov",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-11-19T13:28:56Z",
+          "notValidAfter": "2027-02-17T13:28:55Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.doi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "7DC18D897747030B9738A47D87A1150875EAADD6E41AC8C79F76B40EF9119793"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.doi.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.doi.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.doi.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-33-www.doi.gov-443-kex",
+            "endpoint-33-www.doi.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.doi.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-commerce.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on commerce.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "commerce.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-commerce.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (commerce.gov)",
+      "description": "Leaf TLS certificate served by commerce.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "commerce.gov",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-09-21T02:26:06Z",
+          "notValidAfter": "2026-12-20T03:25:28Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "commerce.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0CC7A706395B008BC1E1749B528F8F41D634A87F951CBDFD9A12B779051BB8B8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-commerce.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (commerce.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint commerce.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-34-commerce.gov-443-kex",
+            "endpoint-34-commerce.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "commerce.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.sba.gov-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.sba.gov:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.sba.gov:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.sba.gov-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.sba.gov)",
+      "description": "Leaf TLS certificate served by www.sba.gov:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.sba.gov",
+          "issuerName": "Amazon RSA 2048 M04",
+          "notValidBefore": "2026-07-28T00:00:00Z",
+          "notValidAfter": "2027-02-10T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.sba.gov:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "8DF7B44EBEF1C15E32114A3452C8BA2FB9090E1116830B84EFF60497008FD669"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.sba.gov-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.sba.gov:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.sba.gov:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-35-www.sba.gov-443-kex",
+            "endpoint-35-www.sba.gov-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.sba.gov:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

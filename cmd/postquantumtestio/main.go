@@ -21,8 +21,8 @@ import (
 
 const toolName = "postquantumtestio"
 
-// toolVersion can be overridden at build time via -ldflags "-X main.toolVersion=v0.1.0".
-var toolVersion = "0.1.1"
+// toolVersion can be overridden at build time via -ldflags "-X main.toolVersion=v0.2.0".
+var toolVersion = "0.2.0"
 
 func main() {
 	if len(os.Args) < 2 {

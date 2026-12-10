@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+### Added
+
+- **Three-step preference-aware PQC probe cascade**: Probe 1 now offers browser-like hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) ahead of classical curves (`X25519`, `P-256`, `P-384`, `P-521`); Probe 2 runs strictly PQC-only on classical TLS 1.3 responses to distinguish `pqc_forced` ("supported only when forced") from `classical_only`; Probe 3 runs a small classical-only fallback to detect ~1.2 KB hybrid `ClientHello` middlebox intolerance and legacy TLS 1.0–1.2 servers.
+- **Additional standardized ML-KEM hybrid curves**: Added `SecP256r1MLKEM768` (NIST Category 3) and `SecP384r1MLKEM1024` (NIST Category 5 / CNSA 2.0) alongside `X25519MLKEM768`.
+- **Remediation diff & tamper-evident evidence bundles (`postquantumtestio diff`)**: Compare baseline and current JSON scan snapshots across endpoints, track PQC upgrades, regressions, and resolved middlebox intolerance, and export JSON, Markdown, print-to-PDF HTML, and `--evidence-dir` bundles with verbatim inputs and `SHA256SUMS.txt`.
+- **Same-domain redirect resolution (`-L` / `--follow-redirects`)**: Optionally resolves apex redirects within the same parent domain (e.g. `ca.gov` → `www.ca.gov`) using standard TLS verification before running the probe cascade.
+- **Reproducibility metadata (`--vantage`, `methodology_version`, `go_version`, `offered_pqc_groups`)** recorded in JSON reports (schema `1.1.0`) and report headers.
+- **Open methodology & independent verification harness**: Added `METHODOLOGY.md`, `verification/sample-targets.txt` (50 U.S. targets), and OpenSSL 3.5+ cross-check scripts (`crosscheck-openssl.sh` and `crosscheck-openssl.ps1`).
+- **U.S. critical-sector benchmark suite & immutable baseline**: Added `benchmarks/us/` (50 U.S. states, 35 federal portals, 35 U.S. banks/credit unions, 35 U.S. health systems/insurers), `.github/workflows/us-benchmark.yml` (`github-us`), and the verified `2026-12-10` snapshot under `benchmarks/us/snapshots/2026-12-10/`.
+- **U.S. operator pilot templates & citation metadata**: Added `pilot/` (`README.md`, `SCOPE-TEMPLATE.md`, `REMEDIATION-CONFIRMATION-TEMPLATE.md`), `CITATION.cff`, and plain-English animated SVG diagrams in `docs/assets/` and `README.md`.
+
+### Changed
+
+- Refocused finding framework mappings and report copy on U.S. & technical standards (`NIST IR 8547`, `NIST SP 800-52r2`, `CNSA 2.0`, `OMB M-23-02`, `RFC 10024`, `RFC 8446`, `PCI DSS 4.0`, `SOC 2`, `ISO 27001`).
+- Reused `browserCfg.Clone()` for Probe 2 and enabled standard TLS verification on redirect discovery, eliminating unnecessary `InsecureSkipVerify` usages.
+
+### Removed
+
+- Removed `.github/FUNDING.yml` and commercial/tip-jar links from `README.md`.
+
 ## [0.1.1] - 2026-12-10
 
 ### Security
@@ -28,6 +50,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Initial release: two-handshake PQC cascade (`X25519MLKEM768`, then classical fallback), middlebox intolerance detection, X.509 inspection, and table, JSON, CycloneDX 1.6 CBOM, Markdown and HTML reports.
 
-[Unreleased]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/justmaaarco/postquantumtestio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/justmaaarco/postquantumtestio/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/justmaaarco/postquantumtestio/releases/tag/v0.1.0

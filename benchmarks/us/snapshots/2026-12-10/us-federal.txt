@@ -1,0 +1,50 @@
+
+Post-Quantum Test (postquantumtest.io) — TLS Readiness Scan
+Scanned 35 target(s) in 9031ms
+
+TARGET                      GRADE  STATUS      TLS      KEY EXCHANGE    PQC PROBE              CERT
+------                      -----  ------      ---      ------------    ---------              ----
+www.usa.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 66d left
+www.whitehouse.gov:443      A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               ECDSA (P-256) 256b, 85d left
+www.nist.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (8ms)               ECDSA (P-256) 256b, 40d left
+www.cisa.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               ECDSA (P-256) 256b, 83d left
+www.dhs.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 154d left
+treasury.gov:443            C      legacy_tls  TLS 1.2  P-256           clean_tls_alert (0ms)  RSA 2048b, 156d left
+www.irs.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 31d left
+www.hhs.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               RSA 2048b, 97d left
+www.cdc.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (15ms)              RSA 2048b, 177d left
+www.nih.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (22ms)              ECDSA (P-256) 256b, 69d left
+www.fda.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               ECDSA (P-256) 256b, 176d left
+www.cms.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (27ms)              RSA 2048b, 170d left
+www.va.gov:443              C      legacy_tls  TLS 1.2  P-256           clean_tls_alert (0ms)  RSA 2048b, 39d left
+ssa.gov:443                 F      legacy_tls  TLS 1.2  P-256           clean_tls_alert (0ms)  RSA 2048b, 24d left, INVALID-CHAIN
+www.justice.gov:443         A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 107d left
+fbi.gov:443                 A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (12ms)              ECDSA (P-256) 256b, 59d left
+www.state.gov:443           A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               RSA 2048b, 94d left
+defense.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (10ms)              ECDSA (P-256) 256b, 77d left
+energy.gov:443              F      intolerant  TLS 1.2  RSA/Static      middlebox_reset (7ms)  RSA 4096b, 161d left, INVALID-CHAIN
+www.transportation.gov:443  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 188d left
+www.faa.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 92d left
+www.epa.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (12ms)              RSA 4096b, 135d left
+www.nasa.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               ECDSA (P-256) 256b, 31d left
+www.nsf.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 155d left
+sec.gov:443                 A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               ECDSA (P-256) 256b, 140d left
+www.fdic.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (3ms)               ECDSA (P-256) 256b, 82d left
+ftc.gov:443                 A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (16ms)              RSA 2048b, 60d left
+fcc.gov:443                 A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (14ms)              RSA 2048b, 72d left
+www.dol.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (5ms)               RSA 2048b, 161d left
+ed.gov:443                  A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (11ms)              RSA 2048b, 48d left
+www.hud.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (7ms)               ECDSA (P-256) 256b, 42d left
+www.usda.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               RSA 2048b, 37d left
+www.doi.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (4ms)               ECDSA (P-256) 256b, 68d left
+commerce.gov:443            A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (8ms)               ECDSA (P-256) 256b, 9d left
+www.sba.gov:443             A      pqc_ready   TLS 1.3  X25519MLKEM768  ok (6ms)               RSA 2048b, 62d left
+
+Summary
+  Reachable:          35 / 35 (Unreachable: 0)
+  PQC Ready (ML-KEM): 31 / 35 (88.6%)  |  PQC When Forced: 0
+  Classical Only:     0  |  Legacy TLS: 3
+  Hybrid ClientHello: 1 intolerant (0 timeout/blackhole, 1 TCP RST/EOF, 3 clean TLS alert)
+  Certificates:       0 expired, 2 expiring <=30d, 2 invalid chain
+  Overall Score:      93 / 100
+

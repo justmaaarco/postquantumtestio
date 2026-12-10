@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Quantum Cryptography (PQC) &amp; TLS Readiness Assessment</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #1d4ed8;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --slate-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  header {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  header .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; font-weight: 600; }
+  header h1 { margin: 6px 0 10px; font-size: 26px; line-height: 1.2; }
+  header .meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #cbd5e1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .kpi .value { font-size: 28px; font-weight: 700; margin: 4px 0 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 14px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #f8fafc; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--slate-bg); padding: 2px 5px; border-radius: 4px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-slate { background: var(--slate-bg); color: var(--muted); }
+  .finding { border-left: 4px solid var(--border); padding: 10px 14px; margin-bottom: 12px; background: #f8fafc; border-radius: 0 6px 6px 0; }
+  .finding.sev-critical, .finding.sev-high { border-left-color: var(--red); }
+  .finding.sev-medium { border-left-color: var(--amber); }
+  .finding.sev-low { border-left-color: var(--accent); }
+  .finding-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .finding p { margin: 4px 0; font-size: 13px; color: #334155; }
+  .frameworks { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .roadmap li { margin-bottom: 10px; font-size: 14px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+  @media print {
+    body { background: #fff; }
+    .container { max-width: 100%; padding: 0; }
+    header, section, .kpi { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Cryptographic Posture &amp; Post-Quantum Readiness Report</div>
+    <h1>Post-Quantum Cryptography (PQC) &amp; TLS Readiness Assessment</h1>
+    <div class="meta">
+      
+      
+      <span><strong>Date:</strong> 2026-12-10 17:51 UTC</span>
+      <span><strong>Vantage:</strong> github-us</span>
+      <span><strong>Methodology:</strong> v1.1</span>
+      <span><strong>Runtime:</strong> go1.27.5</span>
+      <span><strong>Engine:</strong> postquantumtestio 0.1.1</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="label">Overall Readiness Score</div>
+      <div class="value">89 / 100</div>
+      <div class="sub">49 reachable of 50 targets</div>
+    </div>
+    <div class="kpi">
+      <div class="label">PQC Hybrid Ready</div>
+      <div class="value">65.3%</div>
+      <div class="sub">32 default &middot; 0 forced-only</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Middlebox Intolerance</div>
+      <div class="value">0</div>
+      <div class="sub">0 timeout/blackhole &middot; 0 RST/EOF &middot; 17 clean alert</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Certificate Hygiene</div>
+      <div class="value">0 expired</div>
+      <div class="sub">1 expiring &le;30d &middot; 1 invalid chain</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Endpoint Cryptographic Inventory</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Grade</th>
+          <th>Status</th>
+          <th>TLS</th>
+          <th>Key Exchange</th>
+          <th>PQC Hybrid Probe</th>
+          <th>Certificate</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><code>www.alabama.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (5ms)</td>
+          <td>RSA 2048b, 153d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>alaska.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 50d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>az.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (6ms)</td>
+          <td>ECDSA (P-256) 256b, 84d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>portal.arkansas.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (9ms)</td>
+          <td>RSA 2048b, 112d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.ca.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 113d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.colorado.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 63d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>portal.ct.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 174d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>delaware.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-384</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 4096b, 115d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>myflorida.com:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (37ms)</td>
+          <td>RSA 2048b, 34d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>georgia.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (7ms)</td>
+          <td>ECDSA (P-256) 256b, 89d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>hawaii.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>ECDSA (P-256) 256b, 98d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>idaho.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (110ms)</td>
+          <td>RSA 4096b, 92d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>dceo.illinois.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 38d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.in.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (21ms)</td>
+          <td>RSA 2048b, 118d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.iowa.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (6ms)</td>
+          <td>ECDSA (P-256) 256b, 47d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>portal.kansas.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 172d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>kentucky.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 85d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.louisiana.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (7ms)</td>
+          <td>ECDSA (P-256) 256b, 60d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.maine.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 102d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.maryland.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (8ms)</td>
+          <td>ECDSA (P-256) 256b, 55d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.mass.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>ECDSA (P-256) 256b, 115d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>michigan.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 72d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>mn.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (35ms)</td>
+          <td>RSA 4096b, 112d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.ms.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (13ms)</td>
+          <td>RSA 2048b, 197d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>mo.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (19ms)</td>
+          <td>RSA 2048b, 60d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>mt.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 175d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nebraska.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (5ms)</td>
+          <td>RSA 2048b, 105d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nv.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (5ms)</td>
+          <td>ECDSA (P-256) 256b, 39d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nh.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (6ms)</td>
+          <td>RSA 2048b, 30d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>nj.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (2ms)</td>
+          <td>RSA 2048b, 48d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nm.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (6ms)</td>
+          <td>RSA 2048b, 188d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.ny.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (7ms)</td>
+          <td>RSA 2048b, 184d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nc.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (5ms)</td>
+          <td>RSA 2048b, 70d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.nd.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (46ms)</td>
+          <td>ECDSA (P-384) 384b, 177d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>ohio.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (72ms)</td>
+          <td>RSA 2048b, 88d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>oklahoma.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (3ms)</td>
+          <td>RSA 2048b, 190d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.oregon.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (5ms)</td>
+          <td>RSA 2048b, 59d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.pa.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (3ms)</td>
+          <td>RSA 2048b, 135d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.ri.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 168d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>sc.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 143d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.sd.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 4096b, 32d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>tn.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (3ms)</td>
+          <td>RSA 2048b, 118d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.texas.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (5ms)</td>
+          <td>RSA 2048b, 182d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.utah.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (4ms)</td>
+          <td>RSA 2048b, 43d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.vermont.gov:443</code></td>
+          <td><span class="badge badge-green">A</span></td>
+          <td><span class="badge badge-green">pqc_ready</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519MLKEM768</code></td>
+          <td>ok (3ms)</td>
+          <td>RSA 2048b, 160d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>virginia.gov:443</code></td>
+          <td><span class="badge badge-red">F</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-521</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 106d left, INVALID-CHAIN</td>
+        </tr>
+        
+        <tr>
+          <td><code>wa.gov:443</code></td>
+          <td><span class="badge badge-amber">B</span></td>
+          <td><span class="badge badge-amber">classical_only</span></td>
+          <td>TLS 1.3</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (3ms)</td>
+          <td>RSA 2048b, 40d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.wv.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>X25519</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 135d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>www.wisconsin.gov:443</code></td>
+          <td><span class="badge badge-amber">C</span></td>
+          <td><span class="badge badge-red">legacy_tls</span></td>
+          <td>TLS 1.2</td>
+          <td><code>P-256</code></td>
+          <td>clean_tls_alert (0ms)</td>
+          <td>RSA 2048b, 97d left</td>
+        </tr>
+        
+        <tr>
+          <td><code>wyoming.gov:443</code></td>
+          <td><span class="badge badge-slate">N/A</span></td>
+          <td><span class="badge badge-slate">unreachable</span></td>
+          <td>-</td>
+          <td><code>-</code></td>
+          <td>tcp_unreachable (69ms)</td>
+          <td>-</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Findings &amp; Compliance Impact</h2>
+    
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>alaska.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>alaska.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.colorado.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.colorado.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>portal.ct.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>portal.ct.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>delaware.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-384) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>delaware.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>myflorida.com:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>hawaii.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>hawaii.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>idaho.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.in.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>mn.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>mt.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>mt.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.nebraska.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-slate sev-low">
+          <div class="finding-title">
+            <span class="badge badge-slate sev-low">LOW</span>
+            <code>www.nh.gov:443</code> &mdash; TLS Certificate Expiring in 30 Days (<code>CERT_EXPIRING_SOON</code>)
+          </div>
+          <p>Certificate expires on 2027-01-10.</p>
+          <p><strong>Remediation:</strong> Verify automated certificate renewal is healthy before expiry.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; ISO 27001</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.nd.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.sd.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.sd.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>virginia.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-521) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>virginia.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+        <div class="finding badge-red sev-high">
+          <div class="finding-title">
+            <span class="badge badge-red sev-high">HIGH</span>
+            <code>virginia.gov:443</code> &mdash; Certificate Chain Validation Failed (<code>CERT_CHAIN_INVALID</code>)
+          </div>
+          <p>Manual X.509 verification failed: x509: certificate signed by unknown authority</p>
+          <p><strong>Remediation:</strong> Ensure the full intermediate certificate chain is served and SANs match the endpoint hostname.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; PCI DSS 4.0 &middot; SOC 2</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>wa.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.wv.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (X25519) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.wv.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.wisconsin.gov:443</code> &mdash; No Post-Quantum Hybrid Key Exchange (ML-KEM) (<code>HNDL_EXPOSURE</code>)
+          </div>
+          <p>Endpoint negotiated classical key exchange (P-256) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.</p>
+          <p><strong>Remediation:</strong> Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5&#43; / Go 1.26&#43; / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST IR 8547 &middot; CNSA 2.0 &middot; RFC 10024 &middot; OMB M-23-02</div>
+          
+        </div>
+        
+        <div class="finding badge-amber sev-medium">
+          <div class="finding-title">
+            <span class="badge badge-amber sev-medium">MEDIUM</span>
+            <code>www.wisconsin.gov:443</code> &mdash; TLS 1.3 Not Supported (TLS 1.2 Fallback) (<code>NO_TLS_1_3</code>)
+          </div>
+          <p>Endpoint only negotiated TLS 1.2. Post-quantum hybrid key exchange (X25519MLKEM768) requires TLS 1.3.</p>
+          <p><strong>Remediation:</strong> Enable TLS 1.3 on the load balancer or web server as a prerequisite for Post-Quantum Cryptography.</p>
+          
+          <div class="frameworks"><strong>Compliance mapping:</strong> NIST SP 800-52r2 &middot; NIST IR 8547 &middot; CNSA 2.0</div>
+          
+        </div>
+        
+      
+        
+        
+      
+    
+  </section>
+
+  <section>
+    <h2>Recommended 30 / 60 / 90-Day Migration Roadmap</h2>
+    <ol class="roadmap">
+      <li><strong>Immediate (0&ndash;30 days):</strong> Renew expired or invalid TLS certificates, retire TLS 1.0/1.1, and remediate firewalls or load balancers exhibiting ~1.2 KB hybrid <code>ClientHello</code> blackholing or TCP resets.</li>
+      <li><strong>Short-term (30&ndash;60 days):</strong> Upgrade TLS 1.2-only services to TLS 1.3 and enable <code>X25519MLKEM768</code> hybrid key exchange on public ingress, APIs, and CDNs to close Harvest-Now-Decrypt-Later (HNDL) exposure.</li>
+      <li><strong>Ongoing (60&ndash;90+ days):</strong> Export and maintain a living CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) aligned with NIST IR 8547, NIST SP 800-52r2, CNSA 2.0, and RFC 10024, and monitor endpoints for regressions.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Generated by postquantumtestio 0.1.1 (<a href="https://postquantumtest.io" style="color:inherit;">postquantumtest.io</a>) &middot; Print or save as PDF directly from your browser.
+  </footer>
+</div>
+</body>
+</html>

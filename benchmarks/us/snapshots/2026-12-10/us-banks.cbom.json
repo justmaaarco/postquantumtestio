@@ -1,0 +1,4177 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a123b2fd-7489-4cc8-9b45-1f06121f74d5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T17:51:12Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "postquantumtestio",
+          "version": "0.1.1"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "endpoint-1-www.chase.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.chase.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.chase.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-1-www.chase.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.chase.com)",
+      "description": "Leaf TLS certificate served by www.chase.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.chase.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-10-28T00:00:00Z",
+          "notValidAfter": "2027-05-14T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.chase.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "7C9900A9371BED92FE83AA6EDF2EF02B654ED416320B64F90C54BF2197B0CBDC"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-1-www.chase.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.chase.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.chase.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-1-www.chase.com-443-kex",
+            "endpoint-1-www.chase.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.chase.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.bankofamerica.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.bankofamerica.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bankofamerica.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.bankofamerica.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.bankofamerica.com)",
+      "description": "Leaf TLS certificate served by www.bankofamerica.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.bankofamerica.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-07-24T00:00:00Z",
+          "notValidAfter": "2027-02-07T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bankofamerica.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "40B97C79546DEE91E5682469F63671A867F2AFA5FDC5BD419A7FEC028C7CE892"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-2-www.bankofamerica.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.bankofamerica.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.bankofamerica.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-2-www.bankofamerica.com-443-kex",
+            "endpoint-2-www.bankofamerica.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bankofamerica.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.wellsfargo.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.wellsfargo.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.wellsfargo.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.wellsfargo.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.wellsfargo.com)",
+      "description": "Leaf TLS certificate served by www.wellsfargo.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.wellsfargo.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-08-24T00:00:00Z",
+          "notValidAfter": "2027-03-10T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.wellsfargo.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0A86CE396D9B3DB6779486419A85083D2ABB8D4EC260C1C03DBFFB1D30A917F6"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-3-www.wellsfargo.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.wellsfargo.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.wellsfargo.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-3-www.wellsfargo.com-443-kex",
+            "endpoint-3-www.wellsfargo.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.wellsfargo.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.citi.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519",
+      "description": "Negotiated TLS key exchange on www.citi.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.citi.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.citi.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.citi.com)",
+      "description": "Leaf TLS certificate served by www.citi.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.citi.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-11-17T00:00:00Z",
+          "notValidAfter": "2027-06-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.citi.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "9DB8F5AFFF262F464A15F77639DAAB2EDE26207FFB8C5E3F09FB34401564D9A0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-4-www.citi.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (www.citi.com:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint www.citi.com:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-4-www.citi.com-443-kex",
+            "endpoint-4-www.citi.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.citi.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.usbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.usbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.usbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (prd.1306.usbank.com)",
+      "description": "Leaf TLS certificate served by www.usbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "prd.1306.usbank.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-02-03T00:00:00Z",
+          "notValidAfter": "2027-03-06T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "E4A626404B0F1257D1F1A8DF4BCC17C0B3E7C640BF8F4DF04F847BB2B2FB1967"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-5-www.usbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.usbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.usbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-5-www.usbank.com-443-kex",
+            "endpoint-5-www.usbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.usbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-www.pnc.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.pnc.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.pnc.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-www.pnc.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.pnc.com)",
+      "description": "Leaf TLS certificate served by www.pnc.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.pnc.com",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidBefore": "2026-07-30T00:00:00Z",
+          "notValidAfter": "2027-02-13T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.pnc.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "794EE8DAD3DA0C73BF1CCD8958F10D5AD4A8A7EEBDFB8E3B14D5579A6556C4A6"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-6-www.pnc.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.pnc.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.pnc.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-6-www.pnc.com-443-kex",
+            "endpoint-6-www.pnc.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.pnc.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.truist.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.truist.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.truist.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.truist.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.truist.com)",
+      "description": "Leaf TLS certificate served by www.truist.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.truist.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-09-08T00:00:00Z",
+          "notValidAfter": "2027-03-25T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.truist.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "BDD073D8837A973BC1FCA6631E08CD7E54B2B78D816A8CC32F015D7A9A7A5136"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-7-www.truist.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.truist.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.truist.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-7-www.truist.com-443-kex",
+            "endpoint-7-www.truist.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.truist.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.capitalone.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.capitalone.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.capitalone.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.capitalone.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.capitalone.com)",
+      "description": "Leaf TLS certificate served by www.capitalone.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.capitalone.com",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-02-02T00:00:00Z",
+          "notValidAfter": "2027-02-01T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.capitalone.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "055F8E446EB516A0391A0418E7FAAF42A2DD301490B89B895742EF699E0A4061"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-8-www.capitalone.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.capitalone.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.capitalone.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-8-www.capitalone.com-443-kex",
+            "endpoint-8-www.capitalone.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.capitalone.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.td.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.td.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.td.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.td.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (td.com)",
+      "description": "Leaf TLS certificate served by www.td.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "td.com",
+          "issuerName": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+          "notValidBefore": "2026-11-02T00:00:00Z",
+          "notValidAfter": "2027-05-19T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.td.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "F32592E340E5EA9B4B332B00BE4F921C6003C3D04781FC9DC25F36EAB9250DBD"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-9-www.td.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.td.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.td.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-9-www.td.com-443-kex",
+            "endpoint-9-www.td.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.td.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-bmo.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on bmo.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "bmo.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-bmo.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (bmo.com)",
+      "description": "Leaf TLS certificate served by bmo.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "bmo.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-02-19T00:00:00Z",
+          "notValidAfter": "2027-02-13T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "bmo.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "3BE7901A11C3FADA64C38281280457EA570E9FC32651DB769F3759F0779DD494"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-10-bmo.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (bmo.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint bmo.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-10-bmo.com-443-kex",
+            "endpoint-10-bmo.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "bmo.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-citizensbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on citizensbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "citizensbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-citizensbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.citizensbank.com)",
+      "description": "Leaf TLS certificate served by citizensbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.citizensbank.com",
+          "issuerName": "Sectigo Public Server Authentication CA EV R40",
+          "notValidBefore": "2026-08-31T00:00:00Z",
+          "notValidAfter": "2027-03-17T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "citizensbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "ADB2E0842C6C4E65AD7AF35C2A9B44BA2F493294595825B511F7396240674DC0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-11-citizensbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (citizensbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint citizensbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-11-citizensbank.com-443-kex",
+            "endpoint-11-citizensbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "citizensbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.53.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.53.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.53.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.53.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.53.com)",
+      "description": "Leaf TLS certificate served by www.53.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.53.com",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidBefore": "2026-08-25T00:00:00Z",
+          "notValidAfter": "2027-03-11T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.53.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4184981CAEF05852DE497127C4DE1EB92697C5D7F6438BA0B7A0367FC1042B0A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-12-www.53.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.53.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.53.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-12-www.53.com-443-kex",
+            "endpoint-12-www.53.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.53.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.mtb.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.mtb.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.mtb.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.mtb.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.mtb.com)",
+      "description": "Leaf TLS certificate served by www.mtb.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.mtb.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-11-09T00:00:00Z",
+          "notValidAfter": "2027-05-26T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.mtb.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "2E29E1D40E142F8BB1C0AE6554F07932AA1588DF18D462FEF1867ED518CF5640"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-13-www.mtb.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.mtb.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.mtb.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-13-www.mtb.com-443-kex",
+            "endpoint-13-www.mtb.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.mtb.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-huntington.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on huntington.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "huntington.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-huntington.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (huntington.com)",
+      "description": "Leaf TLS certificate served by huntington.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "huntington.com",
+          "issuerName": "Sectigo Public Server Authentication CA EV E36",
+          "notValidBefore": "2026-09-24T00:00:00Z",
+          "notValidAfter": "2027-04-10T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "huntington.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "1E5EE5DF3C2B5D4CA14BD7054009E4873768A2E66E15B44B1EA6774D4ABF4DF5"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-14-huntington.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (huntington.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint huntington.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-14-huntington.com-443-kex",
+            "endpoint-14-huntington.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "huntington.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-key.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on key.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "key.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-key.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (online-pr.key.com)",
+      "description": "Leaf TLS certificate served by key.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "online-pr.key.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-08-26T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "key.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4FD8B99D33235AAE81B77E207CDCFDC3004FB199947095D83242ED7A1D28BEBF"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-15-key.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (key.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint key.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-15-key.com-443-kex",
+            "endpoint-15-key.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "key.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-regions.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on regions.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "regions.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-regions.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.regions.com)",
+      "description": "Leaf TLS certificate served by regions.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.regions.com",
+          "issuerName": "Sectigo Public Server Authentication CA EV R36",
+          "notValidBefore": "2026-09-24T00:00:00Z",
+          "notValidAfter": "2027-04-10T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "regions.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "8833E79B6A1504BED72339F38B3A1D9542C3CEA9D36E5EDD042795772F44BB1B"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-16-regions.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (regions.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint regions.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-16-regions.com-443-kex",
+            "endpoint-16-regions.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "regions.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.ally.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.ally.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.ally.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.ally.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (prod.ally.com)",
+      "description": "Leaf TLS certificate served by www.ally.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "prod.ally.com",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidBefore": "2026-08-20T00:00:00Z",
+          "notValidAfter": "2027-03-06T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.ally.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "718E6F951FB78539EE29ACA8E67036F8CB8E0077C570EA3148E5E23A8A088D00"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-17-www.ally.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.ally.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.ally.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-17-www.ally.com-443-kex",
+            "endpoint-17-www.ally.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.ally.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-www.discover.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.discover.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.discover.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-www.discover.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.discover.com)",
+      "description": "Leaf TLS certificate served by www.discover.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.discover.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-07-13T00:00:00Z",
+          "notValidAfter": "2027-01-27T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.discover.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "7A03F2E4B8B40E174EABC2CF23A5C33C84BF629675E69A040D0C81626594D7B4"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-18-www.discover.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.discover.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.discover.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-18-www.discover.com-443-kex",
+            "endpoint-18-www.discover.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.discover.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-www.americanexpress.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.americanexpress.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.americanexpress.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-www.americanexpress.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.americanexpress.com)",
+      "description": "Leaf TLS certificate served by www.americanexpress.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.americanexpress.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-09-07T00:00:00Z",
+          "notValidAfter": "2027-03-24T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.americanexpress.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "C22D18B765BB358FD641867CB0D4DB912125DD0E97F46E0B4BA7DAAAE0124CA2"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-19-www.americanexpress.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.americanexpress.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.americanexpress.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-19-www.americanexpress.com-443-kex",
+            "endpoint-19-www.americanexpress.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.americanexpress.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.schwab.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.schwab.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schwab.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.schwab.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.schwab.com)",
+      "description": "Leaf TLS certificate served by www.schwab.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.schwab.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-08-17T00:00:00Z",
+          "notValidAfter": "2027-03-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schwab.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "38D58FAD29CB47C8B13EB2B1B5DEDA9540E6601DFAB455651DBC35D097603A76"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-20-www.schwab.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.schwab.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.schwab.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-20-www.schwab.com-443-kex",
+            "endpoint-20-www.schwab.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schwab.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.goldmansachs.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.goldmansachs.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.goldmansachs.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.goldmansachs.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (cdn-ak-1.gs.com)",
+      "description": "Leaf TLS certificate served by www.goldmansachs.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "cdn-ak-1.gs.com",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-07-08T00:00:00Z",
+          "notValidAfter": "2027-01-22T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.goldmansachs.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "DD421176C4E90A7AAABEE979A71C400743FF19275FFE19CC21F8A229E165062A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-21-www.goldmansachs.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.goldmansachs.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.goldmansachs.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-21-www.goldmansachs.com-443-kex",
+            "endpoint-21-www.goldmansachs.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.goldmansachs.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.morganstanley.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519",
+      "description": "Negotiated TLS key exchange on www.morganstanley.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.morganstanley.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.morganstanley.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.morganstanley.com)",
+      "description": "Leaf TLS certificate served by www.morganstanley.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.morganstanley.com",
+          "issuerName": "Sectigo Public Server Authentication CA OV R40",
+          "notValidBefore": "2026-10-14T00:00:00Z",
+          "notValidAfter": "2027-04-30T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.morganstanley.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "00142A5E8820C28AA48B476777ABA17A0A6B5A7F7D46DB732519B623AE67FC3E"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-22-www.morganstanley.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (www.morganstanley.com:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint www.morganstanley.com:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-22-www.morganstanley.com-443-kex",
+            "endpoint-22-www.morganstanley.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.morganstanley.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.navyfederal.org-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.navyfederal.org:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.navyfederal.org:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.navyfederal.org-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.navyfederal.org)",
+      "description": "Leaf TLS certificate served by www.navyfederal.org:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.navyfederal.org",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidBefore": "2026-06-26T00:00:00Z",
+          "notValidAfter": "2027-01-10T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.navyfederal.org:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0E57147033752883DB5B508823E6FD575FFC99C70C161ECD3CDA61BCAE80B827"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-23-www.navyfederal.org-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.navyfederal.org:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.navyfederal.org:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-23-www.navyfederal.org-443-kex",
+            "endpoint-23-www.navyfederal.org-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.navyfederal.org:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-penfed.org-443-kex",
+      "type": "cryptographic-asset",
+      "name": "P-256",
+      "description": "Negotiated TLS key exchange on penfed.org:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "penfed.org:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-penfed.org-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (penfed.org)",
+      "description": "Leaf TLS certificate served by penfed.org:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "penfed.org",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-10-05T00:00:00Z",
+          "notValidAfter": "2027-04-21T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "penfed.org:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "358B894790D3F0FF81DED837BBEF12CA5C31C9D6D90230A89DEAAE8D5067438D"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-24-penfed.org-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (penfed.org:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint penfed.org:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-24-penfed.org-443-kex",
+            "endpoint-24-penfed.org-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "penfed.org:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-www.becu.org-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.becu.org:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.becu.org:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-www.becu.org-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (becu.org)",
+      "description": "Leaf TLS certificate served by www.becu.org:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "becu.org",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-10-30T00:00:00Z",
+          "notValidAfter": "2027-05-16T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.becu.org:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4A01E44642E6B0A93FF9B89204069540A6D8748AA34F6222DDECD55805A5E331"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-25-www.becu.org-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.becu.org:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.becu.org:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-25-www.becu.org-443-kex",
+            "endpoint-25-www.becu.org-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.becu.org:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.schoolsfirstfcu.org-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.schoolsfirstfcu.org:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schoolsfirstfcu.org:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.schoolsfirstfcu.org-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.schoolsfirstfcu.org)",
+      "description": "Leaf TLS certificate served by www.schoolsfirstfcu.org:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.schoolsfirstfcu.org",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-11-14T19:21:45Z",
+          "notValidAfter": "2027-02-12T20:21:41Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schoolsfirstfcu.org:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4571484C3EDDA4D437F1258BBF87069A3168F1C63BDC7E608C3020B3BD65659B"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-26-www.schoolsfirstfcu.org-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.schoolsfirstfcu.org:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.schoolsfirstfcu.org:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-26-www.schoolsfirstfcu.org-443-kex",
+            "endpoint-26-www.schoolsfirstfcu.org-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.schoolsfirstfcu.org:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-alliantcreditunion.org-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519",
+      "description": "Negotiated TLS key exchange on alliantcreditunion.org:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "25519",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "alliantcreditunion.org:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-alliantcreditunion.org-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (alliantcreditunion.org)",
+      "description": "Leaf TLS certificate served by alliantcreditunion.org:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "alliantcreditunion.org",
+          "issuerName": "WE1",
+          "notValidBefore": "2026-11-17T02:41:29Z",
+          "notValidAfter": "2027-02-15T03:41:12Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "alliantcreditunion.org:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "F6390277B6ECEB0E9DAB1DA99270CCD2AE4EAFDBCCEC300CA41EB7790FA5794F"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-27-alliantcreditunion.org-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.2 (alliantcreditunion.org:443)",
+      "version": "1.2",
+      "description": "Observed TLS service endpoint alliantcreditunion.org:443 (Grade C)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-27-alliantcreditunion.org-443-kex",
+            "endpoint-27-alliantcreditunion.org-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "alliantcreditunion.org:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "C"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "legacy_tls"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": "clean_tls_alert"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-firsttechfed.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on firsttechfed.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "firsttechfed.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-firsttechfed.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.firsttechfed.com)",
+      "description": "Leaf TLS certificate served by firsttechfed.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.firsttechfed.com",
+          "issuerName": "YR1",
+          "notValidBefore": "2026-12-03T16:07:32Z",
+          "notValidAfter": "2027-03-03T16:07:31Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "firsttechfed.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "F4BB4E5FCB073F10CF6E6234EA913640E3E6459B310E8A7176B9FF6A79D2DB73"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-28-firsttechfed.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (firsttechfed.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint firsttechfed.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-28-firsttechfed.com-443-kex",
+            "endpoint-28-firsttechfed.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "firsttechfed.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.frostbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.frostbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.frostbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.frostbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (frostbank.com)",
+      "description": "Leaf TLS certificate served by www.frostbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "frostbank.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-09-22T00:00:00Z",
+          "notValidAfter": "2027-04-08T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.frostbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "BDFEB82B195D1BA27577A81A82B7B6A11AE68C9D047FDF1A2E53DB55A56BAD2A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-29-www.frostbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.frostbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.frostbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-29-www.frostbank.com-443-kex",
+            "endpoint-29-www.frostbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.frostbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-www.bokfinancial.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.bokfinancial.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bokfinancial.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-www.bokfinancial.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.bokfinancial.com)",
+      "description": "Leaf TLS certificate served by www.bokfinancial.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.bokfinancial.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-01-06T00:00:00Z",
+          "notValidAfter": "2027-01-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bokfinancial.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "DD13C6716E1FA5D12BC2D15A8572B41A9D3A18EC65D7B6C465B8B691DDBF9DE1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-30-www.bokfinancial.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.bokfinancial.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.bokfinancial.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-30-www.bokfinancial.com-443-kex",
+            "endpoint-30-www.bokfinancial.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.bokfinancial.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-zionsbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on zionsbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "zionsbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-zionsbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.zionsbank.com)",
+      "description": "Leaf TLS certificate served by zionsbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.zionsbank.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-11-23T00:00:00Z",
+          "notValidAfter": "2027-06-09T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "zionsbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "46D5BB0671925D459084F8C9B8684B3F2B03FDDB38FA4BF91DE00476EA99D7F1"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-31-zionsbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (zionsbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint zionsbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-31-zionsbank.com-443-kex",
+            "endpoint-31-zionsbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "zionsbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.websterbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.websterbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.websterbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.websterbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.websterbank.com)",
+      "description": "Leaf TLS certificate served by www.websterbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.websterbank.com",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidBefore": "2026-10-27T00:00:00Z",
+          "notValidAfter": "2027-05-13T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.websterbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "4D6E9BADBAAEEE871D7C29E6C4F3914830CF60207A4C6A7C65F443621A9B2C07"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-32-www.websterbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.websterbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.websterbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-32-www.websterbank.com-443-kex",
+            "endpoint-32-www.websterbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.websterbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.umb.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.umb.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.umb.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.umb.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (www.umb.com)",
+      "description": "Leaf TLS certificate served by www.umb.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.umb.com",
+          "issuerName": "YE2",
+          "notValidBefore": "2026-11-12T19:32:52Z",
+          "notValidAfter": "2027-02-10T19:32:51Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.umb.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "ECDSA (P-256)"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "256"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "0241A7D074924016F3082E34F1E1E648207B08D0EC9492DA0C90BF77ACE05F54"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-33-www.umb.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.umb.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.umb.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-33-www.umb.com-443-kex",
+            "endpoint-33-www.umb.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.umb.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-www.eastwestbank.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.eastwestbank.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.eastwestbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-www.eastwestbank.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (eastwestbank.com)",
+      "description": "Leaf TLS certificate served by www.eastwestbank.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "eastwestbank.com",
+          "issuerName": "Amazon RSA 2048 M01",
+          "notValidBefore": "2026-01-06T00:00:00Z",
+          "notValidAfter": "2027-02-04T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.eastwestbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "2FE658CD08970A25AE350DE40F0BDF5AEF9C6C294AE329E8365C36046F9A12E8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-34-www.eastwestbank.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.eastwestbank.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.eastwestbank.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-34-www.eastwestbank.com-443-kex",
+            "endpoint-34-www.eastwestbank.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.eastwestbank.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.synchrony.com-443-kex",
+      "type": "cryptographic-asset",
+      "name": "X25519MLKEM768",
+      "description": "Negotiated TLS key exchange on www.synchrony.com:443",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.synchrony.com:443"
+        },
+        {
+          "name": "postquantumtestio:pqc_ready",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:pqc_supported_when_forced",
+          "value": "false"
+        },
+        {
+          "name": "postquantumtestio:hybrid_clienthello_intolerant",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.synchrony.com-443-cert",
+      "type": "cryptographic-asset",
+      "name": "X.509 Certificate (synchrony.com)",
+      "description": "Leaf TLS certificate served by www.synchrony.com:443",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "synchrony.com",
+          "issuerName": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+          "notValidBefore": "2026-01-08T00:00:00Z",
+          "notValidAfter": "2027-02-01T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "certificateFormat": "X.509",
+          "certificateState": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.synchrony.com:443"
+        },
+        {
+          "name": "postquantumtestio:public_key_algorithm",
+          "value": "RSA"
+        },
+        {
+          "name": "postquantumtestio:public_key_bits",
+          "value": "2048"
+        },
+        {
+          "name": "postquantumtestio:chain_valid",
+          "value": "true"
+        },
+        {
+          "name": "postquantumtestio:sha256_fingerprint",
+          "value": "2628C432B6B35E1865B5AEE141BBD9AD4ECDD3B3F502DA51ED5EF1234C26277A"
+        }
+      ]
+    },
+    {
+      "bom-ref": "endpoint-35-www.synchrony.com-443-tls",
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 (www.synchrony.com:443)",
+      "version": "1.3",
+      "description": "Observed TLS service endpoint www.synchrony.com:443 (Grade A)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "endpoint-35-www.synchrony.com-443-kex",
+            "endpoint-35-www.synchrony.com-443-cert"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "postquantumtestio:endpoint",
+          "value": "www.synchrony.com:443"
+        },
+        {
+          "name": "postquantumtestio:grade",
+          "value": "A"
+        },
+        {
+          "name": "postquantumtestio:status",
+          "value": "pqc_ready"
+        },
+        {
+          "name": "postquantumtestio:pqc_probe_failure_kind",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

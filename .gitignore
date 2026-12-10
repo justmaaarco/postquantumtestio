@@ -12,6 +12,7 @@ coverage.html
 # Generated reports
 /reports/
 *.cbom.json
+!benchmarks/us/snapshots/**/*.cbom.json
 *-report.html
 *-report.md
 
