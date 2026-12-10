@@ -134,7 +134,7 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
     <div class="kpi">
       <div class="label">PQC Hybrid Ready</div>
       <div class="value">{{printf "%.1f%%" .Report.Summary.PQCReadinessPct}}</div>
-      <div class="sub">{{.Report.Summary.PQCReady}} endpoints negotiating X25519MLKEM768</div>
+      <div class="sub">{{.Report.Summary.PQCReady}} endpoints negotiating hybrid ML-KEM</div>
     </div>
     <div class="kpi">
       <div class="label">Middlebox Intolerance</div>

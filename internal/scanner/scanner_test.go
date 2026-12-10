@@ -143,6 +143,45 @@ func TestScanOne_PQCReady(t *testing.T) {
 	}
 }
 
+func TestScanOne_AdditionalPQCCurves(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+
+	cases := []struct {
+		name     string
+		curve    tls.CurveID
+		wantName string
+	}{
+		{"SecP256r1MLKEM768", tls.SecP256r1MLKEM768, "SecP256r1MLKEM768"},
+		{"SecP384r1MLKEM1024", tls.SecP384r1MLKEM1024, "SecP384r1MLKEM1024"},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			addr, stop := startTLSServer(t, &tls.Config{
+				Certificates:     []tls.Certificate{cert},
+				MinVersion:       tls.VersionTLS13,
+				CurvePreferences: []tls.CurveID{tc.curve},
+			})
+			defer stop()
+
+			_, port, _ := net.SplitHostPort(addr)
+			sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+			res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+			if !res.PQCReady {
+				t.Fatalf("expected PQCReady=true for %s, got false (err=%q, probe=%+v)", tc.name, res.Error, res.PQCProbe)
+			}
+			if res.KeyExchange != tc.wantName {
+				t.Errorf("KeyExchange = %q, want %q", res.KeyExchange, tc.wantName)
+			}
+			if res.Grade != "A" {
+				t.Errorf("Grade = %q, want A", res.Grade)
+			}
+		})
+	}
+}
+
 func TestScanOne_ExpiredCertStillCapturesCurveID(t *testing.T) {
 	now := time.Now().UTC()
 	// Expired 10 days ago
