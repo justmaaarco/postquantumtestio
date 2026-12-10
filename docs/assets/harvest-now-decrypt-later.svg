@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="hndl-title hndl-desc">
+  <title id="hndl-title">Why This Matters: The Record Now, Unlock Later Problem</title>
+  <desc id="hndl-desc">Animated comparison showing how classical website encryption can be recorded today and unlocked later by a quantum computer, whereas hybrid post-quantum ML-KEM encryption protects traffic both today and in the future.</desc>
+  <style>
+    .bg { fill: #0f172a; }
+    .panel { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .threat { fill: #2a141c; stroke: #ef4444; stroke-width: 1.5; }
+    .safe { fill: #0f2922; stroke: #22c55e; stroke-width: 1.5; }
+    .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #f8fafc; }
+    .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #94a3b8; }
+    .label { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #f8fafc; }
+    .meta { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #cbd5e1; }
+    .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pill-red { fill: #7f1d1d; stroke: #f87171; stroke-width: 1; }
+    .pill-red-text { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #fecaca; }
+    .pill-green { fill: #14532d; stroke: #4ade80; stroke-width: 1; }
+    .pill-green-text { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #bbf7d0; }
+    .wire { stroke: #475569; stroke-width: 2.5; fill: none; }
+    .wire-dash { stroke: #f87171; stroke-width: 2; stroke-dasharray: 5 5; fill: none; opacity: 0.85; }
+    .wire-safe { stroke: #4ade80; stroke-width: 2.5; fill: none; opacity: 0.85; }
+    .pulse-red { animation: pulseRed 2.4s ease-in-out infinite; transform-origin: 806px 125px; }
+    .pulse-green { animation: pulseGreen 2.8s ease-in-out infinite; transform-origin: 806px 261px; }
+    @keyframes pulseRed {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="960" height="340" rx="16"/>
+  <text class="title" x="28" y="34">Why This Matters: The &#x201C;Record Now, Unlock Later&#x201D; Problem</text>
+  <text class="sub" x="28" y="54">Medical, banking, and government traffic encrypted today can be copied and held until quantum computers break older locks.</text>
+
+  <!-- Row 1: Classical Lock Only -->
+  <rect class="panel" x="28" y="74" width="188" height="78" rx="10"/>
+  <text class="label" x="44" y="103">Citizen / Patient</text>
+  <text class="meta" x="44" y="123">Normal Web Browser</text>
+  <text class="mono" x="44" y="140" fill="#94a3b8">HTTPS connection</text>
+
+  <line class="wire" x1="216" y1="113" x2="442" y2="113"/>
+  <circle r="5.5" fill="#fbbf24">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M218,113 L440,113"/>
+  </circle>
+  <text class="mono" x="256" y="101" fill="#fbbf24">Classical lock only</text>
+
+  <rect class="panel" x="442" y="74" width="206" height="78" rx="10"/>
+  <text class="label" x="458" y="103">Bank / Hospital / State</text>
+  <text class="meta" x="458" y="123">Older TLS key exchange</text>
+  <text class="mono" x="458" y="140" fill="#fbbf24">X25519 / P-256</text>
+
+  <!-- Intercept downward to threat card -->
+  <path class="wire-dash" d="M328,113 L328,162 L676,162 L676,125"/>
+  <circle r="4.5" fill="#f87171">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M328,113 L328,162 L676,162 L676,125"/>
+  </circle>
+  <text class="meta" x="342" y="178" fill="#fca5a5">Traffic copied &amp; stored today</text>
+
+  <rect class="threat pulse-red" x="676" y="70" width="256" height="110" rx="12"/>
+  <text class="label" x="694" y="96" fill="#fecaca">Future Quantum Computer</text>
+  <text class="meta" x="694" y="116">Breaks saved classical key math</text>
+  <rect class="pill-red" x="694" y="132" width="220" height="32" rx="16"/>
+  <text class="pill-red-text" x="804" y="152" text-anchor="middle">Unlocked Years Later (HNDL Risk)</text>
+
+  <!-- Row 2: Hybrid Post-Quantum Lock -->
+  <rect class="panel" x="28" y="214" width="188" height="78" rx="10"/>
+  <text class="label" x="44" y="243">Citizen / Patient</text>
+  <text class="meta" x="44" y="263">Normal Web Browser</text>
+  <text class="mono" x="44" y="280" fill="#94a3b8">HTTPS connection</text>
+
+  <line class="wire-safe" x1="216" y1="253" x2="442" y2="253"/>
+  <circle r="5.5" fill="#4ade80">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M218,253 L440,253"/>
+  </circle>
+  <text class="mono" x="234" y="241" fill="#86efac">Classical + ML-KEM lock</text>
+
+  <rect class="panel" x="442" y="214" width="206" height="78" rx="10"/>
+  <text class="label" x="458" y="243">Bank / Hospital / State</text>
+  <text class="meta" x="458" y="263">Hybrid post-quantum TLS</text>
+  <text class="mono" x="458" y="280" fill="#4ade80">X25519MLKEM768</text>
+
+  <path class="wire" d="M328,253 L328,302 L676,302 L676,265"/>
+  <circle r="4.5" fill="#94a3b8">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M328,253 L328,302 L676,302"/>
+  </circle>
+  <text class="meta" x="342" y="318">Even if copied today, keys stay safe</text>
+
+  <rect class="safe pulse-green" x="676" y="206" width="256" height="110" rx="12"/>
+  <text class="label" x="694" y="232" fill="#bbf7d0">Quantum-Resistant Lock</text>
+  <text class="meta" x="694" y="252">NIST ML-KEM shields saved traffic</text>
+  <rect class="pill-green" x="694" y="268" width="220" height="32" rx="16"/>
+  <text class="pill-green-text" x="804" y="288" text-anchor="middle">Protected Today &amp; Tomorrow</text>
+</svg>
