@@ -274,17 +274,21 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 		return res
 	}
 
-	classicalCfg := browserCfg.Clone()
-	classicalCfg.MinVersion = tls.VersionTLS10
-	classicalCfg.CurvePreferences = []tls.CurveID{
-		tls.X25519,
-		tls.CurveP256,
-		tls.CurveP384,
-		tls.CurveP521,
+	classicalCfg := &tls.Config{
+		ServerName: host,
+		MinVersion: tls.VersionTLS10,
+		CurvePreferences: []tls.CurveID{
+			tls.X25519,
+			tls.CurveP256,
+			tls.CurveP384,
+			tls.CurveP521,
+		},
+		// Offer legacy suites too, so RSA-key-exchange and 3DES-only servers are
+		// measured instead of being reported as unreachable.
+		CipherSuites:       classicalCipherSuites(),
+		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
+		NextProtos:         []string{"h2", "http/1.1"},
 	}
-	// Offer legacy suites too, so RSA-key-exchange and 3DES-only servers are
-	// measured instead of being reported as unreachable.
-	classicalCfg.CipherSuites = classicalCipherSuites()
 
 	classicalState, classicalDetail := s.runTLSHandshake(ctx, fallbackTCP, classicalCfg)
 	res.ClassicalProbe = &classicalDetail
