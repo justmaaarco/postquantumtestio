@@ -9,7 +9,7 @@ Official open-source CLI from **[postquantumtest.io](https://postquantumtest.io)
 </p>
 
 <p align="left">
-  <a href="https://buymeacoffee.com/gtavihdrsettings" target="_blank" rel="noopener noreferrer">
+  <a href="https://buymeacoffee.com/postquantumtest" target="_blank" rel="noopener noreferrer">
     <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
   </a>
 </p>
@@ -142,7 +142,7 @@ Flags:
 
 If `postquantumtestio` saved you time on an audit or migration, you can support ongoing development:
 
-<a href="https://buymeacoffee.com/gtavihdrsettings" target="_blank" rel="noopener noreferrer">
+<a href="https://buymeacoffee.com/postquantumtest" target="_blank" rel="noopener noreferrer">
   <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="45">
 </a>
 
