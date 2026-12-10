@@ -1,0 +1,65 @@
+
+Post-Quantum Test (postquantumtest.io) — TLS Readiness Scan
+Scanned 50 target(s) in 1226ms
+
+TARGET                   GRADE  STATUS          TLS      KEY EXCHANGE    PQC PROBE                CERT
+------                   -----  ------          ---      ------------    ---------                ----
+www.alabama.gov:443      A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                 RSA 2048b, 153d left
+alaska.gov:443           C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)    RSA 2048b, 50d left
+az.gov:443               A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                 ECDSA (P-256) 256b, 84d left
+portal.arkansas.gov:443  A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (9ms)                 RSA 2048b, 112d left
+www.ca.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 113d left
+www.colorado.gov:443     C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)    RSA 2048b, 63d left
+portal.ct.gov:443        C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)    RSA 2048b, 174d left
+delaware.gov:443         C      legacy_tls      TLS 1.2  P-384           clean_tls_alert (0ms)    RSA 4096b, 115d left
+myflorida.com:443        B      classical_only  TLS 1.3  X25519          clean_tls_alert (37ms)   RSA 2048b, 34d left
+georgia.gov:443          A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                 ECDSA (P-256) 256b, 89d left
+hawaii.gov:443           C      legacy_tls      TLS 1.2  X25519          clean_tls_alert (0ms)    ECDSA (P-256) 256b, 98d left
+idaho.gov:443            B      classical_only  TLS 1.3  X25519          clean_tls_alert (110ms)  RSA 4096b, 92d left
+dceo.illinois.gov:443    A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 38d left
+www.in.gov:443           B      classical_only  TLS 1.3  P-256           clean_tls_alert (21ms)   RSA 2048b, 118d left
+www.iowa.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                 ECDSA (P-256) 256b, 47d left
+portal.kansas.gov:443    A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 172d left
+kentucky.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 85d left
+www.louisiana.gov:443    A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                 ECDSA (P-256) 256b, 60d left
+www.maine.gov:443        A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 102d left
+www.maryland.gov:443     A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (8ms)                 ECDSA (P-256) 256b, 55d left
+www.mass.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 ECDSA (P-256) 256b, 115d left
+michigan.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 72d left
+mn.gov:443               B      classical_only  TLS 1.3  X25519          clean_tls_alert (35ms)   RSA 4096b, 112d left
+www.ms.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (13ms)                RSA 2048b, 197d left
+mo.gov:443               A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (19ms)                RSA 2048b, 60d left
+mt.gov:443               C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)    RSA 2048b, 175d left
+www.nebraska.gov:443     B      classical_only  TLS 1.3  X25519          clean_tls_alert (5ms)    RSA 2048b, 105d left
+www.nv.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                 ECDSA (P-256) 256b, 39d left
+www.nh.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                 RSA 2048b, 30d left
+nj.gov:443               A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (2ms)                 RSA 2048b, 48d left
+www.nm.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (6ms)                 RSA 2048b, 188d left
+www.ny.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (7ms)                 RSA 2048b, 184d left
+www.nc.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                 RSA 2048b, 70d left
+www.nd.gov:443           B      classical_only  TLS 1.3  X25519          clean_tls_alert (46ms)   ECDSA (P-384) 384b, 177d left
+ohio.gov:443             A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (72ms)                RSA 2048b, 88d left
+oklahoma.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                 RSA 2048b, 190d left
+www.oregon.gov:443       A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                 RSA 2048b, 59d left
+www.pa.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                 RSA 2048b, 135d left
+www.ri.gov:443           A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 168d left
+sc.gov:443               A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 143d left
+www.sd.gov:443           C      legacy_tls      TLS 1.2  X25519          clean_tls_alert (0ms)    RSA 4096b, 32d left
+tn.gov:443               A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                 RSA 2048b, 118d left
+www.texas.gov:443        A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (5ms)                 RSA 2048b, 182d left
+www.utah.gov:443         A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (4ms)                 RSA 2048b, 43d left
+www.vermont.gov:443      A      pqc_ready       TLS 1.3  X25519MLKEM768  ok (3ms)                 RSA 2048b, 160d left
+virginia.gov:443         F      legacy_tls      TLS 1.2  P-521           clean_tls_alert (0ms)    RSA 2048b, 106d left, INVALID-CHAIN
+wa.gov:443               B      classical_only  TLS 1.3  X25519          clean_tls_alert (3ms)    RSA 2048b, 40d left
+www.wv.gov:443           C      legacy_tls      TLS 1.2  X25519          clean_tls_alert (0ms)    RSA 2048b, 135d left
+www.wisconsin.gov:443    C      legacy_tls      TLS 1.2  P-256           clean_tls_alert (0ms)    RSA 2048b, 97d left
+wyoming.gov:443          N/A    unreachable     -        -               tcp_unreachable (69ms)   -
+
+Summary
+  Reachable:          49 / 50 (Unreachable: 1)
+  PQC Ready (ML-KEM): 32 / 49 (65.3%)  |  PQC When Forced: 0
+  Classical Only:     7  |  Legacy TLS: 10
+  Hybrid ClientHello: 0 intolerant (0 timeout/blackhole, 0 TCP RST/EOF, 17 clean TLS alert)
+  Certificates:       0 expired, 1 expiring <=30d, 1 invalid chain
+  Overall Score:      89 / 100
+

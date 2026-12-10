@@ -38,3 +38,7 @@ postquantumtestio diff prev/us-states.json curr/us-states.json \
 ## Automated U.S. Vantage Runs
 
 The [`.github/workflows/us-benchmark.yml`](../../.github/workflows/us-benchmark.yml) workflow runs on U.S.-hosted `ubuntu-latest` runners on the 1st of each month (and via manual `workflow_dispatch`), uploading signed JSON, CBOM, Markdown, HTML, and `SHA256SUMS.txt` artifacts.
+
+## Published Snapshots
+
+- **[`snapshots/2026-12-10/`](snapshots/2026-12-10/README.md)** — Initial `github-us` baseline across all four U.S. sectors (workflow run `48609028987`, verbatim outputs + `SHA256SUMS.txt`).

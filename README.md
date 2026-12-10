@@ -73,7 +73,7 @@ Download the archive for your OS and architecture from **[GitHub Releases](https
 **macOS (Apple Silicon / Intel) & Linux:**
 
 ```bash
-VERSION=0.1.1          # the latest version on the Releases page
+VERSION=0.2.0          # the latest version on the Releases page
 OS=darwin ARCH=arm64   # OS: darwin or linux; ARCH: arm64 or amd64
 FILE="postquantumtestio_${VERSION}_${OS}_${ARCH}.tar.gz"
 BASE="https://github.com/justmaaarco/postquantumtestio/releases/download/v${VERSION}"
@@ -114,7 +114,7 @@ go build -o postquantumtestio ./cmd/postquantumtestio
 
 # Cross-compile macOS, Linux, and Windows release archives into dist/
 make build-all                         # macOS / Linux
-.\scripts\build-all.ps1 -Version 0.1.1 # Windows PowerShell
+.\scripts\build-all.ps1 -Version 0.2.0 # Windows PowerShell
 ```
 
 ---
