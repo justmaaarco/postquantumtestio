@@ -6,6 +6,33 @@ Built in pure Go (`crypto/tls`, Go 1.26+) with zero external dependencies for **
 
 ---
 
+## In Plain English: What This Does & Why It Matters
+
+Even though large-scale quantum computers do not exist yet, attackers can **copy and store encrypted internet traffic today** and unlock it years from now once quantum hardware matures ("Harvest Now, Decrypt Later"). That puts long-lived medical records, banking sessions, and government portals at risk right now unless websites enable a NIST-standardized post-quantum hybrid key exchange (`X25519MLKEM768`).
+
+![Why post-quantum TLS matters: Harvest Now, Decrypt Later](docs/assets/harvest-now-decrypt-later.svg)
+
+`postquantumtestio` is a lightweight, non-invasive measurement tool that checks whether public websites are actually protected — and gives organizations verifiable proof when they fix gaps:
+
+- **Checks websites like a normal visitor's browser:** It opens only standard HTTPS connections (no logins, no scraping, no intrusive probes) to see which cryptographic lock the server picks.
+- **Catches hidden misconfigurations & broken firewalls:** It distinguishes sites that are protected by default (`pqc_ready`) from sites where post-quantum security is installed but turned down (`pqc_forced`), outdated (`legacy_tls`), or blocked by old perimeter firewalls (`intolerant`).
+- **Creates audit-ready before/after proof:** Generates plain-English PDF-ready reports, standard CycloneDX 1.6 cryptographic inventories (CBOM), and tamper-evident SHA-256 before/after remediation bundles (`postquantumtestio diff`).
+
+![How postquantumtestio checks a website in 3 non-invasive steps](docs/assets/how-it-works-cascade.svg)
+
+### Snapshot: First U.S. Infrastructure Benchmark (10 Dec 2026)
+
+Measured from U.S.-hosted runners (`github-us`, [workflow run `48609028987`](https://github.com/justmaaarco/postquantumtestio/actions/runs/48609028987)) using [`benchmarks/us/`](benchmarks/us/README.md):
+
+| U.S. Sector | Reachable | Quantum-Safe Default (`pqc_ready`) | Gaps Observed |
+|---|---|---|---|
+| **U.S. State Portals (50)** | 49 / 50 | **32 (65.3%)** | 7 classical TLS 1.3 · 10 legacy TLS 1.2 |
+| **U.S. Federal Portals (35)** | 35 / 35 | **31 (88.6%)** | 3 legacy TLS 1.2 · 1 hybrid `ClientHello` middlebox reset (`energy.gov`) |
+| **U.S. Banks & Credit Unions (35)** | 35 / 35 | **31 (88.6%)** | 4 legacy TLS 1.2 |
+| **U.S. Health Systems & Insurers (35)** | 34 / 35 | **26 (76.5%)** | 3 classical TLS 1.3 · 5 legacy TLS 1.2 |
+
+---
+
 ## Why postquantumtestio?
 
 Most TLS scanners only tell you whether a server speaks TLS 1.3. Turning on Post-Quantum hybrid key exchange (`X25519MLKEM768`) in production exposes three real-world operational blind spots:

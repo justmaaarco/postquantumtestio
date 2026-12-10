@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="how-title how-desc">
+  <title id="how-title">How postquantumtestio Checks a Website Safely</title>
+  <desc id="how-desc">Animated 3-step flowchart showing how postquantumtestio knocks like a normal browser without logging in, separates default quantum-safe sites from 1-fix-away sites and firewall breakage, and outputs PDF reports, CBOMs, and SHA-256 verified before/after diffs.</desc>
+  <style>
+    .bg { fill: #0f172a; }
+    .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .card-green { fill: #0f2922; stroke: #22c55e; stroke-width: 1.5; }
+    .card-amber { fill: #261d0f; stroke: #f59e0b; stroke-width: 1.5; }
+    .card-red { fill: #2a141c; stroke: #ef4444; stroke-width: 1.5; }
+    .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #f8fafc; }
+    .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #94a3b8; }
+    .h3 { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #f8fafc; }
+    .body { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; fill: #cbd5e1; }
+    .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .pill { stroke-width: 1; }
+    .pill-green { fill: #14532d; stroke: #4ade80; }
+    .pill-amber { fill: #451a03; stroke: #fbbf24; }
+    .pill-red { fill: #7f1d1d; stroke: #f87171; }
+    .pill-blue { fill: #172554; stroke: #60a5fa; }
+    .pill-text { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+    .wire { stroke: #64748b; stroke-width: 2; fill: none; }
+    .step-glow { animation: stepGlow 3.2s ease-in-out infinite; }
+    @keyframes stepGlow {
+      0%, 100% { stroke: #60a5fa; }
+      50% { stroke: #93c5fd; }
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="960" height="420" rx="16"/>
+  <text class="title" x="28" y="34">How postquantumtestio Checks a Website Safely</text>
+  <text class="sub" x="28" y="54">Only ordinary TLS handshakes are used &#x2014; zero logins, zero page scraping, and zero invasive traffic.</text>
+
+  <!-- Step 1 Card -->
+  <rect class="card step-glow" x="28" y="88" width="236" height="190" rx="12"/>
+  <text class="h3" x="46" y="118">1. Normal Browser Knock</text>
+  <text class="body" x="46" y="144">Connects to port 443 and</text>
+  <text class="body" x="46" y="162">offers modern quantum-safe</text>
+  <text class="body" x="46" y="180">locks plus classic backups.</text>
+  <text class="mono" x="46" y="210" fill="#93c5fd">X25519MLKEM768 first</text>
+  <text class="mono" x="46" y="230" fill="#94a3b8">+ X25519 / P-256 fallback</text>
+  <text class="body" x="46" y="258" fill="#94a3b8">Also checks TLS cert health</text>
+
+  <!-- Branching paths from Step 1 -->
+  <path class="wire" d="M264,183 L302,183 L302,106 L336,106"/>
+  <path class="wire" d="M264,183 L336,183"/>
+  <path class="wire" d="M264,183 L302,183 L302,282 L336,282"/>
+
+  <!-- Animated pulses along all 3 paths -->
+  <circle r="4.5" fill="#4ade80">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M264,183 L302,183 L302,106 L336,106"/>
+  </circle>
+  <circle r="4.5" fill="#fbbf24">
+    <animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite" path="M264,183 L336,183"/>
+  </circle>
+  <circle r="4.5" fill="#f87171">
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M264,183 L302,183 L302,282 L336,282"/>
+  </circle>
+
+  <!-- Branch A: Green (pqc_ready) -->
+  <rect class="card-green" x="336" y="74" width="596" height="64" rx="12"/>
+  <text class="h3" x="356" y="101" fill="#bbf7d0">Site chooses quantum-safe lock immediately</text>
+  <text class="body" x="356" y="121">Done in 1 handshake &#x2014; normal visitors are protected against future quantum decryption.</text>
+  <rect class="pill pill-green" x="760" y="90" width="154" height="30" rx="15"/>
+  <text class="pill-text" x="837" y="109" text-anchor="middle" fill="#bbf7d0">pqc_ready (Grade A)</text>
+
+  <!-- Branch B: Amber (Step 2 double-check) -->
+  <rect class="card-amber" x="336" y="150" width="596" height="84" rx="12"/>
+  <text class="h3" x="356" y="176" fill="#fde68a">2. Double-Check Knock (site chose classic lock on TLS 1.3)</text>
+  <text class="body" x="356" y="195">Asks strictly for ML-KEM to separate &#x201C;supported but mis-ordered&#x201D; from &#x201C;not installed&#x201D;:</text>
+  <rect class="pill pill-amber" x="356" y="203" width="278" height="24" rx="12"/>
+  <text class="pill-text" x="495" y="219" text-anchor="middle" fill="#fde68a">pqc_forced: Ready, 1 config fix away</text>
+  <rect class="pill pill-amber" x="646" y="203" width="268" height="24" rx="12"/>
+  <text class="pill-text" x="780" y="219" text-anchor="middle" fill="#fde68a">classical_only: ML-KEM disabled</text>
+
+  <!-- Branch C: Red (Step 3 small envelope) -->
+  <rect class="card-red" x="336" y="246" width="596" height="84" rx="12"/>
+  <text class="h3" x="356" y="272" fill="#fecaca">3. Small-Envelope Check (if larger ~1.2 KB greeting failed)</text>
+  <text class="body" x="356" y="291">Retries with a compact classic greeting to catch legacy firewalls and outdated servers:</text>
+  <rect class="pill pill-red" x="356" y="299" width="278" height="24" rx="12"/>
+  <text class="pill-text" x="495" y="315" text-anchor="middle" fill="#fecaca">intolerant: Firewall / middlebox drop</text>
+  <rect class="pill pill-red" x="646" y="299" width="268" height="24" rx="12"/>
+  <text class="pill-text" x="780" y="315" text-anchor="middle" fill="#fecaca">legacy_tls: Outdated TLS 1.2 or older</text>
+
+  <!-- Bottom Deliverables Strip -->
+  <rect class="card" x="28" y="346" width="904" height="54" rx="12"/>
+  <text class="h3" x="46" y="378">Outputs:</text>
+  <rect class="pill pill-blue" x="122" y="359" width="234" height="28" rx="14"/>
+  <text class="pill-text" x="239" y="377" text-anchor="middle" fill="#bfdbfe">Print-to-PDF Executive Report</text>
+  <rect class="pill pill-blue" x="372" y="359" width="266" height="28" rx="14"/>
+  <text class="pill-text" x="505" y="377" text-anchor="middle" fill="#bfdbfe">CycloneDX 1.6 Crypto Inventory (CBOM)</text>
+  <rect class="pill pill-green" x="654" y="359" width="260" height="28" rx="14"/>
+  <text class="pill-text" x="784" y="377" text-anchor="middle" fill="#bbf7d0">Before / After Proof (diff + SHA-256)</text>
+</svg>
