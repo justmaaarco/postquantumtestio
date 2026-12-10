@@ -206,7 +206,8 @@ Flags:
 - **U.S. Critical-Sector Benchmarks ([`benchmarks/us/`](benchmarks/us/README.md)):** Curated non-invasive public target lists across all 50 U.S. state portals, 35 federal executive portals, 35 U.S. banks/credit unions, and 35 U.S. health systems/insurers, paired with a monthly U.S.-vantage GitHub Actions workflow.
 - **U.S. Operator Pilot Program ([`pilot/`](pilot/README.md)):** Permission-first, zero-cost readiness baselines, CycloneDX 1.6 CBOMs, and SHA-256-verified before/after remediation bundles for U.S. public-sector, banking, healthcare, university, and critical-infrastructure operators.
 - **Independent Replication ([`verification/`](verification/README.md)):** 50-domain public test vector and OpenSSL 3.5+ `s_client` cross-check scripts (`bash` and PowerShell).
-- **Citation:** See [`CITATION.cff`](CITATION.cff) for software and dataset citation metadata.
+- **Software citation:** See [`CITATION.cff`](CITATION.cff).
+- **December 2026 HTTPS measurements:** Cite the [versioned dataset on Zenodo](https://doi.org/10.5281/zenodo.25065465). The archive includes the CSV, JSON, methodology, and offline reproduction script.
 
 ---
 
