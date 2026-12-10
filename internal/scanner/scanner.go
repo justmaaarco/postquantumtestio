@@ -191,7 +191,7 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 		ServerName:         host,
 		MinVersion:         tls.VersionTLS13,
 		CurvePreferences:   []tls.CurveID{tls.X25519MLKEM768},
-		InsecureSkipVerify: true, // Verified manually via inspectCertificates
+		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
 		NextProtos:         []string{"h2", "http/1.1"},
 	}
 
@@ -227,7 +227,10 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 			tls.CurveP384,
 			tls.CurveP521,
 		},
-		InsecureSkipVerify: true, // Verified manually via inspectCertificates
+		// Offer legacy suites too, so RSA-key-exchange and 3DES-only servers are
+		// measured instead of being reported as unreachable.
+		CipherSuites:       classicalCipherSuites(),
+		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
 		NextProtos:         []string{"h2", "http/1.1"},
 	}
 
@@ -288,6 +291,29 @@ func (s *Scanner) runTLSHandshake(ctx context.Context, rawConn net.Conn, cfg *tl
 		Succeeded: true,
 		LatencyMS: elapsed,
 	}
+}
+
+// classicalCipherSuites returns every TLS 1.0–1.2 cipher suite crypto/tls
+// implements, including the RSA key exchange (Go 1.22) and 3DES (Go 1.23)
+// suites that Go no longer offers by default. Without them the fallback probe
+// cannot complete a handshake with legacy-only servers, which are the most
+// exposed to Harvest-Now-Decrypt-Later. The probe never sends application data.
+// TLS 1.3 suites are not configurable and are skipped.
+func classicalCipherSuites() []uint16 {
+	var ids []uint16
+	add := func(suites []*tls.CipherSuite) {
+		for _, cs := range suites {
+			for _, v := range cs.SupportedVersions {
+				if v <= tls.VersionTLS12 {
+					ids = append(ids, cs.ID)
+					break
+				}
+			}
+		}
+	}
+	add(tls.CipherSuites())
+	add(tls.InsecureCipherSuites())
+	return ids
 }
 
 func applyConnectionState(res *EndpointResult, st tls.ConnectionState, host string, roots *x509.CertPool, now time.Time) {
