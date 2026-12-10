@@ -14,6 +14,9 @@ type htmlTemplateData struct {
 	ClientName     string
 	AuthorName     string
 	AssessmentDate string
+	Vantage        string
+	Methodology    string
+	GoVersion      string
 	ToolLine       string
 	Report         *scanner.ScanReport
 	HasFindings    bool
@@ -121,6 +124,9 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
       {{if .ClientName}}<span><strong>Client:</strong> {{.ClientName}}</span>{{end}}
       {{if .AuthorName}}<span><strong>Prepared by:</strong> {{.AuthorName}}</span>{{end}}
       <span><strong>Date:</strong> {{.AssessmentDate}} UTC</span>
+      {{if .Vantage}}<span><strong>Vantage:</strong> {{.Vantage}}</span>{{end}}
+      {{if .Methodology}}<span><strong>Methodology:</strong> v{{.Methodology}}</span>{{end}}
+      {{if .GoVersion}}<span><strong>Runtime:</strong> {{.GoVersion}}</span>{{end}}
       <span><strong>Engine:</strong> {{.ToolLine}}</span>
     </div>
   </header>
@@ -134,7 +140,7 @@ var executiveHTMLTemplate = template.Must(template.New("executive").Funcs(templa
     <div class="kpi">
       <div class="label">PQC Hybrid Ready</div>
       <div class="value">{{printf "%.1f%%" .Report.Summary.PQCReadinessPct}}</div>
-      <div class="sub">{{.Report.Summary.PQCReady}} endpoints negotiating hybrid ML-KEM</div>
+      <div class="sub">{{.Report.Summary.PQCReady}} default &middot; {{.Report.Summary.PQCForced}} forced-only</div>
     </div>
     <div class="kpi">
       <div class="label">Middlebox Intolerance</div>
@@ -239,6 +245,9 @@ func WriteHTML(w io.Writer, rep *scanner.ScanReport) error {
 		ClientName:     rep.ClientName,
 		AuthorName:     rep.AuthorName,
 		AssessmentDate: rep.CompletedAt.UTC().Format("2006-01-02 15:04"),
+		Vantage:        rep.Vantage,
+		Methodology:    rep.MethodologyVersion,
+		GoVersion:      rep.GoVersion,
 		ToolLine:       fmt.Sprintf("%s %s", rep.ToolName, rep.ToolVersion),
 		Report:         rep,
 		HasFindings:    hasFindings,
@@ -264,7 +273,7 @@ func statusCSSClass(st scanner.Status) string {
 	switch st {
 	case scanner.StatusPQCReady:
 		return "badge-green"
-	case scanner.StatusClassicalOnly:
+	case scanner.StatusPQCForced, scanner.StatusClassicalOnly:
 		return "badge-amber"
 	case scanner.StatusIntolerant, scanner.StatusLegacyTLS:
 		return "badge-red"

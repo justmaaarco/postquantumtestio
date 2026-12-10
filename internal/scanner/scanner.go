@@ -144,14 +144,17 @@ func (s *Scanner) ScanAll(ctx context.Context, targets []string, onProgress func
 	return results
 }
 
-// ScanOne runs the two-handshake cascade against a single endpoint:
-//  1. Probe 1 pins CurvePreferences strictly to X25519MLKEM768 (TLS 1.3) to test
-//     Post-Quantum hybrid support and classify ~1.2 KB ClientHello intolerance
-//     (clean TLS alert vs. middlebox timeout/blackhole vs. TCP RST/EOF).
-//  2. If Probe 1 fails after TCP succeeded, Probe 2 falls back to classical TLS
-//     to capture the negotiated version, curve, cipher, and certificate chain.
+// ScanOne runs the preference-aware three-step TLS cascade against a single endpoint:
+//  1. Probe 1 (Browser-like) offers standardized hybrid ML-KEM curves followed by
+//     classical curves (TLS 1.2+) to check what modern browsers negotiate by default.
+//  2. If Probe 1 negotiates TLS 1.3 with a classical group, Probe 2 offers strictly
+//     post-quantum hybrid curves (TLS 1.3) to separate "supported but not preferred"
+//     (pqc_forced) from "not supported" (classical_only).
+//  3. If Probe 1 fails after TCP succeeded, Probe 3 falls back to a small classical-only
+//     ClientHello (TLS 1.0+) to classify ~1.2 KB hybrid ClientHello middlebox intolerance
+//     (middlebox_timeout / middlebox_reset) and measure legacy TLS 1.0–1.2 servers.
 //
-// Both probes use InsecureSkipVerify with manual X.509 chain verification afterwards
+// All probes use InsecureSkipVerify with manual X.509 chain verification afterwards
 // so expired or invalid certificates never hide ConnectionState().CurveID.
 func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult {
 	now := s.opts.Now().UTC()
@@ -186,26 +189,74 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 	}
 	res.TCPConnectMS = tcpMS
 
-	// Step 2: Probe 1 — strict Post-Quantum hybrid handshake (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024)
-	pqcCfg := &tls.Config{
+	// Step 2: Probe 1 — Browser-like handshake (hybrid ML-KEM preferred, classical fallback)
+	browserCfg := &tls.Config{
 		ServerName:         host,
-		MinVersion:         tls.VersionTLS13,
-		CurvePreferences:   PQCCurves(),
+		MinVersion:         tls.VersionTLS12,
+		CurvePreferences:   BrowserCurves(),
 		InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
 		NextProtos:         []string{"h2", "http/1.1"},
 	}
 
-	pqcState, pqcDetail := s.runTLSHandshake(ctx, tcpConn, pqcCfg)
-	res.PQCProbe = pqcDetail
+	browserState, browserDetail := s.runTLSHandshake(ctx, tcpConn, browserCfg)
+	res.BrowserProbe = &browserDetail
 
-	if pqcDetail.Succeeded {
-		res.PQCReady = true
-		applyConnectionState(&res, pqcState, host, s.opts.RootCAs, now)
+	if browserDetail.Succeeded {
+		applyConnectionState(&res, browserState, host, s.opts.RootCAs, now)
+
+		if IsPQCCurve(browserState.CurveID) {
+			// Case 1a: Negotiated hybrid ML-KEM by default (browser-ready).
+			res.PQCReady = true
+			res.PQCPreferred = true
+			res.PQCProbe = browserDetail
+			evaluateResult(&res)
+			return res
+		}
+
+		if browserState.Version == tls.VersionTLS13 {
+			// Case 1b: TLS 1.3 server chose a classical group. Run Probe 2 (strict PQ-only)
+			// to tell "supported but not preferred" (pqc_forced) from "not supported".
+			pqcTCP, _, pqcDialErr := s.dialTCP(ctx, addr)
+			if pqcDialErr != nil {
+				res.PQCProbe = ProbeDetail{
+					Succeeded:   false,
+					FailureKind: FailureTCPUnreachable,
+					Error:       pqcDialErr.Error(),
+				}
+				evaluateResult(&res)
+				return res
+			}
+
+			pqcCfg := &tls.Config{
+				ServerName:         host,
+				MinVersion:         tls.VersionTLS13,
+				CurvePreferences:   PQCCurves(),
+				InsecureSkipVerify: true, // #nosec G402 -- probe only; the chain is verified manually via inspectCertificates
+				NextProtos:         []string{"h2", "http/1.1"},
+			}
+			pqcState, pqcDetail := s.runTLSHandshake(ctx, pqcTCP, pqcCfg)
+			res.PQCProbe = pqcDetail
+			if pqcDetail.Succeeded && IsPQCCurve(pqcState.CurveID) {
+				res.PQCSupportedWhenForced = true
+				res.ForcedPQCKeyExchange = curveName(pqcState.CurveID)
+			}
+		} else {
+			// Case 1c: TLS 1.2 or older cannot carry ML-KEM.
+			res.PQCProbe = ProbeDetail{
+				Succeeded:   false,
+				FailureKind: FailureCleanTLSAlert,
+				Error:       fmt.Sprintf("server negotiated %s (TLS 1.3 required for ML-KEM)", res.TLSVersion),
+			}
+		}
+
 		evaluateResult(&res)
 		return res
 	}
 
-	// Step 3: Probe 2 — classical TLS fallback
+	// Probe 1 failed: record failure telemetry on PQCProbe and try Probe 3 (small classical ClientHello).
+	res.PQCProbe = browserDetail
+
+	// Step 3: Probe 3 — small classical-only TLS fallback
 	fallbackTCP, _, err := s.dialTCP(ctx, addr)
 	if err != nil {
 		res.ClassicalProbe = &ProbeDetail{
@@ -213,7 +264,7 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 			FailureKind: FailureTCPUnreachable,
 			Error:       err.Error(),
 		}
-		res.Error = fmt.Sprintf("pqc probe failed (%s) and fallback tcp connect failed: %v", pqcDetail.FailureKind, err)
+		res.Error = fmt.Sprintf("pqc probe failed (%s) and fallback tcp connect failed: %v", browserDetail.FailureKind, err)
 		evaluateResult(&res)
 		return res
 	}
@@ -242,12 +293,12 @@ func (s *Scanner) ScanOne(ctx context.Context, rawTarget string) EndpointResult 
 		// Confirmed ~1.2 KB hybrid ClientHello intolerance: larger PQC ClientHello
 		// timed out (blackholed) or received TCP RST/EOF, while smaller classical
 		// ClientHello succeeded cleanly.
-		if pqcDetail.FailureKind == FailureMiddleboxTimeout || pqcDetail.FailureKind == FailureMiddleboxReset {
+		if browserDetail.FailureKind == FailureMiddleboxTimeout || browserDetail.FailureKind == FailureMiddleboxReset {
 			res.HybridClientHelloIntolerant = true
 		}
 	} else {
 		res.Error = fmt.Sprintf("pqc probe failed (%s: %s); classical probe failed (%s)",
-			pqcDetail.FailureKind, pqcDetail.Error, classicalDetail.Error)
+			browserDetail.FailureKind, browserDetail.Error, classicalDetail.Error)
 	}
 
 	evaluateResult(&res)
@@ -390,6 +441,28 @@ func PQCCurves() []tls.CurveID {
 		tls.SecP256r1MLKEM768,
 		tls.SecP384r1MLKEM1024,
 	}
+}
+
+// BrowserCurves returns the browser-like key exchange preference order:
+// standardized hybrid ML-KEM curves first, followed by classical curves.
+func BrowserCurves() []tls.CurveID {
+	return append(PQCCurves(),
+		tls.X25519,
+		tls.CurveP256,
+		tls.CurveP384,
+		tls.CurveP521,
+	)
+}
+
+// OfferedPQCGroupNames returns the canonical names of the hybrid ML-KEM curves
+// offered in the browser-like and strict PQC probes.
+func OfferedPQCGroupNames() []string {
+	curves := PQCCurves()
+	names := make([]string, len(curves))
+	for i, c := range curves {
+		names[i] = curveName(c)
+	}
+	return names
 }
 
 // IsPQCCurve reports whether a negotiated TLS CurveID uses Post-Quantum ML-KEM.

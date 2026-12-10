@@ -9,10 +9,12 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"time"
 
+	"github.com/justmaaarco/postquantumtestio/internal/diff"
 	"github.com/justmaaarco/postquantumtestio/internal/report"
 	"github.com/justmaaarco/postquantumtestio/internal/scanner"
 )
@@ -31,6 +33,8 @@ func main() {
 	switch os.Args[1] {
 	case "scan":
 		os.Exit(runScan(os.Args[2:]))
+	case "diff":
+		os.Exit(runDiff(os.Args[2:]))
 	case "version", "--version", "-v":
 		fmt.Printf("%s %s\n", toolName, toolVersion)
 	case "help", "--help", "-h":
@@ -52,6 +56,7 @@ Website: https://postquantumtest.io
 
 Usage:
   postquantumtestio scan [flags] [target ...]
+  postquantumtestio diff [flags] <baseline.json> <current.json>
   postquantumtestio version
 
 Examples:
@@ -79,6 +84,20 @@ Scan Flags:
   --client <name>           Client organization name for executive/CBOM reports
   --author <name>           Consultancy or vCISO name for white-label reports
   --title <text>            Custom report title
+  --vantage <label>         Measurement vantage label (e.g. "us-east", "uk-lon")
+  --no-color                Disable ANSI colors in table output
+  --quiet                   Suppress stderr progress logs
+
+Diff Flags:
+  --format <fmt>            Primary output: table, json, markdown, html (default table)
+  -o, --output <path>       Write primary output to file instead of stdout
+  --json-out <path>         Also write diff JSON to path
+  --md-out <path>           Also write Markdown remediation report to path
+  --html-out <path>         Also write print-to-PDF HTML remediation report to path
+  --evidence-dir <dir>      Write full tamper-evident bundle + SHA256SUMS.txt
+  --client <name>           Override client organization name
+  --author <name>           Override consultancy or author name
+  --title <text>            Custom diff report title
   --no-color                Disable ANSI colors in table output
   --quiet                   Suppress stderr progress logs
 `, toolVersion)
@@ -102,6 +121,7 @@ func runScan(args []string) int {
 		clientName  string
 		authorName  string
 		reportTitle string
+		vantage     string
 		noColor     bool
 		quiet       bool
 	)
@@ -124,6 +144,7 @@ func runScan(args []string) int {
 	fs.StringVar(&clientName, "client", "", "Client name for reports")
 	fs.StringVar(&authorName, "author", "", "Author / consultancy name for reports")
 	fs.StringVar(&reportTitle, "title", "", "Custom report title")
+	fs.StringVar(&vantage, "vantage", "", "Measurement vantage label (e.g. us-east)")
 	fs.BoolVar(&noColor, "no-color", false, "Disable ANSI color output")
 	fs.BoolVar(&quiet, "quiet", false, "Suppress progress output")
 
@@ -166,17 +187,21 @@ func runScan(args []string) int {
 	completed := time.Now().UTC()
 
 	rep := &scanner.ScanReport{
-		SchemaVersion: scanner.SchemaVersion,
-		ToolName:      toolName,
-		ToolVersion:   toolVersion,
-		StartedAt:     started,
-		CompletedAt:   completed,
-		DurationMS:    completed.Sub(started).Milliseconds(),
-		ClientName:    clientName,
-		AuthorName:    authorName,
-		ReportTitle:   reportTitle,
-		Summary:       scanner.ComputeSummary(results),
-		Results:       results,
+		SchemaVersion:      scanner.SchemaVersion,
+		MethodologyVersion: scanner.MethodologyVersion,
+		ToolName:           toolName,
+		ToolVersion:        toolVersion,
+		GoVersion:          runtime.Version(),
+		Vantage:            vantage,
+		OfferedPQCGroups:   scanner.OfferedPQCGroupNames(),
+		StartedAt:          started,
+		CompletedAt:        completed,
+		DurationMS:         completed.Sub(started).Milliseconds(),
+		ClientName:         clientName,
+		AuthorName:         authorName,
+		ReportTitle:        reportTitle,
+		Summary:            scanner.ComputeSummary(results),
+		Results:            results,
 	}
 
 	// Write primary output
@@ -286,6 +311,141 @@ func writePrimaryOutput(format, path string, rep *scanner.ScanReport, useColor b
 		return report.WriteHTML(w, rep)
 	default:
 		return fmt.Errorf("unsupported format %q (expected: table, json, cbom, markdown, html)", format)
+	}
+}
+
+func runDiff(args []string) int {
+	fs := flag.NewFlagSet("diff", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+
+	var (
+		format      string
+		outputPath  string
+		jsonOut     string
+		mdOut       string
+		htmlOut     string
+		evidenceDir string
+		clientName  string
+		authorName  string
+		reportTitle string
+		noColor     bool
+		quiet       bool
+	)
+
+	fs.StringVar(&format, "format", "table", "Primary output format: table, json, markdown, html")
+	fs.StringVar(&outputPath, "o", "", "Primary output file path")
+	fs.StringVar(&outputPath, "output", "", "Primary output file path")
+	fs.StringVar(&jsonOut, "json-out", "", "Also write diff JSON to file")
+	fs.StringVar(&mdOut, "md-out", "", "Also write Markdown remediation report to file")
+	fs.StringVar(&htmlOut, "html-out", "", "Also write white-label HTML remediation report to file")
+	fs.StringVar(&evidenceDir, "evidence-dir", "", "Write full evidence bundle with SHA256SUMS.txt to directory")
+	fs.StringVar(&clientName, "client", "", "Client organization name")
+	fs.StringVar(&authorName, "author", "", "Author or consultancy name")
+	fs.StringVar(&reportTitle, "title", "", "Custom diff report title")
+	fs.BoolVar(&noColor, "no-color", false, "Disable ANSI color output")
+	fs.BoolVar(&quiet, "quiet", false, "Suppress informational stderr output")
+
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() != 2 {
+		fmt.Fprintln(os.Stderr, "error: diff requires exactly two positional arguments: <baseline.json> <current.json>")
+		return 2
+	}
+
+	baselinePath := fs.Arg(0)
+	currentPath := fs.Arg(1)
+
+	baseline, baseSHA, err := diff.LoadReport(baselinePath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error loading baseline report (%s): %v\n", baselinePath, err)
+		return 1
+	}
+	current, currSHA, err := diff.LoadReport(currentPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error loading current report (%s): %v\n", currentPath, err)
+		return 1
+	}
+
+	dr := diff.Compare(baseline, current, diff.Options{
+		ToolName:       toolName,
+		ToolVersion:    toolVersion,
+		ClientName:     clientName,
+		AuthorName:     authorName,
+		ReportTitle:    reportTitle,
+		BaselineFile:   baselinePath,
+		CurrentFile:    currentPath,
+		BaselineSHA256: baseSHA,
+		CurrentSHA256:  currSHA,
+	})
+
+	useColor := !noColor && outputPath == "" && isTerminal(os.Stdout)
+	if err := writeDiffOutput(format, outputPath, dr, useColor); err != nil {
+		fmt.Fprintf(os.Stderr, "error writing %s diff output: %v\n", format, err)
+		return 1
+	}
+
+	extras := []struct {
+		fmtName string
+		path    string
+	}{
+		{"json", jsonOut},
+		{"markdown", mdOut},
+		{"html", htmlOut},
+	}
+	for _, ex := range extras {
+		if ex.path == "" {
+			continue
+		}
+		if err := writeDiffOutput(ex.fmtName, ex.path, dr, false); err != nil {
+			fmt.Fprintf(os.Stderr, "error writing %s diff artifact (%s): %v\n", ex.fmtName, ex.path, err)
+			return 1
+		}
+		if !quiet {
+			fmt.Fprintf(os.Stderr, "Wrote %s diff report: %s\n", ex.fmtName, ex.path)
+		}
+	}
+
+	if evidenceDir != "" {
+		if err := report.WriteEvidenceBundle(evidenceDir, baselinePath, currentPath, dr); err != nil {
+			fmt.Fprintf(os.Stderr, "error writing evidence bundle (%s): %v\n", evidenceDir, err)
+			return 1
+		}
+		if !quiet {
+			fmt.Fprintf(os.Stderr, "Wrote evidence bundle: %s\n", evidenceDir)
+		}
+	}
+
+	return 0
+}
+
+func writeDiffOutput(format, path string, dr *diff.DiffReport, useColor bool) error {
+	var w io.Writer = os.Stdout
+	if path != "" {
+		if dir := filepath.Dir(path); dir != "" && dir != "." {
+			if err := os.MkdirAll(dir, 0o750); err != nil {
+				return err
+			}
+		}
+		f, err := os.Create(path) // #nosec G304 -- the user chooses where to write the diff report
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		w = f
+	}
+
+	switch strings.ToLower(strings.TrimSpace(format)) {
+	case "table":
+		return report.WriteDiffTable(w, dr, useColor)
+	case "json":
+		return report.WriteDiffJSON(w, dr)
+	case "md", "markdown":
+		return report.WriteDiffMarkdown(w, dr)
+	case "html":
+		return report.WriteDiffHTML(w, dr)
+	default:
+		return fmt.Errorf("unsupported diff format %q (expected: table, json, markdown, html)", format)
 	}
 }
 

@@ -12,6 +12,7 @@ import (
 	"io"
 	"math/big"
 	"net"
+	"slices"
 	"testing"
 	"time"
 )
@@ -302,6 +303,61 @@ func TestScanOne_MiddleboxHybridClientHelloReset(t *testing.T) {
 	}
 	if res.KeyExchange != "X25519" {
 		t.Errorf("KeyExchange = %q, want X25519", res.KeyExchange)
+	}
+}
+
+func TestScanOne_PQCForced(t *testing.T) {
+	now := time.Now().UTC()
+	cert, pool := generateTestCert(t, now.Add(-time.Hour), now.Add(90*24*time.Hour))
+
+	// Server chooses classical X25519 when offered both hybrid ML-KEM and classical curves,
+	// and only negotiates X25519MLKEM768 when the client offers strictly PQ groups.
+	addr, stop := startTLSServer(t, &tls.Config{
+		MinVersion: tls.VersionTLS13,
+		GetConfigForClient: func(chi *tls.ClientHelloInfo) (*tls.Config, error) {
+			curves := []tls.CurveID{tls.X25519MLKEM768}
+			if slices.Contains(chi.SupportedCurves, tls.X25519) {
+				curves = []tls.CurveID{tls.X25519}
+			}
+			return &tls.Config{
+				Certificates:     []tls.Certificate{cert},
+				MinVersion:       tls.VersionTLS13,
+				CurvePreferences: curves,
+			}, nil
+		},
+	})
+	defer stop()
+
+	_, port, _ := net.SplitHostPort(addr)
+	sc := New(Options{Timeout: 3 * time.Second, RootCAs: pool})
+	res := sc.ScanOne(context.Background(), "localhost:"+port)
+
+	if res.PQCReady {
+		t.Fatalf("expected PQCReady=false when server only uses ML-KEM when forced")
+	}
+	if res.PQCPreferred {
+		t.Errorf("expected PQCPreferred=false")
+	}
+	if !res.PQCSupportedWhenForced {
+		t.Fatalf("expected PQCSupportedWhenForced=true, got false (probe=%+v)", res.PQCProbe)
+	}
+	if res.ForcedPQCKeyExchange != "X25519MLKEM768" {
+		t.Errorf("ForcedPQCKeyExchange = %q, want X25519MLKEM768", res.ForcedPQCKeyExchange)
+	}
+	if res.KeyExchange != "X25519" {
+		t.Errorf("KeyExchange = %q, want X25519 (browser-negotiated group)", res.KeyExchange)
+	}
+	if res.Status != StatusPQCForced {
+		t.Errorf("Status = %q, want %q", res.Status, StatusPQCForced)
+	}
+	if !res.PQCProbe.Succeeded {
+		t.Errorf("expected PQCProbe.Succeeded=true for forced PQ handshake")
+	}
+	if len(res.Findings) == 0 || res.Findings[0].Code != "PQC_NOT_PREFERRED" {
+		t.Errorf("expected PQC_NOT_PREFERRED finding, got %+v", res.Findings)
+	}
+	if res.Grade != "B" {
+		t.Errorf("Grade = %q, want B for pqc_forced", res.Grade)
 	}
 }
 

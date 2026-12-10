@@ -20,15 +20,27 @@ func evaluateResult(res *EndpointResult) {
 
 	// 1. Key exchange & Post-Quantum readiness
 	if !res.PQCReady {
-		score -= 25
-		findings = append(findings, Finding{
-			Code:        "HNDL_EXPOSURE",
-			Severity:    SeverityMedium,
-			Title:       "No Post-Quantum Hybrid Key Exchange (ML-KEM)",
-			Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.", valueOrUnknown(res.KeyExchange)),
-			Remediation: "Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5+ / Go 1.26+ / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.",
-			Frameworks:  []string{"NIST IR 8547", "CNSA 2.0", "EU DORA", "EU NIS2"},
-		})
+		if res.PQCSupportedWhenForced {
+			score -= 15
+			findings = append(findings, Finding{
+				Code:        "PQC_NOT_PREFERRED",
+				Severity:    SeverityMedium,
+				Title:       "Post-Quantum Key Exchange Supported Only When Forced",
+				Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) when presented with a browser-like ClientHello, but accepted %s when offered only post-quantum groups. Normal browser traffic remains exposed to Harvest-Now-Decrypt-Later (HNDL) attacks.", valueOrUnknown(res.KeyExchange), valueOrUnknown(res.ForcedPQCKeyExchange)),
+				Remediation: "Place X25519MLKEM768 ahead of classical curves (X25519, P-256) in your TLS server or load-balancer group priority, or enable client key-exchange preference.",
+				Frameworks:  []string{"NIST IR 8547", "RFC 10024", "CNSA 2.0"},
+			})
+		} else {
+			score -= 25
+			findings = append(findings, Finding{
+				Code:        "HNDL_EXPOSURE",
+				Severity:    SeverityMedium,
+				Title:       "No Post-Quantum Hybrid Key Exchange (ML-KEM)",
+				Description: fmt.Sprintf("Endpoint negotiated classical key exchange (%s) and did not accept X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024. Recorded traffic remains vulnerable to Harvest-Now-Decrypt-Later (HNDL) quantum attacks.", valueOrUnknown(res.KeyExchange)),
+				Remediation: "Upgrade TLS termination (CDN, ingress controller, load balancer, or OpenSSL 3.5+ / Go 1.26+ / BoringSSL) and enable X25519MLKEM768 (or SecP256r1MLKEM768 / SecP384r1MLKEM1024 for FIPS/CNSA 2.0) alongside TLS 1.3.",
+				Frameworks:  []string{"NIST IR 8547", "CNSA 2.0", "EU DORA", "EU NIS2"},
+			})
+		}
 	}
 
 	// 2. Hybrid ClientHello middlebox intolerance
@@ -131,11 +143,16 @@ func evaluateResult(res *EndpointResult) {
 		res.Status = StatusIntolerant
 	case isLegacyTLS:
 		res.Status = StatusLegacyTLS
+	case res.PQCSupportedWhenForced:
+		res.Status = StatusPQCForced
 	default:
 		res.Status = StatusClassicalOnly
 	}
 
 	res.Findings = findings
+	if !res.PQCReady && score > 89 {
+		score = 89
+	}
 	res.Grade = scoreToGrade(score)
 }
 
@@ -187,7 +204,7 @@ func ComputeSummary(results []EndpointResult) SummaryStats {
 
 		if r.PQCReady {
 			s.PQCReady++
-		} else {
+		} else if !r.PQCProbe.Succeeded {
 			switch r.PQCProbe.FailureKind {
 			case FailureMiddleboxTimeout:
 				s.MiddleboxTimeouts++
@@ -203,6 +220,8 @@ func ComputeSummary(results []EndpointResult) SummaryStats {
 		}
 
 		switch r.Status {
+		case StatusPQCForced:
+			s.PQCForced++
 		case StatusClassicalOnly:
 			s.ClassicalOnly++
 		case StatusLegacyTLS:

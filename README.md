@@ -33,14 +33,18 @@ Prefer a hosted web scan with subdomain discovery, STARTTLS mail checks, and mon
 
 ## Features
 
-- **Two-handshake PQC cascade**:
-  1. Strict TLS 1.3 probe offering standardized hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
-  2. Classical fallback probe (`X25519`, `P-256`, `P-384`, `P-521`, TLS 1.0–1.3) when Probe 1 fails
+- **Three-step preference-aware PQC cascade**:
+  1. **Probe 1 (Browser-like)**: Offers standardized hybrid ML-KEM curves (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) ahead of classical curves (`X25519`, `P-256`, `P-384`, `P-521`) to test what modern browsers negotiate by default (`pqc_ready`)
+  2. **Probe 2 (Strict PQC-only)**: If Probe 1 negotiates TLS 1.3 with a classical group, tests strictly ML-KEM curves to distinguish `pqc_forced` ("supported but not preferred") from `classical_only`
+  3. **Probe 3 (Small classical fallback)**: If Probe 1 fails after TCP succeeded, falls back to a compact classical ClientHello (TLS 1.0–1.3) to classify ~1.2 KB hybrid `ClientHello` middlebox intolerance (`intolerant`) and measure legacy TLS servers
+- **Before/after remediation diff & SHA-256 evidence bundles (`postquantumtestio diff`)**: Compare baseline and verification JSON snapshots across endpoints, track PQC upgrades and resolved middlebox intolerance, and export tamper-evident bundles (`SHA256SUMS.txt` + HTML/Markdown/JSON).
 - **Confirmed middlebox intolerance detection**: Flags endpoints where the ~1.2 KB hybrid `ClientHello` timed out or reset, while a smaller classical handshake succeeded.
 - **Manual X.509 certificate inspection**: Public key algorithm/bits, expiry countdown, chain validity, SANs, and SHA-256 fingerprint—even on expired certificates.
 - **CycloneDX 1.6 CBOM export (`--format cbom` / `--cbom-out`)**: Machine-readable Cryptographic Bill of Materials with `nistQuantumSecurityLevel` mapped for auditors and GRC platforms.
 - **White-label executive reports (`--html-out` / `--md-out`)**: Self-contained, print-to-PDF HTML and Markdown reports with `--client` and `--author` branding and a 30/60/90-day remediation roadmap.
 - **Cross-platform, zero external dependencies**: Pure Go standard library, single static binary for **macOS, Linux, and Windows**.
+
+See [METHODOLOGY.md](METHODOLOGY.md) for the full probe specification and [verification/](verification/README.md) to independently replicate results against OpenSSL 3.5+.
 
 ---
 
@@ -127,6 +131,15 @@ Open `reports/acme-pqc-report.html` in any browser and press **Ctrl/Cmd+P -> Sav
 cat domains.txt | postquantumtestio scan -f - --format cbom --quiet > inventory.cbom.json
 ```
 
+### Verify remediation before & after with an evidence bundle
+
+```bash
+postquantumtestio scan -f targets.txt --vantage us-east --json-out baseline.json
+# ... after enabling X25519MLKEM768 or fixing middlebox intolerance ...
+postquantumtestio scan -f targets.txt --vantage us-east --json-out current.json
+postquantumtestio diff baseline.json current.json --evidence-dir evidence-bundle/
+```
+
 ---
 
 ## CLI Reference
@@ -148,6 +161,22 @@ Flags:
   --client <name>           Client organization name for executive/CBOM reports
   --author <name>           Consultancy or vCISO name for white-label reports
   --title <text>            Custom report title
+  --vantage <label>         Measurement vantage label (e.g. "us-east", "uk-lon")
+  --no-color                Disable ANSI colors in table output
+  --quiet                   Suppress stderr progress logs
+
+postquantumtestio diff [flags] <baseline.json> <current.json>
+
+Flags:
+  --format <fmt>            Primary output: table, json, markdown, html (default table)
+  -o, --output <path>       Write primary output to file instead of stdout
+  --json-out <path>         Also write diff JSON to path
+  --md-out <path>           Also write Markdown remediation report to path
+  --html-out <path>         Also write print-to-PDF HTML remediation report to path
+  --evidence-dir <dir>      Write full tamper-evident bundle + SHA256SUMS.txt
+  --client <name>           Override client organization name
+  --author <name>           Override consultancy or author name
+  --title <text>            Custom diff report title
   --no-color                Disable ANSI colors in table output
   --quiet                   Suppress stderr progress logs
 ```
@@ -176,7 +205,7 @@ Or run full hosted reports & monthly monitoring at **[postquantumtest.io](https:
 - [x] Prebuilt macOS, Linux, and Windows release binaries
 - [ ] STARTTLS support (`SMTP`, `IMAP`, `PostgreSQL`) & non-HTTPS TLS services
 - [ ] Certificate Transparency (CT) subdomain discovery helper
-- [ ] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
+- [x] Diff mode (`postquantumtestio diff prev.json curr.json`) to track PQC migration progress over time
 - [x] Additional PQC curves as standardized (`SecP256r1MLKEM768`, `SecP384r1MLKEM1024`)
 
 ---

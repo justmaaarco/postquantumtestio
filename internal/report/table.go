@@ -68,7 +68,7 @@ func WriteTable(w io.Writer, rep *scanner.ScanReport, useColor bool) error {
 	s := rep.Summary
 	fmt.Fprintf(w, "\n%s\n", paint(ansiBold, "Summary"))
 	fmt.Fprintf(w, "  Reachable:          %d / %d (Unreachable: %d)\n", s.Reachable, s.TotalTargets, s.Unreachable)
-	fmt.Fprintf(w, "  PQC Ready (ML-KEM): %d / %d (%.1f%%)\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "  PQC Ready (ML-KEM): %d / %d (%.1f%%)  |  PQC When Forced: %d\n", s.PQCReady, s.Reachable, s.PQCReadinessPct, s.PQCForced)
 	fmt.Fprintf(w, "  Classical Only:     %d  |  Legacy TLS: %d\n", s.ClassicalOnly, s.LegacyTLS)
 	fmt.Fprintf(w, "  Hybrid ClientHello: %d intolerant (%d timeout/blackhole, %d TCP RST/EOF, %d clean TLS alert)\n",
 		s.HybridIntolerant, s.MiddleboxTimeouts, s.MiddleboxResets, s.CleanTLSAlerts)
@@ -107,7 +107,7 @@ func colorStatus(status scanner.Status, useColor bool) string {
 		return ansiGreen + label + ansiReset
 	case scanner.StatusIntolerant, scanner.StatusLegacyTLS:
 		return ansiRed + label + ansiReset
-	case scanner.StatusClassicalOnly:
+	case scanner.StatusPQCForced, scanner.StatusClassicalOnly:
 		return ansiYellow + label + ansiReset
 	default:
 		return ansiDim + label + ansiReset
@@ -115,6 +115,12 @@ func colorStatus(status scanner.Status, useColor bool) string {
 }
 
 func formatProbeSummary(r scanner.EndpointResult) string {
+	if r.PQCSupportedWhenForced {
+		if r.ForcedPQCKeyExchange != "" {
+			return fmt.Sprintf("forced:%s (%dms)", r.ForcedPQCKeyExchange, r.PQCProbe.LatencyMS)
+		}
+		return fmt.Sprintf("forced (%dms)", r.PQCProbe.LatencyMS)
+	}
 	if r.PQCProbe.Succeeded {
 		return fmt.Sprintf("ok (%dms)", r.PQCProbe.LatencyMS)
 	}

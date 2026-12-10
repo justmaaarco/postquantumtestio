@@ -23,6 +23,19 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 		fmt.Fprintf(w, "**Prepared by:** %s  \n", mdText(rep.AuthorName))
 	}
 	fmt.Fprintf(w, "**Assessment Date:** %s UTC  \n", rep.CompletedAt.UTC().Format("2006-01-02 15:04"))
+	if rep.Vantage != "" {
+		fmt.Fprintf(w, "**Vantage:** %s  \n", mdText(rep.Vantage))
+	}
+	if rep.MethodologyVersion != "" || rep.GoVersion != "" {
+		var metaParts []string
+		if rep.MethodologyVersion != "" {
+			metaParts = append(metaParts, "Methodology v"+mdText(rep.MethodologyVersion))
+		}
+		if rep.GoVersion != "" {
+			metaParts = append(metaParts, mdText(rep.GoVersion))
+		}
+		fmt.Fprintf(w, "**Environment:** %s  \n", strings.Join(metaParts, " · "))
+	}
 	fmt.Fprintf(w, "**Scanner:** %s %s ([postquantumtest.io](https://postquantumtest.io))\n\n", rep.ToolName, rep.ToolVersion)
 
 	s := rep.Summary
@@ -30,7 +43,8 @@ func WriteMarkdown(w io.Writer, rep *scanner.ScanReport) error {
 	fmt.Fprintf(w, "| Metric | Value |\n|---|---|\n")
 	fmt.Fprintf(w, "| **Overall Readiness Score** | **%d / 100** |\n", s.OverallReadinessScore)
 	fmt.Fprintf(w, "| **Targets Scanned / Reachable** | %d / %d (Unreachable: %d) |\n", s.TotalTargets, s.Reachable, s.Unreachable)
-	fmt.Fprintf(w, "| **PQC Ready (Hybrid ML-KEM)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "| **PQC Ready (Hybrid ML-KEM Default)** | %d / %d (%.1f%%) |\n", s.PQCReady, s.Reachable, s.PQCReadinessPct)
+	fmt.Fprintf(w, "| **PQC Supported Only When Forced** | %d |\n", s.PQCForced)
 	fmt.Fprintf(w, "| **Classical Only (HNDL Exposed)** | %d |\n", s.ClassicalOnly)
 	fmt.Fprintf(w, "| **Legacy TLS (<= TLS 1.2)** | %d |\n", s.LegacyTLS)
 	fmt.Fprintf(w, "| **Hybrid `ClientHello` Intolerant** | %d (%d timeout/blackhole, %d TCP RST/EOF, %d clean TLS alert) |\n",

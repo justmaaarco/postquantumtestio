@@ -1,0 +1,167 @@
+package report
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/justmaaarco/postquantumtestio/internal/diff"
+	"github.com/justmaaarco/postquantumtestio/internal/scanner"
+)
+
+func sampleDiff(t *testing.T) (*diff.DiffReport, string, string) {
+	t.Helper()
+	t0 := time.Date(2026, 12, 10, 10, 0, 0, 0, time.UTC)
+	t1 := t0.Add(48 * time.Hour)
+
+	base := &scanner.ScanReport{
+		SchemaVersion: scanner.SchemaVersion,
+		ToolName:      "postquantumtestio",
+		ToolVersion:   "0.2.0",
+		Vantage:       "us-east",
+		StartedAt:     t0,
+		CompletedAt:   t0.Add(time.Second),
+		Results: []scanner.EndpointResult{
+			{
+				Address:     "portal.example.org:443",
+				Host:        "portal.example.org",
+				Port:        "443",
+				Status:      scanner.StatusClassicalOnly,
+				Grade:       "B",
+				TLSVersion:  "TLS 1.3",
+				KeyExchange: "X25519",
+				Findings:    []scanner.Finding{{Code: "HNDL_EXPOSURE"}},
+			},
+		},
+	}
+	base.Summary = scanner.ComputeSummary(base.Results)
+
+	curr := &scanner.ScanReport{
+		SchemaVersion: scanner.SchemaVersion,
+		ToolName:      "postquantumtestio",
+		ToolVersion:   "0.2.0",
+		Vantage:       "us-east",
+		StartedAt:     t1,
+		CompletedAt:   t1.Add(time.Second),
+		Results: []scanner.EndpointResult{
+			{
+				Address:     "portal.example.org:443",
+				Host:        "portal.example.org",
+				Port:        "443",
+				Status:      scanner.StatusPQCReady,
+				Grade:       "A",
+				PQCReady:    true,
+				TLSVersion:  "TLS 1.3",
+				KeyExchange: "X25519MLKEM768",
+			},
+		},
+	}
+	curr.Summary = scanner.ComputeSummary(curr.Results)
+
+	tmp := t.TempDir()
+	basePath := filepath.Join(tmp, "base.json")
+	currPath := filepath.Join(tmp, "curr.json")
+
+	baseRaw, _ := json.MarshalIndent(base, "", "  ")
+	currRaw, _ := json.MarshalIndent(curr, "", "  ")
+	if err := os.WriteFile(basePath, baseRaw, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(currPath, currRaw, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	loadedBase, baseSHA, err := diff.LoadReport(basePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	loadedCurr, currSHA, err := diff.LoadReport(currPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	dr := diff.Compare(loadedBase, loadedCurr, diff.Options{
+		ToolName:       "postquantumtestio",
+		ToolVersion:    "0.2.0",
+		ClientName:     `<script>alert("xss")</script> Acme Health`,
+		AuthorName:     "Marco Di Rosa",
+		BaselineFile:   basePath,
+		CurrentFile:    currPath,
+		BaselineSHA256: baseSHA,
+		CurrentSHA256:  currSHA,
+	})
+	return dr, basePath, currPath
+}
+
+func TestWriteDiffFormatsAndEscaping(t *testing.T) {
+	dr, _, _ := sampleDiff(t)
+
+	var tbl bytes.Buffer
+	if err := WriteDiffTable(&tbl, dr, false); err != nil {
+		t.Fatalf("WriteDiffTable: %v", err)
+	}
+	if !strings.Contains(tbl.String(), "remediated") || !strings.Contains(tbl.String(), "X25519MLKEM768") {
+		t.Errorf("unexpected table output:\n%s", tbl.String())
+	}
+
+	var md bytes.Buffer
+	if err := WriteDiffMarkdown(&md, dr); err != nil {
+		t.Fatalf("WriteDiffMarkdown: %v", err)
+	}
+	if !strings.Contains(md.String(), `\<script\>alert("xss")\</script\>`) {
+		t.Errorf("Markdown did not escape untrusted client name")
+	}
+
+	var html bytes.Buffer
+	if err := WriteDiffHTML(&html, dr); err != nil {
+		t.Fatalf("WriteDiffHTML: %v", err)
+	}
+	if strings.Contains(html.String(), `<script>alert("xss")</script>`) {
+		t.Fatalf("HTML did not escape script tag")
+	}
+	if !strings.Contains(html.String(), dr.BaselineSHA256) {
+		t.Errorf("HTML output missing baseline SHA-256")
+	}
+}
+
+func TestWriteEvidenceBundle(t *testing.T) {
+	dr, basePath, currPath := sampleDiff(t)
+	bundleDir := filepath.Join(t.TempDir(), "bundle")
+
+	if err := WriteEvidenceBundle(bundleDir, basePath, currPath, dr); err != nil {
+		t.Fatalf("WriteEvidenceBundle: %v", err)
+	}
+
+	manifestBytes, err := os.ReadFile(filepath.Join(bundleDir, "SHA256SUMS.txt"))
+	if err != nil {
+		t.Fatalf("read SHA256SUMS.txt: %v", err)
+	}
+
+	lines := strings.Split(strings.TrimSpace(string(manifestBytes)), "\n")
+	if len(lines) != 5 {
+		t.Fatalf("expected 5 entries in SHA256SUMS.txt, got %d:\n%s", len(lines), string(manifestBytes))
+	}
+
+	for _, line := range lines {
+		parts := strings.Fields(line)
+		if len(parts) != 2 {
+			t.Fatalf("malformed SHA256SUMS line: %q", line)
+		}
+		wantHash, name := parts[0], parts[1]
+		data, err := os.ReadFile(filepath.Join(bundleDir, name))
+		if err != nil {
+			t.Fatalf("missing bundled file %s: %v", name, err)
+		}
+		sum := sha256.Sum256(data)
+		gotHash := hex.EncodeToString(sum[:])
+		if gotHash != wantHash {
+			t.Errorf("hash mismatch for %s: got %s, want %s", name, gotHash, wantHash)
+		}
+	}
+}

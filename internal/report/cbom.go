@@ -144,17 +144,22 @@ func WriteCBOM(w io.Writer, rep *scanner.ScanReport) error {
 		if r.KeyExchange != "" {
 			kexRef := endpointID + "-kex"
 			cryptoRefs = append(cryptoRefs, kexRef)
+			kexProps := []cbomProperty{
+				{Name: "postquantumtestio:endpoint", Value: r.Address},
+				{Name: "postquantumtestio:pqc_ready", Value: fmt.Sprintf("%t", r.PQCReady)},
+				{Name: "postquantumtestio:pqc_supported_when_forced", Value: fmt.Sprintf("%t", r.PQCSupportedWhenForced)},
+				{Name: "postquantumtestio:hybrid_clienthello_intolerant", Value: fmt.Sprintf("%t", r.HybridClientHelloIntolerant)},
+			}
+			if r.ForcedPQCKeyExchange != "" {
+				kexProps = append(kexProps, cbomProperty{Name: "postquantumtestio:forced_pqc_group", Value: r.ForcedPQCKeyExchange})
+			}
 			doc.Components = append(doc.Components, cbomComponent{
 				BOMRef:           kexRef,
 				Type:             "cryptographic-asset",
 				Name:             r.KeyExchange,
 				Description:      fmt.Sprintf("Negotiated TLS key exchange on %s", r.Address),
 				CryptoProperties: buildKEXCryptoProps(r.KeyExchange),
-				Properties: []cbomProperty{
-					{Name: "postquantumtestio:endpoint", Value: r.Address},
-					{Name: "postquantumtestio:pqc_ready", Value: fmt.Sprintf("%t", r.PQCReady)},
-					{Name: "postquantumtestio:hybrid_clienthello_intolerant", Value: fmt.Sprintf("%t", r.HybridClientHelloIntolerant)},
-				},
+				Properties:       kexProps,
 			})
 		}
 
