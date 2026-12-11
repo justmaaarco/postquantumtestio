@@ -204,6 +204,26 @@ Flags:
 
 ---
 
+## Public JSON API (No API Key Required)
+
+Need to check a single domain or query the December 2026 benchmarks from a script, CI job, or AI agent without installing the CLI? The companion web service exposes free, keyless `GET` endpoints documented by an [OpenAPI 3.1 specification](https://postquantumtest.io/api/v1/openapi.json):
+
+| Endpoint | Purpose |
+|---|---|
+| `GET https://postquantumtest.io/api/v1/check?domain=cloudflare.com` | Live browser-like ML-KEM TLS check with same-domain apex redirect resolution, forced-only detection, and certificate metadata (10-min cache; 30 fresh checks/hr per IP) |
+| `GET https://postquantumtest.io/api/v1/study/site?domain=barclays.co.uk` | Instant CC BY 4.0 lookup across the 873 reachable domains in the December 2026 global, UK, and EU benchmark (`404` JSON if absent) |
+| `GET https://postquantumtest.io/api/v1/study/summary` | Aggregate sector adoption totals for both the global/UK/EU (873 sites) and U.S. critical-sector (155 sites) benchmarks |
+
+```bash
+curl -fsS "https://postquantumtest.io/api/v1/check?domain=cloudflare.com"
+curl -fsS "https://postquantumtest.io/api/v1/study/site?domain=barclays.co.uk"
+curl -fsS "https://postquantumtest.io/api/v1/study/summary"
+```
+
+Benchmark data is licensed under CC BY 4.0; live check responses may be cached for up to 24 hours (see [API terms](https://postquantumtest.io/terms)). For bulk scanning, middlebox intolerance classification, CycloneDX 1.6 CBOMs, or SHA-256 diff bundles, run the local `postquantumtestio` CLI above.
+
+---
+
 ## U.S. Critical-Sector Benchmarks, Pilot Program & Replication
 
 - **U.S. Critical-Sector Benchmarks ([`benchmarks/us/`](benchmarks/us/README.md)):** Curated non-invasive public target lists across all 50 U.S. state portals, 35 federal executive portals, 35 U.S. banks/credit unions, and 35 U.S. health systems/insurers, paired with a monthly U.S.-vantage GitHub Actions workflow.
