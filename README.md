@@ -63,6 +63,7 @@ Most TLS scanners only tell you whether a server speaks TLS 1.3. Turning on Post
 - **Cross-platform, zero external dependencies**: Pure Go standard library, single static binary for **macOS, Linux, and Windows**.
 
 See [METHODOLOGY.md](METHODOLOGY.md) for the full probe specification and [verification/](verification/README.md) to independently replicate results against OpenSSL 3.5+.
+For a single endpoint, the [OpenSSL walkthrough](https://postquantumtest.io/learn/check-post-quantum-tls-openssl) shows both handshakes and how to read the negotiated group.
 
 ---
 
